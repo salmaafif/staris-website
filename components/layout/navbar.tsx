@@ -32,7 +32,7 @@ export function Navbar() {
             priority
           />
           <span className="font-display text-lg font-bold uppercase tracking-[0.18em] text-brand">
-            Staris
+            Staris Semesta Perkasa
           </span>
         </Link>
 

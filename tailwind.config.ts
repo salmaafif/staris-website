@@ -15,7 +15,7 @@ const config: Config = {
         panelSoft: "rgb(var(--panel-soft) / <alpha-value>)",
         stroke: "rgb(var(--stroke) / <alpha-value>)",
         text: "rgb(var(--text) / <alpha-value>)",
-        muted: "rgb(var(--muted) / <alpha-value>)",
+        muted: "#dcd6c4",
         brand: {
           DEFAULT: "rgb(var(--brand) / <alpha-value>)",
           soft: "rgb(var(--brand-soft) / <alpha-value>)",

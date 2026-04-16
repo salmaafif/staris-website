@@ -35,7 +35,6 @@ export const navItems: NavItem[] = [
   { label: "Home", href: "/", sectionId: "home" },
   { label: "Products", href: "/products", sectionId: "products" },
   { label: "About Us", href: "/about" },
-  { label: "Contact", href: "/#contact", sectionId: "contact" },
 ];
 
 export const hero = {
@@ -139,7 +138,7 @@ export const products: Product[] = [
 export const moncubeHighlight = {
   title: "Moncube Is the Flagship Monitoring Layer",
   description:
-    "The PDF positions Moncube as a C.E.R.M.A.T. system: an intelligent monitoring asset platform integrated with AI. It focuses on early detection, continuous visibility, and faster preventive response for switchgear environments.",
+    "Moncube is an intelligent monitoring asset platform integrated with AI. It focuses on early detection, continuous visibility, and faster preventive response for switchgear environments.",
   bullets: [
     "Partial discharge and arc flash awareness",
     "Temperature, humidity, smoke, and thermal control monitoring",
@@ -204,7 +203,7 @@ export const projects: ProjectReference[] = [
   {
     name: "Manokwari",
     location: "Manokwari",
-    summary: "Field implementation reference from the PDF portfolio slides.",
+    summary: "Field implementation.",
     image: "/projects/manokwari.jpg",
   },
   {

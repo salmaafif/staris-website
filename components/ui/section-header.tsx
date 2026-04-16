@@ -28,11 +28,13 @@ export function SectionHeader({
       {description ? (
         <p
           className={cn(
-            "mt-4 text-sm leading-7 text-muted sm:text-base",
+            "mt-4 text-sm leading-[2.1]",
             descriptionClassName,
           )}
         >
-          {description}
+          <span className="box-decoration-clone rounded-sm bg-brand/20 px-2 py-1 text-text">
+            {description}
+          </span>
         </p>
       ) : null}
     </div>

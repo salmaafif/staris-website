@@ -60,8 +60,8 @@ export function ProductVisual({ type }: ProductVisualProps) {
             <div className="rounded-xl border border-brand/20 bg-brand/10 px-3 py-2 text-xs uppercase tracking-[0.18em] text-brand">
               Secured Panel
             </div>
-            <div className="grid grid-cols-3 gap-2">
-              {Array.from({ length: 9 }).map((_, index) => (
+            <div className="grid grid-cols-3 gap-2 overflow-hidden">
+              {Array.from({ length: 6 }).map((_, index) => (
                 <div key={index} className="aspect-square rounded-lg border border-white/10 bg-white/[0.04]" />
               ))}
             </div>

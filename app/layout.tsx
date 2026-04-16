@@ -29,6 +29,7 @@ export default function RootLayout({
     <html lang="en" className="scroll-smooth">
       <body
         className={`${manrope.variable} ${spaceGrotesk.variable} bg-canvas font-sans text-text antialiased`}
+        suppressHydrationWarning
       >
         <Navbar />
         <main>{children}</main>

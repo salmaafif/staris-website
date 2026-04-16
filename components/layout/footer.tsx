@@ -53,7 +53,6 @@ export function Footer() {
       <div className="border-t border-white/5">
         <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-5 text-xs text-muted sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
           <p>© 2026 PT Staris Semesta Perkasa. Built for industrial reliability.</p>
-          <p>PLN partnership highlighted based on the company profile PDF.</p>
         </div>
       </div>
     </footer>

@@ -24,8 +24,10 @@ export function HomepageSections() {
               {hero.title}
               <span className="mt-2 block text-brand">{hero.accent}</span>
             </h1>
-            <p className="mt-6 max-w-lg text-base leading-8 text-text/90 sm:text-lg">
-              {hero.description}
+            <p className="mt-6 max-w-lg text-base leading-[2.1] text-text sm:text-lg">
+              <span className="box-decoration-clone rounded-sm bg-brand/20 px-2 py-1 text-text">
+                {hero.description}
+              </span>
             </p>
             <div className="mt-8 flex flex-wrap gap-4">
               <Button href="/products">Explore Products</Button>
@@ -62,7 +64,7 @@ export function HomepageSections() {
 
           <Reveal delay={0.08}>
             <SectionHeader eyebrow="About Us" title={about.title} description={about.description} />
-            <blockquote className="mt-8 border-l-2 border-brand pl-5 text-sm italic leading-7 text-text/90">
+            <blockquote className="mt-8 border-l-2 border-brand pl-5 text-sm italic leading-7 text-text">
               {about.quote}
             </blockquote>
           </Reveal>
@@ -103,7 +105,7 @@ export function HomepageSections() {
                   <div className="flex flex-1 flex-col p-6">
                     <h3 className="font-display text-2xl font-semibold text-text">{product.name}</h3>
                     <p className="mt-3 text-sm leading-7 text-muted">{product.shortDescription}</p>
-                    <ul className="mt-5 space-y-2 text-sm text-text/90">
+                    <ul className="mt-5 space-y-2 text-sm text-text">
                       {product.bullets.slice(0, 3).map((bullet) => (
                         <li key={bullet} className="flex items-start gap-2">
                           <span className="mt-[0.4rem] h-1.5 w-1.5 rounded-full bg-brand" />
@@ -112,9 +114,9 @@ export function HomepageSections() {
                       ))}
                     </ul>
                     <div className="mt-6">
-                    <Button href="/products">
-                      View Products
-                    </Button>
+                      <Button href="/products">
+                        View Products
+                      </Button>
                     </div>
                   </div>
                 </article>
@@ -216,8 +218,10 @@ export function HomepageSections() {
             <div className="rounded-[2rem] border border-white/10 bg-panel p-8 text-center shadow-panel sm:p-12">
               <p className="text-xs font-semibold uppercase tracking-[0.26em] text-brand">Partnership</p>
               <h2 className="mt-4 font-display text-3xl font-bold tracking-tight text-text sm:text-4xl">{partnership.title}</h2>
-              <p className="mx-auto mt-5 max-w-3xl text-sm leading-8 text-muted sm:text-base">
-                {partnership.description}
+              <p className="mx-auto mt-5 max-w-3xl text-sm leading-[2.1]">
+                <span className="box-decoration-clone rounded-sm bg-brand/20 px-2 py-1 text-text">
+                  {partnership.description}
+                </span>
               </p>
             </div>
           </Reveal>

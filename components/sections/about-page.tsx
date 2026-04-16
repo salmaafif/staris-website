@@ -22,7 +22,7 @@ export function AboutPageSections() {
             },
             {
               title: "Partnership Basis",
-              body: "The company profile states a PLN partnership presence since 2020, forming a key trust signal in the corporate narrative.",
+              body: "PLN partnership presence since 2020, forming a key trust signal in the corporate narrative.",
             },
             {
               title: "Solution Domains",

@@ -45,7 +45,7 @@ export function MoncubePageSections() {
           <div className="mt-10 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
             {moncubeCapabilities.map((capability, index) => (
               <Reveal key={capability} delay={index * 0.04}>
-                <div className="rounded-[1.2rem] border border-white/10 bg-panel p-5 text-sm text-text/90">
+                <div className="rounded-[1.2rem] border border-white/10 bg-panel p-5 text-sm text-text">
                   {capability}
                 </div>
               </Reveal>
@@ -56,7 +56,7 @@ export function MoncubePageSections() {
 
       <section className="bg-base py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SectionHeader title="How Moncube Works" description="A simplified flow mapped from the PDF: sensors capture field condition, communication devices relay it, dashboards visualize it, and alerts support preventive response." />
+          <SectionHeader title="How Moncube Works" description="A simplified flow: sensors capture field condition, communication devices relay it, dashboards visualize it, and alerts support preventive response." />
           <div className="mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
             {moncubeTimeline.map((step, index) => (
               <Reveal key={step.title} delay={index * 0.05}>
@@ -74,7 +74,7 @@ export function MoncubePageSections() {
       <section className="py-20">
         <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-[1fr,1fr] lg:px-8">
           <Reveal>
-            <SectionHeader title="Dashboard Preview" description="The PDF shows multiple dashboard and interface views across switchgear detail, temperature, humidity, partial discharge, arc flash, and IR camera interfaces. This v1 implementation keeps a premium placeholder area ready for replacement." />
+            <SectionHeader title="Dashboard Preview" description="Multiple dashboard and interface views across switchgear detail, temperature, humidity, partial discharge, arc flash, and IR camera interfaces. This v1 implementation keeps a premium placeholder area ready for replacement." />
             <ul className="mt-8 space-y-3 text-sm leading-7 text-muted">
               {moncube.bullets.map((bullet) => (
                 <li key={bullet} className="flex items-start gap-3">
