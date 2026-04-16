@@ -1,8 +1,11 @@
+import { cn } from "@/lib/utils";
+
 interface SectionHeaderProps {
   eyebrow?: string;
   title: string;
   description?: string;
   centered?: boolean;
+  descriptionClassName?: string;
 }
 
 export function SectionHeader({
@@ -10,6 +13,7 @@ export function SectionHeader({
   title,
   description,
   centered = false,
+  descriptionClassName,
 }: SectionHeaderProps) {
   return (
     <div className={centered ? "mx-auto max-w-3xl text-center" : "max-w-2xl"}>
@@ -22,7 +26,12 @@ export function SectionHeader({
         {title}
       </h2>
       {description ? (
-        <p className="mt-4 text-sm leading-7 text-muted sm:text-base">
+        <p
+          className={cn(
+            "mt-4 text-sm leading-7 text-muted sm:text-base",
+            descriptionClassName,
+          )}
+        >
           {description}
         </p>
       ) : null}

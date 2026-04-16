@@ -8,8 +8,8 @@
   --panel: 28 28 28;
   --panel-soft: 23 23 23;
   --stroke: 85 75 46;
-  --text: 245 241 232;
-  --muted: 181 175 157;
+  --text: 251 248 242;
+  --muted: 220 214 196;
   --brand: 240 191 17;
   --brand-soft: 255 214 83;
   --brand-strong: 255 205 37;
@@ -40,4 +40,25 @@ a {
 ::selection {
   background: rgba(240, 191, 17, 0.28);
   color: rgb(var(--text));
+}
+
+@keyframes flowDash {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -120;
+  }
+}
+
+@keyframes nodePulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scale(1.18);
+    opacity: 1;
+  }
 }

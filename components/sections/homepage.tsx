@@ -1,10 +1,13 @@
+import Image from "next/image";
 import { about, benefits, hero, moncubeHighlight, partnership, products, projects, solutions, technology } from "@/lib/content";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionHeader } from "@/components/ui/section-header";
 import { AmbientLines } from "@/components/visuals/ambient-lines";
+import { CubicleCableAnimation } from "@/components/visuals/cubicle-cable-animation";
 import { DashboardPreview } from "@/components/visuals/dashboard-preview";
-import { HeroDevice } from "@/components/visuals/hero-device";
+import { ProductVisual } from "@/components/visuals/product-visual";
+import { SolutionVisual } from "@/components/visuals/solution-visual";
 
 export function HomepageSections() {
   return (
@@ -21,18 +24,18 @@ export function HomepageSections() {
               {hero.title}
               <span className="mt-2 block text-brand">{hero.accent}</span>
             </h1>
-            <p className="mt-6 max-w-lg text-base leading-8 text-muted sm:text-lg">
+            <p className="mt-6 max-w-lg text-base leading-8 text-text/90 sm:text-lg">
               {hero.description}
             </p>
             <div className="mt-8 flex flex-wrap gap-4">
-              <Button href="/#solutions">Explore Solutions</Button>
+              <Button href="/products">Explore Products</Button>
               <Button href="/#contact" variant="secondary">
                 Contact Us
               </Button>
             </div>
           </Reveal>
           <Reveal delay={0.1} className="relative z-10">
-            <HeroDevice />
+            <CubicleCableAnimation />
           </Reveal>
         </div>
       </section>
@@ -66,15 +69,16 @@ export function HomepageSections() {
         </div>
       </section>
 
-      <section id="solutions" className="bg-canvas py-20 sm:py-24">
+      <section className="bg-canvas py-20 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader centered title="Why Staris?" description="A focused solution stack built around asset protection, real-time monitoring, operational reliability, and field implementation experience." />
           <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
             {solutions.map((item, index) => (
               <Reveal key={item.title} delay={index * 0.06}>
-                <article className="group h-full rounded-[1.25rem] border border-white/10 bg-panel p-6 transition duration-300 hover:-translate-y-1 hover:border-brand/30 hover:shadow-glow">
-                  <item.icon className="h-8 w-8 text-brand" />
-                  <h3 className="mt-5 font-display text-xl font-semibold text-text">{item.title}</h3>
+                <article className="group h-full rounded-[1.25rem] border border-white/10 bg-panel p-5 transition duration-300 hover:-translate-y-1 hover:border-brand/30 hover:shadow-glow">
+                  <SolutionVisual solution={item} />
+                  <item.icon className="mt-5 h-8 w-8 text-brand" />
+                  <h3 className="mt-4 font-display text-xl font-semibold text-text">{item.title}</h3>
                   <p className="mt-3 text-sm leading-7 text-muted">{item.description}</p>
                 </article>
               </Reveal>
@@ -83,15 +87,15 @@ export function HomepageSections() {
         </div>
       </section>
 
-      <section id="products" className="bg-base py-20 sm:py-24">
+      <section className="bg-base py-20 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader centered title="Core Solutions" />
           <div className="mt-12 grid gap-6 lg:grid-cols-3">
             {products.map((product, index) => (
               <Reveal key={product.slug} delay={index * 0.08}>
                 <article className="group flex h-full flex-col overflow-hidden rounded-[1.5rem] border border-white/10 bg-panel shadow-panel transition duration-300 hover:-translate-y-1">
-                  <div className="relative h-56 overflow-hidden border-b border-white/5 bg-[radial-gradient(circle_at_top_left,rgba(255,196,0,0.2),transparent_35%),linear-gradient(145deg,#1f2c33,#090909)]">
-                    <div className="absolute inset-0 bg-diagonal-lines opacity-20" />
+                  <div className="relative h-56 overflow-hidden border-b border-white/5">
+                    <ProductVisual type={product.name} />
                     <div className="absolute bottom-4 left-4 rounded-full border border-brand/20 bg-black/65 px-3 py-1 text-xs uppercase tracking-[0.18em] text-brand">
                       {product.category}
                     </div>
@@ -108,9 +112,9 @@ export function HomepageSections() {
                       ))}
                     </ul>
                     <div className="mt-6">
-                      <Button href={product.slug === "moncube" ? "/products/moncube" : "/products"} variant={product.featured ? "primary" : "secondary"}>
-                        View Product
-                      </Button>
+                    <Button href="/products">
+                      View Products
+                    </Button>
                     </div>
                   </div>
                 </article>
@@ -133,9 +137,9 @@ export function HomepageSections() {
               ))}
             </ul>
             <div className="mt-8 flex flex-wrap gap-4">
-              <Button href="/products/moncube">View Moncube</Button>
+              <Button href="/products">See Product Line</Button>
               <Button href="/#contact" variant="secondary">
-                Request Demo
+                Contact Us
               </Button>
             </div>
           </Reveal>
@@ -145,7 +149,7 @@ export function HomepageSections() {
         </div>
       </section>
 
-      <section id="technology" className="bg-base py-20 sm:py-24">
+      <section className="bg-base py-20 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader centered title="Monitoring Technology" description="The monitoring stack is adapted from the Moncube sections of the company profile and grouped into a clear, easy-to-update feature grid." />
           <div className="mt-12 grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
@@ -162,24 +166,25 @@ export function HomepageSections() {
         </div>
       </section>
 
-      <section id="projects" className="bg-canvas py-20 sm:py-24">
+      <section className="bg-canvas py-20 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader centered title="Implementation Footprint" />
           <div className="mt-12 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
             {projects.map((project, index) => (
               <Reveal key={`${project.location}-${project.name}`} delay={index * 0.06}>
                 <article className="group overflow-hidden rounded-[1.5rem] border border-white/10 bg-panel">
-                  <div className="relative h-60 bg-[radial-gradient(circle_at_top_left,rgba(255,196,0,0.18),transparent_30%),linear-gradient(135deg,#17354a,#0d0d0d)]">
-                    <div className="absolute inset-0 transition duration-500 group-hover:scale-105">
-                      <div className="h-full w-full bg-diagonal-lines opacity-20" />
-                    </div>
-                    <div className="absolute bottom-4 left-4 rounded-full border border-brand/20 bg-black/70 px-3 py-1 text-xs uppercase tracking-[0.18em] text-brand">
-                      {project.location}
-                    </div>
+                  <div className="relative h-60 overflow-hidden">
+                    <Image
+                      src={project.image}
+                      alt={`${project.name} implementation`}
+                      fill
+                      className="object-cover transition duration-500 group-hover:scale-105"
+                      sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent" />
                   </div>
                   <div className="p-6">
                     <h3 className="font-display text-xl font-semibold text-text">{project.name}</h3>
-                    <p className="mt-3 text-sm leading-7 text-muted">{project.summary}</p>
                   </div>
                 </article>
               </Reveal>

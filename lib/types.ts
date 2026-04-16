@@ -18,6 +18,7 @@ export interface Feature {
   title: string;
   description: string;
   icon: LucideIcon;
+  visual?: "reliability" | "protection" | "monitoring" | "implementation";
 }
 
 export interface Product {
@@ -41,6 +42,7 @@ export interface ProjectReference {
   name: string;
   location: string;
   summary: string;
+  image: string;
 }
 
 export interface ContactInfo {

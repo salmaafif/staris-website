@@ -33,17 +33,15 @@ export const siteMetadata: SiteMetadata = {
 
 export const navItems: NavItem[] = [
   { label: "Home", href: "/", sectionId: "home" },
-  { label: "Solutions", href: "/#solutions", sectionId: "solutions" },
   { label: "Products", href: "/products", sectionId: "products" },
-  { label: "Technology", href: "/#technology", sectionId: "technology" },
-  { label: "Projects", href: "/#projects", sectionId: "projects" },
+  { label: "About Us", href: "/about" },
   { label: "Contact", href: "/#contact", sectionId: "contact" },
 ];
 
 export const hero = {
   eyebrow: "PLN partner since 2020",
-  title: "Operational Reliability for Critical Electrical Infrastructure",
-  accent: "Built Around Protection and Monitoring",
+  title: "Keep Power Moving",
+  accent: "See risk before it strikes.",
   description:
     "PT Staris Semesta Perkasa delivers protection and monitoring solutions that strengthen uptime, asset resilience, and field response for power system operators.",
 };
@@ -65,24 +63,28 @@ export const solutions: Feature[] = [
     description:
       "Solutions designed to reduce disturbance risk and sustain reliable performance across critical electrical assets.",
     icon: Gauge,
+    visual: "reliability",
   },
   {
     title: "Critical Asset Protection",
     description:
       "Protection layers for exposed connection points, switchgear panels, and vulnerable field equipment.",
     icon: ShieldCheck,
+    visual: "protection",
   },
   {
     title: "Real-Time Monitoring",
     description:
       "Continuous monitoring for temperature, humidity, partial discharge, arc flash, and power-health indicators.",
     icon: Radar,
+    visual: "monitoring",
   },
   {
     title: "Field-Proven Implementation",
     description:
       "Deployment experience across multiple PLN-related sites and operational environments in Indonesia.",
     icon: TowerControl,
+    visual: "implementation",
   },
 ];
 
@@ -194,34 +196,40 @@ export const benefits: Benefit[] = [
 
 export const projects: ProjectReference[] = [
   {
-    name: "Regional Installation Program",
+    name: "NTB",
     location: "NTB",
     summary: "Example implementation reference highlighted in the company profile.",
+    image: "/projects/ntb.jpg",
   },
   {
-    name: "Operational Asset Deployment",
+    name: "Manokwari",
     location: "Manokwari",
     summary: "Field implementation reference from the PDF portfolio slides.",
+    image: "/projects/manokwari.jpg",
   },
   {
-    name: "Protection Rollout",
-    location: "Timika",
-    summary: "Deployment example supporting Staris field-readiness positioning.",
-  },
-  {
-    name: "Monitoring Installation",
-    location: "Merauke",
-    summary: "Moncube-related installation documentation reference from the PDF.",
-  },
-  {
-    name: "Additional Site Reference",
+    name: "Nabire",
     location: "Nabire",
     summary: "Project footprint reference listed in the company profile material.",
+    image: "/projects/nabire.jpg",
   },
   {
-    name: "Additional Site Reference",
+    name: "Timika",
+    location: "Timika",
+    summary: "Deployment example supporting Staris field-readiness positioning.",
+    image: "/projects/timika.jpg",
+  },
+  {
+    name: "Tobelo",
+    location: "Tobelo",
+    summary: "Portfolio coverage showing broader implementation reach.",
+    image: "/projects/tobelo.jpg",
+  },
+  {
+    name: "Ternate",
     location: "Ternate",
     summary: "Portfolio coverage showing broader implementation reach.",
+    image: "/projects/ternate.jpg",
   },
 ];
 
