@@ -46,14 +46,29 @@ export const hero = {
 };
 
 export const about = {
-  title: "Safeguarding the Pulse of Electrical Operations",
+  title: "About PT Staris Semesta Perkasa",
   description:
-    "PT Staris Semesta Perkasa is a solutions company focused on improving operational reliability. Since becoming a PLN partner in 2020, the company has delivered protection and monitoring innovations for electrical infrastructure where uptime, safety, and field readiness matter most.",
-  quote:
-    "Reliability is not only about preventing failure, but about creating visibility before disruption happens.",
-  metric: "99.9%",
+    "PT Staris Semesta Perkasa adalah perusahaan yang bergerak di bidang jasa dan solusi untuk mendukung peningkatan keandalan operasional mitra. Sejak menjadi mitra PLN pada tahun 2020, perusahaan berfokus pada solusi proteksi dan monitoring untuk infrastruktur kelistrikan.",
+  quote: "Solusi yang tepat membantu operasi tetap andal, aman, dan siap menghadapi gangguan.",
+  metric: "2020",
   metricDescription:
-    "focused on operational reliability, preventive action, and long-term asset protection.",
+    "awal kemitraan dengan PLN yang menjadi fondasi penguatan pengalaman implementasi di lapangan.",
+};
+
+export const visionMission = {
+  vision:
+    "Menjadi mitra terpercaya dalam meningkatkan keandalan operasional kelistrikan melalui solusi proteksi dan monitoring yang tepat guna.",
+  missions: [
+    "Menyediakan solusi proteksi yang membantu mengurangi gangguan pada aset kelistrikan.",
+    "Menghadirkan sistem monitoring yang mendukung deteksi dini dan tindakan preventif secara lebih cepat.",
+    "Membangun kerja sama jangka panjang dengan pelayanan yang andal dan kesiapan implementasi di lapangan.",
+  ],
+};
+
+export const aboutFocus = {
+  title: "Fokus Perusahaan",
+  description:
+    "PT Staris Semesta Perkasa berfokus pada peningkatan keandalan operasional melalui solusi proteksi dan monitoring. Pengalaman sebagai mitra PLN sejak 2020 memperkuat posisi perusahaan dalam menghadirkan solusi yang relevan dengan kebutuhan lapangan.",
 };
 
 export const solutions: Feature[] = [
