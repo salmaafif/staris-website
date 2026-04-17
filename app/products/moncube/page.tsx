@@ -4,7 +4,7 @@ import { MoncubePageSections } from "@/components/sections/moncube-page";
 export const metadata: Metadata = {
   title: "Moncube Monitoring EWS | PT Staris Semesta Perkasa",
   description:
-    "Moncube is the flagship monitoring solution from PT Staris Semesta Perkasa, built for early warning visibility across switchgear environments.",
+    "Moncube adalah produk monitoring unggulan dari PT Staris Semesta Perkasa untuk visibilitas early warning pada lingkungan switchgear.",
 };
 
 export default function MoncubePage() {

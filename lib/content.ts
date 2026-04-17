@@ -26,9 +26,9 @@ import type {
 } from "@/lib/types";
 
 export const siteMetadata: SiteMetadata = {
-  title: "PT Staris Semesta Perkasa | Reliability & Monitoring Solutions",
+  title: "PT Staris Semesta Perkasa | Company Profile",
   description:
-    "Industrial electrical protection and monitoring solutions for operational reliability, with Moncube as the flagship AI-assisted switchgear monitoring system.",
+    "PT Staris Semesta Perkasa is an Indonesian reliability partner delivering protection, monitoring, and field implementation support for critical electrical assets.",
 };
 
 export const navItems: NavItem[] = [
@@ -39,10 +39,10 @@ export const navItems: NavItem[] = [
 
 export const hero = {
   eyebrow: "PLN partner since 2020",
-  title: "Keep Power Moving",
-  accent: "See risk before it strikes.",
+  title: "Operate with Confidence",
+  accent: "Reliability in the field.",
   description:
-    "PT Staris Semesta Perkasa delivers protection and monitoring solutions that strengthen uptime, asset resilience, and field response for power system operators.",
+    "PT Staris Semesta Perkasa supports operators with protection, monitoring, and field implementation capabilities to strengthen uptime, asset resilience, and preventive response.",
 };
 
 export const about = {
@@ -71,33 +71,60 @@ export const aboutFocus = {
     "PT Staris Semesta Perkasa berfokus pada peningkatan keandalan operasional melalui solusi proteksi dan monitoring. Pengalaman sebagai mitra PLN sejak 2020 memperkuat posisi perusahaan dalam menghadirkan solusi yang relevan dengan kebutuhan lapangan.",
 };
 
-export const solutions: Feature[] = [
+export const differentiators: Feature[] = [
   {
-    title: "Operational Reliability",
+    title: "Trusted partnership",
     description:
-      "Solutions designed to reduce disturbance risk and sustain reliable performance across critical electrical assets.",
+      "Anchored by long-term collaboration experience and a delivery approach built for operational environments.",
     icon: Gauge,
     visual: "reliability",
   },
   {
-    title: "Critical Asset Protection",
+    title: "Protection expertise",
     description:
-      "Protection layers for exposed connection points, switchgear panels, and vulnerable field equipment.",
+      "Focus on reducing disturbance risk on exposed electrical points and vulnerable field equipment.",
     icon: ShieldCheck,
     visual: "protection",
   },
   {
-    title: "Real-Time Monitoring",
+    title: "Monitoring readiness",
     description:
-      "Continuous monitoring for temperature, humidity, partial discharge, arc flash, and power-health indicators.",
+      "Monitoring layers designed to surface early warning signals and speed up preventive action.",
     icon: Radar,
     visual: "monitoring",
   },
   {
-    title: "Field-Proven Implementation",
+    title: "Field execution",
     description:
-      "Deployment experience across multiple PLN-related sites and operational environments in Indonesia.",
+      "Implementation experience and partner-ready support across operational sites in Indonesia.",
     icon: TowerControl,
+    visual: "implementation",
+  },
+];
+
+export const capabilities: Feature[] = [
+  {
+    title: "Assessment & planning",
+    description: "Align requirements, site constraints, and reliability priorities before deployment.",
+    icon: BrainCircuit,
+    visual: "reliability",
+  },
+  {
+    title: "Protection implementation",
+    description: "Deploy protection approaches that reduce exposure to external disturbances in the field.",
+    icon: ShieldCheck,
+    visual: "protection",
+  },
+  {
+    title: "Monitoring deployment",
+    description: "Integrate monitoring signals and visibility layers that support early warning response.",
+    icon: Radar,
+    visual: "monitoring",
+  },
+  {
+    title: "Operations support",
+    description: "Support handover, documentation, and partner coordination after installation.",
+    icon: LockKeyhole,
     visual: "implementation",
   },
 ];
@@ -107,18 +134,18 @@ export const products: Product[] = [
     slug: "moncube",
     name: "Moncube Monitoring EWS",
     shortDescription:
-      "AI-assisted early warning monitoring system for switchgear reliability and operational visibility.",
+      "Sistem monitoring early warning untuk meningkatkan keandalan switchgear dan visibilitas operasional.",
     description:
-      "Moncube is a smart monitoring platform for switchgear environments, designed to detect early anomalies, provide 24/7 dashboard visibility, and support faster preventive action before failures escalate.",
-    category: "Flagship Monitoring Solution",
+      "Moncube adalah platform monitoring untuk lingkungan switchgear yang dirancang untuk mendeteksi anomali sejak dini, menghadirkan visibilitas dashboard 24/7, dan mendukung tindakan preventif yang lebih cepat sebelum gangguan berkembang menjadi kegagalan.",
+    category: "Produk Monitoring Unggulan",
     featured: true,
     bullets: [
-      "Multi-parameter smart sensor monitoring",
-      "Real-time dashboard monitoring 24/7",
-      "AI-based predictive analytics",
-      "Supports arc, PD, humidity, temperature, DC supply, and more",
+      "Monitoring multi-parameter melalui smart sensor",
+      "Dashboard monitoring real-time 24/7",
+      "Analitik prediktif berbasis AI",
+      "Mendukung arc, PD, kelembapan, temperatur, DC supply, dan lainnya",
     ],
-    stats: ["24/7 Visibility", "AI Insights", "Early Warning"],
+    stats: ["Visibilitas 24/7", "Insight AI", "Early Warning"],
   },
   {
     slug: "cover-protector-20kv",
@@ -163,16 +190,16 @@ export const moncubeHighlight = {
 };
 
 export const technology: Feature[] = [
-  { title: "Partial Discharge", description: "Detects early insulation distress before breakdown develops.", icon: Waves },
-  { title: "Arc Flash", description: "Monitors abnormal events linked to flash and fire risk.", icon: Zap },
-  { title: "DC Supply Health", description: "Tracks support power condition that affects switching readiness.", icon: Activity },
-  { title: "Temperature", description: "Observes heat buildup on critical points and cubicle zones.", icon: Bolt },
-  { title: "Humidity", description: "Detects environmental conditions that accelerate insulation degradation.", icon: Eye },
-  { title: "Smoke Detection", description: "Adds event visibility for fire-alarm style warning signals.", icon: Siren },
-  { title: "Trip & Close Time", description: "Provides timing insight that helps reveal mechanism issues.", icon: Orbit },
-  { title: "Current & Voltage", description: "Supports live operational visibility across monitored assets.", icon: Cable },
-  { title: "Contact Wear", description: "Surfaces wear-related risk before it becomes a failure event.", icon: BadgeCheck },
-  { title: "Thermal Camera", description: "Extends hotspot visibility where image-based review is needed.", icon: BrainCircuit },
+  { title: "Partial Discharge", description: "Mendeteksi indikasi awal penurunan isolasi sebelum terjadi breakdown.", icon: Waves },
+  { title: "Arc Flash", description: "Memantau kejadian abnormal yang terkait risiko flash dan kebakaran.", icon: Zap },
+  { title: "Kesehatan DC Supply", description: "Melacak kondisi catu daya pendukung yang memengaruhi kesiapan switching.", icon: Activity },
+  { title: "Temperatur", description: "Memantau peningkatan panas pada titik kritis dan area cubicle.", icon: Bolt },
+  { title: "Kelembapan", description: "Mendeteksi kondisi lingkungan yang mempercepat degradasi isolasi.", icon: Eye },
+  { title: "Smoke Detection", description: "Menambah visibilitas kejadian melalui sinyal peringatan asap.", icon: Siren },
+  { title: "Trip & Close Time", description: "Memberi insight timing untuk membantu mengidentifikasi isu mekanisme.", icon: Orbit },
+  { title: "Arus & Tegangan", description: "Mendukung visibilitas operasional pada aset yang dimonitor.", icon: Cable },
+  { title: "Keausan Kontak", description: "Mendeteksi risiko terkait keausan sebelum menjadi kegagalan.", icon: BadgeCheck },
+  { title: "Thermal Camera", description: "Menambah visibilitas hotspot saat diperlukan review berbasis citra.", icon: BrainCircuit },
 ];
 
 export const benefits: Benefit[] = [
@@ -213,79 +240,121 @@ export const projects: ProjectReference[] = [
     name: "NTB",
     location: "NTB",
     summary: "Example implementation reference highlighted in the company profile.",
-    image: "/projects/ntb.jpg",
+    image: "/pdf-previews/page-33.png",
   },
   {
     name: "Manokwari",
     location: "Manokwari",
     summary: "Field implementation.",
-    image: "/projects/manokwari.jpg",
+    image: "/pdf-previews/page-34.png",
   },
   {
     name: "Nabire",
     location: "Nabire",
     summary: "Project footprint reference listed in the company profile material.",
-    image: "/projects/nabire.jpg",
+    image: "/pdf-previews/page-35.png",
   },
   {
     name: "Timika",
     location: "Timika",
     summary: "Deployment example supporting Staris field-readiness positioning.",
-    image: "/projects/timika.jpg",
+    image: "/pdf-previews/page-37.png",
   },
   {
     name: "Tobelo",
     location: "Tobelo",
     summary: "Portfolio coverage showing broader implementation reach.",
-    image: "/projects/tobelo.jpg",
+    image: "/pdf-previews/page-38.png",
   },
   {
     name: "Ternate",
     location: "Ternate",
     summary: "Portfolio coverage showing broader implementation reach.",
-    image: "/projects/ternate.jpg",
+    image: "/pdf-previews/page-39.png",
   },
 ];
 
 export const partnership = {
   title: "Trusted Through PLN Collaboration",
   description:
-    "The company profile states that PT Staris Semesta Perkasa has partnered with PLN since 2020. This relationship anchors the site’s trust narrative and should be treated as a prominent proof point throughout the experience.",
+    "Company profile menyatakan PT Staris Semesta Perkasa telah menjadi mitra PLN sejak 2020. Relasi ini menjadi proof point utama untuk membangun kepercayaan dan kesiapan implementasi di lapangan.",
 };
 
 export const moncubeCapabilities = [
-  "Partial discharge monitoring",
-  "Arc flash monitoring",
-  "DC supply health",
-  "Temperature and humidity monitoring",
+  "Monitoring partial discharge (PD)",
+  "Monitoring arc flash",
+  "Kesehatan DC supply",
+  "Monitoring temperatur dan kelembapan",
   "Smoke detection",
-  "Trip and close time analysis",
-  "Current and voltage monitoring",
-  "Contact wear monitoring",
-  "Cable and busbar zoning monitoring",
-  "Thermal camera support",
+  "Analisis trip & close time",
+  "Monitoring arus dan tegangan",
+  "Monitoring keausan kontak (contact wear)",
+  "Zoning monitoring untuk kabel dan busbar",
+  "Dukungan thermal camera",
 ];
 
 export const moncubeTimeline = [
   {
-    title: "Sensor Layer",
+    title: "Lapisan Sensor",
     description:
-      "Sensors capture partial discharge, arc, humidity, temperature, and supporting equipment data at cubicle level.",
+      "Sensor menangkap PD, arc, kelembapan, temperatur, dan data pendukung lain pada level cubicle.",
   },
   {
     title: "Receiver & Gateway",
     description:
-      "Receivers and gateway communication modules collect, normalize, and forward the monitored signals.",
+      "Receiver dan modul komunikasi gateway mengumpulkan, menormalkan, dan meneruskan sinyal monitoring.",
   },
   {
-    title: "Dashboard Visibility",
+    title: "Visibilitas Dashboard",
     description:
-      "Operators access monitoring views, event trends, and condition indicators through the dashboard interface.",
+      "Operator mengakses tampilan monitoring, tren kejadian, dan indikator kondisi melalui dashboard.",
   },
   {
-    title: "Alert & Analysis",
+    title: "Alert & Analisis",
     description:
-      "Early warning signals and AI-assisted analysis support preventive action before a larger failure develops.",
+      "Sinyal early warning dan analisis berbantuan AI membantu tindakan preventif sebelum gangguan berkembang menjadi kegagalan besar.",
+  },
+];
+
+export const moncubeChallenges: Benefit[] = [
+  {
+    title: "Keterbatasan inspeksi manual",
+    description:
+      "Pemeriksaan berkala tidak selalu menangkap indikasi dini; anomali bisa muncul di luar jadwal inspeksi.",
+    icon: Eye,
+  },
+  {
+    title: "Risiko gangguan yang berkembang cepat",
+    description:
+      "Partial discharge, kelembapan tinggi, atau arc dapat meningkat dalam waktu singkat tanpa peringatan yang terlihat.",
+    icon: Siren,
+  },
+  {
+    title: "Keterlambatan respons dan eskalasi",
+    description:
+      "Tanpa visibilitas real-time, tindakan preventif sering terlambat dan berdampak pada downtime serta biaya.",
+    icon: Activity,
+  },
+];
+
+export const moncubeImpacts: Benefit[] = [
+  {
+    title: "Deteksi dini yang lebih konsisten",
+    description:
+      "Membantu operator melihat indikasi gangguan lebih awal untuk menurunkan risiko kegagalan dan kejadian berulang.",
+    icon: Radar,
+  },
+  {
+    title: "Respons preventif lebih cepat",
+    description:
+      "Early warning dan event visibility membantu penentuan prioritas tindakan lapangan dan maintenance.",
+    icon: Zap,
+  },
+  {
+    title: "Dokumentasi monitoring lebih rapi",
+    description:
+      "Jejak data dan tren membantu analisis, evaluasi, dan pelaporan yang lebih terstruktur.",
+    icon: LockKeyhole,
   },
 ];
 

@@ -47,7 +47,17 @@ a {
     stroke-dashoffset: 0;
   }
   to {
-    stroke-dashoffset: -120;
+    stroke-dashoffset: -180;
+  }
+}
+
+@keyframes dashGlow {
+  0%,
+  100% {
+    opacity: 0.32;
+  }
+  50% {
+    opacity: 0.62;
   }
 }
 
@@ -55,10 +65,101 @@ a {
   0%,
   100% {
     transform: scale(1);
-    opacity: 0.55;
+    opacity: 0.5;
   }
   50% {
-    transform: scale(1.18);
+    transform: scale(1.12);
     opacity: 1;
+  }
+}
+
+@keyframes cableFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+.cable-sway {
+  animation: cableFloat 10s ease-in-out infinite;
+  will-change: transform;
+}
+
+.cable-dash {
+  animation: flowDash var(--dash-duration, 5.2s) linear infinite;
+  will-change: stroke-dashoffset;
+}
+
+.cable-dash-glow {
+  animation:
+    flowDash var(--dash-duration, 5.2s) linear infinite,
+    dashGlow 3.8s ease-in-out infinite;
+  filter: drop-shadow(0 0 10px rgba(240, 191, 17, 0.28));
+  will-change: stroke-dashoffset, opacity;
+}
+
+.cable-node {
+  animation: nodePulse var(--node-duration, 3.2s) ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes aboutSignal {
+  0% {
+    transform: translateX(0);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(var(--about-signal-distance, 260px));
+    opacity: 0;
+  }
+}
+
+.about-signal {
+  --about-signal-distance: 260px;
+  position: relative;
+  display: block;
+  height: 10px;
+  pointer-events: none;
+}
+
+.about-signal::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  transform: translateY(-50%);
+  background: rgba(240, 191, 17, 0.9);
+  filter: drop-shadow(0 0 12px rgba(240, 191, 17, 0.35));
+  animation: aboutSignal 2.6s linear infinite;
+}
+
+.about-signal--alt::before {
+  width: 6px;
+  height: 6px;
+  opacity: 0.8;
+  animation-duration: 3.1s;
+  animation-delay: 0.35s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cable-sway,
+  .cable-dash,
+  .cable-dash-glow,
+  .cable-node,
+  .about-signal::before,
+  .about-signal--alt::before {
+    animation: none !important;
   }
 }
