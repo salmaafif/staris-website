@@ -53,6 +53,30 @@ export function SolutionVisual({ solution }: SolutionVisualProps) {
     );
   }
 
+  if (solution.visual === "implementation") {
+    return (
+      <div className="relative h-40 overflow-hidden rounded-[1rem] border border-white/10 bg-[#101010]">
+        <div className={shared} />
+        <div className="absolute inset-4 rounded-[0.9rem] border border-white/10 bg-white/[0.03]">
+          <div className="absolute inset-0 bg-diagonal-lines opacity-[0.08]" aria-hidden />
+          <div className="absolute inset-0 grid grid-cols-6 gap-2 p-3 opacity-80" aria-hidden>
+            {Array.from({ length: 24 }).map((_, index) => (
+              <div key={index} className="rounded-md border border-white/10 bg-white/[0.02]" />
+            ))}
+          </div>
+          {[{ left: "22%", top: "28%" }, { left: "62%", top: "38%" }, { left: "42%", top: "68%" }].map((pos) => (
+            <div
+              key={`${pos.left}-${pos.top}`}
+              className="absolute h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand shadow-[0_0_16px_rgba(240,191,17,0.22)]"
+              style={pos}
+              aria-hidden
+            />
+          ))}
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="relative h-40 overflow-hidden rounded-[1rem] border border-white/10 bg-[#101010]">
       <div className={shared} />

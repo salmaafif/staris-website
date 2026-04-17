@@ -9,6 +9,7 @@ import {
   useTransform,
 } from "framer-motion";
 import { useRef } from "react";
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/ui/reveal";
 import { AmbientLines } from "@/components/visuals/ambient-lines";
@@ -122,10 +123,16 @@ export function HomeHero({ hero }: { hero: HeroContent }) {
           </p>
 
           <div className="mt-10 flex flex-wrap justify-center gap-4">
-            <Button href="/products">Explore Products</Button>
-            <Button href="/#contact" variant="secondary">
-              Contact Us
+            <Button href="/#contact">Request Consultation</Button>
+            <Button href="/about" variant="secondary">
+              Company Overview
             </Button>
+          </div>
+
+          <div className="mt-5 text-xs font-semibold uppercase tracking-[0.22em] text-muted">
+            <Link href="/products" className="text-brand transition hover:text-brand-strong hover:underline">
+              Explore Products
+            </Link>
           </div>
         </Reveal>
       </motion.div>
