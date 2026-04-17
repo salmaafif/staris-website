@@ -1,6 +1,7 @@
 import { products } from "@/lib/content";
 import { Button } from "@/components/ui/button";
 import { CoverProtectorSection } from "@/components/sections/cover-protector-section";
+import { MoncubeSpotlightSection } from "@/components/sections/moncube-spotlight";
 import { PanelProtectionSection } from "@/components/sections/panel-protection-section";
 import { ProductsHero } from "@/components/sections/products-hero";
 import { Reveal } from "@/components/ui/reveal";
@@ -8,14 +9,17 @@ import { SectionHeader } from "@/components/ui/section-header";
 import { ProductVisual } from "@/components/visuals/product-visual";
 
 export function ProductsPageSections() {
-  const featured = products.find((item) => item.featured) ?? products[0];
-  const others = products.filter((item) => item.slug !== featured.slug);
+  const moncube = products.find((item) => item.slug === "moncube");
+  const catalog = products.filter((item) => item.slug !== "moncube");
 
   return (
     <div className="bg-black pt-28">
-      <ProductsHero featured={featured} />
+      <ProductsHero />
 
-      {others.map((product, index) => {
+      {moncube ? <MoncubeSpotlightSection product={moncube} /> : null}
+
+      <div id="product-list">
+      {catalog.map((product, index) => {
         if (product.slug === "cover-protector-20kv") {
           return <CoverProtectorSection key={product.slug} product={product} />;
         }
@@ -47,21 +51,19 @@ export function ProductsPageSections() {
                       descriptionClassName="text-text"
                     />
                     <div className="mt-8 flex gap-4">
-                      <Button href={product.slug === "moncube" ? "/products/moncube" : "/#contact"}>
-                        {product.slug === "moncube" ? "Lihat Produk" : "Minta Detail"}
-                      </Button>
+                      <Button href="/#contact">Minta Detail</Button>
                     </div>
                   </div>
 
-                    <article className="flex min-h-[28rem] flex-col overflow-hidden rounded-[2rem] border border-white/10 bg-panel/90 shadow-[0_0_0_1px_rgba(255,196,0,0.05),0_28px_96px_rgba(0,0,0,0.55)] ring-1 ring-brand/10 backdrop-blur-sm sm:h-[30rem]">
-                      <div className="relative flex h-56 items-center justify-center overflow-hidden border-b border-white/10 sm:h-60">
-                        <ProductVisual type={product.name} />
-                      </div>
-                      <div className="flex flex-1 flex-col p-8 sm:p-9">
-                        <ul className="space-y-3 text-sm text-text">
-                          {product.bullets.map((bullet) => (
-                            <li key={bullet} className="flex items-start gap-3">
-                              <span className="mt-[0.45rem] h-1.5 w-1.5 shrink-0 rounded-full bg-brand" />
+                  <article className="flex min-h-[28rem] flex-col overflow-hidden rounded-[2rem] border border-white/10 bg-panel/90 shadow-[0_0_0_1px_rgba(255,196,0,0.05),0_28px_96px_rgba(0,0,0,0.55)] ring-1 ring-brand/10 backdrop-blur-sm sm:h-[30rem]">
+                    <div className="relative flex h-56 items-center justify-center overflow-hidden border-b border-white/10 sm:h-60">
+                      <ProductVisual type={product.name} />
+                    </div>
+                    <div className="flex flex-1 flex-col p-8 sm:p-9">
+                      <ul className="space-y-3 text-sm text-text">
+                        {product.bullets.map((bullet) => (
+                          <li key={bullet} className="flex items-start gap-3">
+                            <span className="mt-[0.45rem] h-1.5 w-1.5 shrink-0 rounded-full bg-brand" />
                             <span className="leading-relaxed">{bullet}</span>
                           </li>
                         ))}
@@ -74,6 +76,7 @@ export function ProductsPageSections() {
           </section>
         );
       })}
+      </div>
     </div>
   );
 }
