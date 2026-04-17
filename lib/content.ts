@@ -48,12 +48,50 @@ export const hero = {
 export const about = {
   title: "About PT Staris Semesta Perkasa",
   description:
-    "PT Staris Semesta Perkasa adalah perusahaan yang bergerak di bidang jasa dan solusi untuk mendukung peningkatan keandalan operasional mitra. Sejak menjadi mitra PLN pada tahun 2020, perusahaan berfokus pada solusi proteksi dan monitoring untuk infrastruktur kelistrikan.",
-  quote: "Solusi yang tepat membantu operasi tetap andal, aman, dan siap menghadapi gangguan.",
-  metric: "2020",
+    "PT Staris Semesta Perkasa adalah perusahaan yang bergerak di bidang engineering and construction. Perusahaan ini didirikan sebagai respons atas peluang yang terus berkembang di dunia konstruksi dan engineering di Indonesia, dengan dukungan sumber daya manusia yang berpengalaman dan kompeten di bidangnya.",
+  quote: "Delivering quality projects to world class standards.",
+  metric: "2022",
   metricDescription:
-    "awal kemitraan dengan PLN yang menjadi fondasi penguatan pengalaman implementasi di lapangan.",
+    "tahun berdirinya PT Staris Semesta Perkasa sebagaimana tercantum dalam company profile.",
 };
+
+export const companyOverview = [
+  {
+    title: "Didirikan",
+    body: "PT Staris Semesta Perkasa resmi berdiri pada 10 Februari 2022 sebagai bentuk respons terhadap peluang di bidang konstruksi dan engineering yang terus berkembang di Indonesia.",
+  },
+  {
+    title: "Bidang Usaha",
+    body: "Perusahaan bergerak di bidang Engineering, General Contractor, Supplier, dan Maintenance Service dengan orientasi pada kualitas layanan dan kepuasan klien.",
+  },
+  {
+    title: "Komitmen Kerja",
+    body: "Setiap pekerjaan dijalankan dengan perencanaan yang baik, implementasi yang cermat, pengendalian yang efektif dan efisien, serta standar K3 dan lingkungan kerja yang diperhatikan.",
+  },
+  {
+    title: "Legalitas & Kepercayaan",
+    body: "Company profile juga menampilkan legalitas perusahaan seperti SK Menkumham, surat domisili, NIB, serta dokumentasi pengujian independen sebagai bagian dari kredibilitas perusahaan.",
+  },
+];
+
+export const companyDetails = [
+  {
+    label: "Nama Perusahaan",
+    value: "PT Staris Semesta Perkasa",
+  },
+  {
+    label: "Tagline",
+    value: "Engineering and Construction",
+  },
+  {
+    label: "Lokasi Kantor",
+    value: "Jl. Abdul Wahab Siamin Ruko Villa Bukit Mas Blok RF-11, Kecamatan Dukuh Pakis, Surabaya 60225",
+  },
+  {
+    label: "Kontak",
+    value: "starissemesta@gmail.com • +62 812 17382016",
+  },
+];
 
 export const visionMission = {
   title: "Visi, misi, dan nilai perusahaan",
@@ -543,11 +581,12 @@ export const moncubeImpacts: Benefit[] = [
 ];
 
 export const contactInfo: ContactInfo = {
-  address: "Address placeholder for PT Staris Semesta Perkasa",
-  email: "info@placeholder-staris.co.id",
-  phone: "+62 xxx xxxx xxxx",
+  address:
+    "Jl. Abdul Wahab Siamin Ruko Villa Bukit Mas Blok RF-11, Kecamatan Dukuh Pakis, Surabaya 60225",
+  email: "starissemesta@gmail.com",
+  phone: "+62 812 17382016",
   socials: [
-    { label: "LinkedIn", href: "#" },
-    { label: "Instagram", href: "#" },
+    { label: "Email", href: "mailto:starissemesta@gmail.com" },
+    { label: "WhatsApp", href: "https://wa.me/6281217382016" },
   ],
 };

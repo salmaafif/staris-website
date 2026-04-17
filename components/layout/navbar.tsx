@@ -69,7 +69,7 @@ export function Navbar() {
             priority
           />
           <span className="font-brand text-lg font-bold uppercase tracking-[0.18em] text-brand">
-            STARIS
+            PT STARIS SEMESTA PERKASA
           </span>
         </Link>
 

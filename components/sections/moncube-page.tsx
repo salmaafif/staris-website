@@ -185,11 +185,11 @@ export function MoncubePageSections() {
             />
           </Reveal>
 
-          <div className="mt-12 grid gap-6 lg:grid-cols-2">
-            <Reveal delay={0.06}>
+          <div className="mt-12 grid items-stretch gap-6 lg:grid-cols-2">
+            <Reveal delay={0.06} className="h-full">
               <AISuggestionsVisual />
             </Reveal>
-            <Reveal delay={0.12}>
+            <Reveal delay={0.12} className="h-full">
               <AIChatVisual />
             </Reveal>
           </div>

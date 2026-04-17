@@ -38,7 +38,7 @@ export function AIChatVisual() {
   const current = chatMessages[activeChat];
 
   return (
-    <div className="relative overflow-hidden rounded-[1.6rem] border border-white/10 bg-[#111] shadow-panel">
+    <div className="relative flex h-full min-h-[660px] flex-col overflow-hidden rounded-[1.6rem] border border-white/10 bg-[#111] shadow-panel">
       <div className="absolute inset-0 bg-diagonal-lines opacity-[0.05]" />
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_20%,rgba(240,191,17,0.06),transparent_50%)]" />
 
@@ -61,7 +61,7 @@ export function AIChatVisual() {
       </div>
 
       {/* Chat area */}
-      <div className="relative min-h-[260px] sm:min-h-[280px] px-5 py-5 sm:px-6">
+      <div className="relative flex-1 px-5 py-5 sm:px-6">
         <AnimatePresence mode="wait">
           <motion.div
             key={activeChat}

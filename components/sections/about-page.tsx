@@ -1,4 +1,4 @@
-import { about, visionMission } from "@/lib/content";
+import { about, companyDetails, companyOverview, visionMission } from "@/lib/content";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionHeader } from "@/components/ui/section-header";
 
@@ -10,6 +10,48 @@ export function AboutPageSections() {
           <Reveal>
             <SectionHeader eyebrow="About PT Staris Semesta Perkasa" title={about.title} description={about.description} centered />
           </Reveal>
+
+          <div className="mt-12 grid gap-4 md:grid-cols-2">
+            {companyDetails.map((item, index) => (
+              <Reveal key={item.label} delay={index * 0.05}>
+                <article className="h-full rounded-[1.4rem] border border-white/10 bg-panel p-6">
+                  <p className="text-xs font-semibold uppercase tracking-[0.24em] text-brand">
+                    {item.label}
+                  </p>
+                  <p className="mt-4 text-sm leading-7 text-text">
+                    {item.value}
+                  </p>
+                </article>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-20">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <Reveal>
+            <SectionHeader
+              eyebrow="Company Overview"
+              title="Informasi umum perusahaan"
+              description="Ringkasan profil umum PT Staris Semesta Perkasa berdasarkan company profile yang Anda lampirkan."
+            />
+          </Reveal>
+
+          <div className="mt-10 grid gap-6 md:grid-cols-2">
+            {companyOverview.map((item, index) => (
+              <Reveal key={item.title} delay={index * 0.06}>
+                <article className="h-full rounded-[1.5rem] border border-white/10 bg-panel p-7">
+                  <h3 className="font-display text-2xl font-semibold text-text">
+                    {item.title}
+                  </h3>
+                  <p className="mt-4 text-sm leading-8 text-muted">
+                    {item.body}
+                  </p>
+                </article>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </section>
 
