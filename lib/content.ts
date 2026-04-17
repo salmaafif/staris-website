@@ -56,12 +56,31 @@ export const about = {
 };
 
 export const visionMission = {
-  vision:
-    "Menjadi mitra terpercaya dalam meningkatkan keandalan operasional kelistrikan melalui solusi proteksi dan monitoring yang tepat guna.",
-  missions: [
-    "Menyediakan solusi proteksi yang membantu mengurangi gangguan pada aset kelistrikan.",
-    "Menghadirkan sistem monitoring yang mendukung deteksi dini dan tindakan preventif secara lebih cepat.",
-    "Membangun kerja sama jangka panjang dengan pelayanan yang andal dan kesiapan implementasi di lapangan.",
+  title: "Visi, misi, dan nilai perusahaan",
+  description:
+    "Landasan utama perusahaan dalam membangun kualitas layanan, arah pertumbuhan, dan standar kerja jangka panjang.",
+  items: [
+    {
+      key: "vision",
+      label: "Vision",
+      heading: "Visi",
+      body:
+        "Menjadi pemimpin pasar regional dalam penyediaan layanan rekayasa sipil dan konstruksi bangunan.",
+    },
+    {
+      key: "mission",
+      label: "Mission",
+      heading: "Misi",
+      body:
+        "Menjadi perusahaan konstruksi engineering kelas dunia yang menyediakan layanan efisien, terjangkau, berkelanjutan, dan cost effective dengan tingkat kualitas terbaik.",
+    },
+    {
+      key: "values",
+      label: "Values",
+      heading: "Nilai",
+      body:
+        "Menjaga standar tertinggi dalam profesionalisme, integritas, kreativitas, dan sikap positif, serta memberikan hasil kerja yang memenuhi bahkan melampaui ekspektasi melalui solusi yang cepat, tepat, dan berkelanjutan.",
+    },
   ],
 };
 
@@ -188,6 +207,171 @@ export const moncubeHighlight = {
     "Gateway communication to dashboard and analytics layer",
   ],
 };
+
+export const moncubeCaseStudy = {
+  eyebrow: "AI-Powered Monitoring & Analysis Platform",
+  title: "MonCube",
+  summary:
+    "AI-Powered Monitoring & Analysis Platform for Electrical Infrastructure — real-time monitoring, predictive analytics, and intelligent maintenance management.",
+  intro:
+    "MonCube is an end-to-end platform that connects IoT sensors on switchgears, cubicles, and transformers to AI-driven analytics — giving operators full visibility, predictive insights, and actionable maintenance workflows from a single dashboard.",
+  tags: ["AI/ML", "IoT", "Industrial", "Kubernetes"],
+  overviewCards: [
+    {
+      title: "Real-Time IoT Monitoring",
+      description:
+        "Continuous surveillance of electrical infrastructure through IoT sensors — temperature, partial discharge, current, voltage, and more.",
+    },
+    {
+      title: "AI-Powered Analytics",
+      description:
+        "Machine learning models calculate Health, Critical, and Risk indexes to classify equipment condition and predict failures before they happen.",
+    },
+    {
+      title: "Predictive Maintenance",
+      description:
+        "Shift from reactive to proactive maintenance — automated ticketing, mobile field operations, and SLA-driven resolution workflows.",
+    },
+    {
+      title: "Business Intelligence",
+      description:
+        "Transform operational data into cost avoidance calculations, risk reports, and investment justification documentation.",
+    },
+  ],
+};
+
+export const moncubeDashboardViews = [
+  {
+    title: "Interactive Dashboard",
+    description:
+      "Real-time status per location with color-coded severity, trend graphs per parameter, and device condition classification. Operators see health indexes at a glance and drill into details instantly.",
+    icon: "📊",
+  },
+  {
+    title: "Control Room Monitoring Wall",
+    description:
+      "Dedicated large-screen mode built for control rooms and NOCs. Auto-refreshes data, auto-rotates between locations, and highlights critical alarms with prominent visual indicators.",
+    icon: "🖥️",
+  },
+  {
+    title: "Geographic Map View",
+    description:
+      "Status overlays on a geographic map — drill down from a national overview to individual cubicles. Every point carries live health data and alarm state.",
+    icon: "🗺️",
+  },
+  {
+    title: "Mobile Field Access",
+    description:
+      "Compact monitoring on the go — field engineers receive push notifications for critical alarms, view cubicle status, and manage tickets from their mobile devices.",
+    icon: "📱",
+  },
+];
+
+export const moncubeMaintenanceWorkflow = [
+  {
+    title: "Maintenance Ticketing",
+    description:
+      "Tickets auto-generated from alarms or created manually by engineers. Full lifecycle tracking with SLA enforcement.",
+    bullets: [
+      "Tenant, location, device, parameters, priority, SLA",
+      "Reopenable if anomaly recurs",
+      "History for performance evaluation",
+    ],
+  },
+  {
+    title: "Mobile App",
+    description:
+      "Field engineers receive real-time notifications, claim tickets, upload documentation, and update status on the go.",
+    bullets: [
+      "Compact monitoring per Region / Unit / Cubicle",
+      "Photo upload & field notes",
+      "Critical alarm push notifications",
+    ],
+  },
+  {
+    title: "Alarm & Logging",
+    description:
+      "Every alarm event is timestamped and stored with before/after status. Fully searchable by location, date, or anomaly type.",
+    bullets: [
+      "Parameter-based trigger tracking",
+      "Status transition history",
+      "Exportable audit trail",
+    ],
+  },
+];
+
+export const moncubeBusinessIntel = [
+  {
+    title: "Risk & Cost Calculator",
+    description:
+      "Automatically quantify operational risk from alarm trends and degradation curves. Compare repair-vs-replace scenarios with evidence-based cost models.",
+    bullets: [
+      "Compound risk scoring from alarm frequency & degradation",
+      "Side-by-side: maintenance cost vs. full replacement",
+      "Operational loss & downtime revenue impact",
+      "Auto-generated investment justification documents",
+    ],
+  },
+  {
+    title: "Automated Executive Reports",
+    description:
+      "Scheduled weekly and monthly intelligence briefs — synthesizing alarm data, health trends, and financial impact into presentation-ready formats.",
+    bullets: [
+      "Weekly brief: alarm summaries, open tickets, degrading assets",
+      "Monthly digest: HI/RI trends, downtime analysis, cost trajectory",
+      "Maintenance effectiveness scoring & benchmark comparison",
+      "Strategic CAPEX recommendations with supporting data",
+    ],
+  },
+];
+
+export const moncubeScadaIntegration = [
+  {
+    title: "Modbus TCP Server",
+    description:
+      "MonCube acts as a Modbus TCP server — existing SCADA systems pull processed data using standard Modbus read operations on port 502.",
+  },
+  {
+    title: "SCADA-Ready Registers",
+    description:
+      "Health indexes, alarm states, and sensor readings are mapped to Modbus registers — plug-and-play for any SCADA/HMI system.",
+  },
+  {
+    title: "Bridge Legacy & Modern",
+    description:
+      "Existing SCADA infrastructure gains AI-powered insights and predictive analytics without replacing any hardware or control systems.",
+  },
+];
+
+export const moncubePlatformFeatures = [
+  {
+    title: "Multi-Tenancy",
+    description: "Serve multiple business units from one centralized system.",
+    bullets: [
+      "Data, user, alarm & dashboard isolation",
+      "Location grouping: region → unit → cubicle",
+      "Per-tenant rule & alarm configuration",
+    ],
+  },
+  {
+    title: "Security & Access",
+    description: "Role-based access control for every user type.",
+    bullets: [
+      "Roles: Admin, Engineer, Viewer",
+      "Tenant-based data isolation",
+      "Monitoring only — no device control",
+    ],
+  },
+  {
+    title: "Responsive Web & Mobile",
+    description: "Access from desktop, tablet, or mobile with optimized UX.",
+    bullets: [
+      "Lightweight monitoring interface",
+      "Fast load times & real-time updates",
+      "Native mobile app with push notifications",
+    ],
+  },
+];
 
 export const technology: Feature[] = [
   { title: "Partial Discharge", description: "Mendeteksi indikasi awal penurunan isolasi sebelum terjadi breakdown.", icon: Waves },
