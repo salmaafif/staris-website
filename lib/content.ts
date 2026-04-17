@@ -48,7 +48,7 @@ export const hero = {
 export const about = {
   title: "Tentang PT Staris Semesta Perkasa",
   description:
-    "PT Staris Semesta Perkasa adalah perusahaan yang bergerak di bidang engineering and construction. Perusahaan ini didirikan sebagai respons atas peluang yang terus berkembang di dunia konstruksi dan engineering di Indonesia, dengan dukungan sumber daya manusia yang berpengalaman dan kompeten di bidangnya.",
+    "PT Staris Semesta Perkasa merupakan perusahaan engineering and construction yang hadir untuk menjawab kebutuhan proyek dengan pendekatan kerja yang terstruktur, tenaga yang kompeten, dan orientasi kuat pada kualitas hasil.",
   quote: "Delivering quality projects to world class standards.",
   metric: "2022",
   metricDescription:
@@ -58,19 +58,19 @@ export const about = {
 export const companyOverview = [
   {
     title: "Didirikan",
-    body: "PT Staris Semesta Perkasa resmi berdiri pada 10 Februari 2022 sebagai bentuk respons terhadap peluang di bidang konstruksi dan engineering yang terus berkembang di Indonesia.",
+    body: "Perusahaan resmi berdiri pada 10 Februari 2022 dan menjadi dasar pembentukan organisasi yang fokus pada kebutuhan engineering dan konstruksi yang terus berkembang di Indonesia.",
   },
   {
     title: "Bidang Usaha",
-    body: "Perusahaan bergerak di bidang Engineering, General Contractor, Supplier, dan Maintenance Service dengan orientasi pada kualitas layanan dan kepuasan klien.",
+    body: "Ruang lingkup layanan mencakup engineering, general contractor, supplier, dan maintenance service, sehingga perusahaan dapat mendukung kebutuhan proyek secara lebih menyeluruh.",
   },
   {
     title: "Komitmen Kerja",
-    body: "Setiap pekerjaan dijalankan dengan perencanaan yang baik, implementasi yang cermat, pengendalian yang efektif dan efisien, serta standar K3 dan lingkungan kerja yang diperhatikan.",
+    body: "Setiap pekerjaan dijalankan dengan perencanaan yang matang, implementasi yang cermat, pengendalian yang efektif, serta perhatian pada standar K3 dan lingkungan kerja.",
   },
   {
     title: "Legalitas & Kepercayaan",
-    body: "Company profile juga menampilkan legalitas perusahaan seperti SK Menkumham, surat domisili, NIB, serta dokumentasi pengujian independen sebagai bagian dari kredibilitas perusahaan.",
+    body: "Kredibilitas perusahaan diperkuat oleh legalitas seperti SK Menkumham, surat domisili, NIB, serta dokumentasi pengujian independen yang mendukung tingkat kepercayaan klien.",
   },
 ];
 
@@ -94,7 +94,7 @@ export const companyDetails = [
 ];
 
 export const visionMission = {
-  title: "Visi, misi, dan nilai perusahaan",
+  title: "Visi, Misi, & Nilai Perusahaan",
   description:
     "Landasan utama perusahaan dalam membangun kualitas layanan, arah pertumbuhan, dan standar kerja jangka panjang.",
   items: [
