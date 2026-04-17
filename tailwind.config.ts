@@ -28,6 +28,7 @@ const config: Config = {
       },
       fontFamily: {
         display: ["var(--font-space)"],
+        brand: ["var(--font-brand)", "var(--font-space)"],
         sans: ["var(--font-manrope)"],
       },
       backgroundImage: {

@@ -4,13 +4,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { navItems } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
 export function Navbar() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
   const isActive = (href: string) => {
     if (href === "/") return pathname === "/";
@@ -19,20 +20,56 @@ export function Navbar() {
     return false;
   };
 
+  useEffect(() => {
+    let ticking = false;
+
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+
+      window.requestAnimationFrame(() => {
+        setScrolled(window.scrollY > 10);
+        ticking = false;
+      });
+    };
+
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const navLinkBaseClassName = useMemo(
+    () =>
+      "relative text-sm text-muted transition-colors duration-300 ease-out hover:text-text after:absolute after:-bottom-1 after:left-0 after:h-[2px] after:w-0 after:rounded-full after:bg-brand after:transition-[width] after:duration-300 after:ease-out hover:after:w-full",
+    [],
+  );
+
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-black/65 backdrop-blur-xl">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
-        <Link href="/" className="flex items-center gap-3">
+    <header
+      className={cn(
+        "sticky inset-x-0 top-0 z-50 border-b transition-[background-color,border-color,backdrop-filter,box-shadow] duration-[400ms] ease-out",
+        scrolled
+          ? "border-white/10 bg-black/70 shadow-panel backdrop-blur-xl supports-[backdrop-filter]:bg-black/60"
+          : "border-transparent bg-black/95 shadow-none backdrop-blur-0 supports-[backdrop-filter]:bg-black/95",
+      )}
+    >
+      <div
+        className={cn(
+          "mx-auto flex max-w-7xl items-center justify-between px-5 sm:px-7 lg:px-8 transition-[padding] duration-[400ms] ease-out",
+          scrolled ? "py-3" : "py-5",
+        )}
+      >
+        <Link href="/" className="group flex items-center gap-3">
           <Image
-            src="/logo-staris.svg"
+            src="/logo-staris-navbar.svg"
             alt="PT Staris Semesta Perkasa logo"
-            width={34}
-            height={28}
-            className="h-8 w-auto"
+            width={32}
+            height={32}
+            className="h-8 w-auto transition duration-300 ease-out group-hover:drop-shadow-[0_0_14px_rgba(255,211,29,0.28)]"
             priority
           />
-          <span className="font-display text-lg font-bold uppercase tracking-[0.18em] text-brand">
-            Staris Semesta Perkasa
+          <span className="font-brand text-lg font-bold uppercase tracking-[0.18em] text-brand">
+            STARIS
           </span>
         </Link>
 
@@ -42,8 +79,10 @@ export function Navbar() {
               key={item.label}
               href={item.href}
               className={cn(
-                "text-sm transition-colors hover:text-text",
-                isActive(item.href) ? "text-brand" : "text-muted",
+                navLinkBaseClassName,
+                isActive(item.href)
+                  ? "text-brand font-semibold after:w-full"
+                  : "",
               )}
             >
               {item.label}
@@ -70,8 +109,10 @@ export function Navbar() {
                 key={item.label}
                 href={item.href}
                 className={cn(
-                  "text-sm transition-colors hover:text-text",
-                  isActive(item.href) ? "text-brand" : "text-muted",
+                  navLinkBaseClassName,
+                  isActive(item.href)
+                    ? "text-brand font-semibold after:w-full"
+                    : "",
                 )}
                 onClick={() => setOpen(false)}
               >

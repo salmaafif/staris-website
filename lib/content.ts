@@ -213,37 +213,37 @@ export const projects: ProjectReference[] = [
     name: "NTB",
     location: "NTB",
     summary: "Example implementation reference highlighted in the company profile.",
-    image: "/projects/ntb.jpg",
+    image: "/pdf-previews/page-33.png",
   },
   {
     name: "Manokwari",
     location: "Manokwari",
     summary: "Field implementation.",
-    image: "/projects/manokwari.jpg",
+    image: "/pdf-previews/page-34.png",
   },
   {
     name: "Nabire",
     location: "Nabire",
     summary: "Project footprint reference listed in the company profile material.",
-    image: "/projects/nabire.jpg",
+    image: "/pdf-previews/page-35.png",
   },
   {
     name: "Timika",
     location: "Timika",
     summary: "Deployment example supporting Staris field-readiness positioning.",
-    image: "/projects/timika.jpg",
+    image: "/pdf-previews/page-37.png",
   },
   {
     name: "Tobelo",
     location: "Tobelo",
     summary: "Portfolio coverage showing broader implementation reach.",
-    image: "/projects/tobelo.jpg",
+    image: "/pdf-previews/page-38.png",
   },
   {
     name: "Ternate",
     location: "Ternate",
     summary: "Portfolio coverage showing broader implementation reach.",
-    image: "/projects/ternate.jpg",
+    image: "/pdf-previews/page-39.png",
   },
 ];
 

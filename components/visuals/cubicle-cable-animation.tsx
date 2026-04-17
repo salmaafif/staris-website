@@ -1,3 +1,5 @@
+import type { CSSProperties } from "react";
+
 const cablePaths = [
   "M16 56 C64 56, 72 18, 120 18 S176 56, 228 56",
   "M24 104 C72 104, 90 72, 138 72 S196 112, 246 112",
@@ -16,7 +18,7 @@ export function CubicleCableAnimation() {
       <div className="absolute right-10 top-10 bottom-10 w-20 rounded-[1.2rem] border border-white/10 bg-white/[0.02]" />
 
       <div className="absolute inset-[3.75rem] [perspective:1400px]">
-        <div className="relative h-full w-full [transform:rotateX(18deg)_rotateY(-12deg)]">
+        <div className="cable-sway relative h-full w-full [transform:rotateX(18deg)_rotateY(-12deg)]">
           <svg
             viewBox="0 0 270 180"
             className="absolute left-6 top-12 h-[230px] w-[420px] overflow-visible"
@@ -32,12 +34,26 @@ export function CubicleCableAnimation() {
                 />
                 <path
                   d={path}
-                  className="fill-none stroke-brand/90"
-                  strokeWidth="5"
+                  className="cable-dash-glow fill-none stroke-brand/45"
+                  strokeWidth="9"
                   strokeLinecap="round"
-                  strokeDasharray="8 14"
+                  strokeDasharray="10 18"
+                  style={
+                    {
+                      "--dash-duration": `${5.2 + index * 0.6}s`,
+                    } as CSSProperties
+                  }
+                />
+                <path
+                  d={path}
+                  className="cable-dash fill-none stroke-brand/95"
+                  strokeWidth="5.5"
+                  strokeLinecap="round"
                   style={{
-                    animation: `flowDash ${4 + index * 0.6}s linear infinite`,
+                    strokeDasharray: "10 18",
+                    ...({
+                      "--dash-duration": `${5.2 + index * 0.6}s`,
+                    } as CSSProperties),
                   }}
                 />
               </g>
@@ -54,8 +70,12 @@ export function CubicleCableAnimation() {
           ].map((position, index) => (
             <div
               key={position}
-              className={`absolute ${position} h-4 w-4 rounded-full border border-brand/40 bg-brand shadow-glow`}
-              style={{ animation: `nodePulse ${2.8 + index * 0.22}s ease-in-out infinite` }}
+              className={`cable-node absolute ${position} h-3.5 w-3.5 rounded-full border border-brand/40 bg-brand shadow-glow before:absolute before:inset-[-8px] before:rounded-full before:bg-brand/10 before:blur-md`}
+              style={
+                {
+                  "--node-duration": `${3.2 + index * 0.24}s`,
+                } as CSSProperties
+              }
             />
           ))}
 

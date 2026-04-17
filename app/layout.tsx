@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Manrope, Space_Grotesk } from "next/font/google";
+import { Manrope, Orbitron, Space_Grotesk } from "next/font/google";
 import { Footer } from "@/components/layout/footer";
 import { Navbar } from "@/components/layout/navbar";
 import { siteMetadata } from "@/lib/content";
@@ -15,6 +15,12 @@ const spaceGrotesk = Space_Grotesk({
   variable: "--font-space",
 });
 
+const orbitron = Orbitron({
+  subsets: ["latin"],
+  weight: ["700", "800"],
+  variable: "--font-brand",
+});
+
 export const metadata: Metadata = {
   title: siteMetadata.title,
   description: siteMetadata.description,
@@ -28,7 +34,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="scroll-smooth">
       <body
-        className={`${manrope.variable} ${spaceGrotesk.variable} bg-canvas font-sans text-text antialiased`}
+        className={`${manrope.variable} ${spaceGrotesk.variable} ${orbitron.variable} bg-canvas font-sans text-text antialiased`}
         suppressHydrationWarning
       >
         <Navbar />

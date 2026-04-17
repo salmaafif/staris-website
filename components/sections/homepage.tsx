@@ -3,61 +3,24 @@ import { about, benefits, hero, moncubeHighlight, partnership, products, project
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionHeader } from "@/components/ui/section-header";
-import { AmbientLines } from "@/components/visuals/ambient-lines";
-import { CubicleCableAnimation } from "@/components/visuals/cubicle-cable-animation";
+import { HomeHero } from "@/components/sections/home-hero";
+import { AboutOfferAnimation } from "@/components/visuals/about-offer-animation";
 import { DashboardPreview } from "@/components/visuals/dashboard-preview";
 import { ProductVisual } from "@/components/visuals/product-visual";
 import { SolutionVisual } from "@/components/visuals/solution-visual";
+import { ImplementationFootprint } from "@/components/sections/implementation-footprint";
 
 export function HomepageSections() {
   return (
     <>
-      <section id="home" className="relative overflow-hidden border-b border-white/5 bg-canvas pt-28">
-        <AmbientLines />
-        <div className="mx-auto grid max-w-7xl gap-16 px-4 pb-20 pt-8 sm:px-6 lg:grid-cols-2 lg:px-8 lg:pb-28 lg:pt-14">
-          <Reveal className="relative z-10">
-            <div className="inline-flex items-center gap-3 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs uppercase tracking-[0.22em] text-brand">
-              <span className="h-2 w-2 rounded-full bg-brand animate-pulseGlow" />
-              {hero.eyebrow}
-            </div>
-            <h1 className="mt-6 max-w-xl font-display text-5xl font-bold leading-[0.92] tracking-tight text-text sm:text-6xl lg:text-7xl">
-              {hero.title}
-              <span className="mt-2 block text-brand">{hero.accent}</span>
-            </h1>
-            <p className="mt-6 max-w-lg text-base leading-[2.1] text-text sm:text-lg">
-              <span className="box-decoration-clone rounded-sm bg-brand/20 px-2 py-1 text-text">
-                {hero.description}
-              </span>
-            </p>
-            <div className="mt-8 flex flex-wrap gap-4">
-              <Button href="/products">Explore Products</Button>
-              <Button href="/#contact" variant="secondary">
-                Contact Us
-              </Button>
-            </div>
-          </Reveal>
-          <Reveal delay={0.1} className="relative z-10">
-            <CubicleCableAnimation />
-          </Reveal>
-        </div>
-      </section>
+      <HomeHero hero={hero} />
 
       <section className="bg-base py-20 sm:py-24">
         <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-[1fr,1.05fr] lg:items-center lg:px-8">
           <Reveal>
             <div className="relative overflow-hidden rounded-[1.75rem] border border-white/10 bg-panel p-5 shadow-panel">
               <div className="aspect-[1.18/0.82] rounded-[1.4rem] border border-white/10 bg-[radial-gradient(circle_at_top_left,rgba(255,196,0,0.18),transparent_28%),linear-gradient(145deg,#12313d_0%,#0c1116_65%)] p-5">
-                <div className="grid h-full grid-cols-4 gap-3">
-                  {Array.from({ length: 12 }).map((_, index) => (
-                    <div key={index} className="rounded-xl border border-cyan-400/15 bg-cyan-300/5" />
-                  ))}
-                </div>
-              </div>
-              <div className="absolute bottom-5 left-5 rounded-2xl border border-white/10 bg-black/85 p-5 shadow-glow">
-                <p className="font-display text-4xl font-bold text-brand">{about.metric}</p>
-                <p className="mt-2 max-w-[12rem] text-xs leading-6 text-muted">
-                  {about.metricDescription}
-                </p>
+                <AboutOfferAnimation />
               </div>
             </div>
           </Reveal>
@@ -171,27 +134,7 @@ export function HomepageSections() {
       <section className="bg-canvas py-20 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader centered title="Implementation Footprint" />
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-            {projects.map((project, index) => (
-              <Reveal key={`${project.location}-${project.name}`} delay={index * 0.06}>
-                <article className="group overflow-hidden rounded-[1.5rem] border border-white/10 bg-panel">
-                  <div className="relative h-60 overflow-hidden">
-                    <Image
-                      src={project.image}
-                      alt={`${project.name} implementation`}
-                      fill
-                      className="object-cover transition duration-500 group-hover:scale-105"
-                      sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent" />
-                  </div>
-                  <div className="p-6">
-                    <h3 className="font-display text-xl font-semibold text-text">{project.name}</h3>
-                  </div>
-                </article>
-              </Reveal>
-            ))}
-          </div>
+          <ImplementationFootprint projects={projects} />
         </div>
       </section>
 
