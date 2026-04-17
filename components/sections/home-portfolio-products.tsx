@@ -1,5 +1,7 @@
 "use client";
 
+import { useLanguage } from "@/components/language-provider";
+
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { useMemo } from "react";
@@ -235,6 +237,7 @@ function ProductCard({
 }
 
 export function HomePortfolioProducts({ products }: { products: Product[] }) {
+  const { language } = useLanguage();
   const moncube = products.find((item) => item.slug === "moncube");
   const cover = products.find((item) => item.slug === "cover-protector-20kv");
   const panel = products.find((item) => item.slug === "panel-protection-keypoints-rtu");
@@ -246,7 +249,7 @@ export function HomePortfolioProducts({ products }: { products: Product[] }) {
           product: moncube,
           title: "Moncube",
           href: "/products/moncube",
-          ctaLabel: "Jelajahi Moncube",
+          ctaLabel: language === "id" ? "Jelajahi Moncube" : "Explore Moncube",
           Visual: MoncubeMiniVisual,
         }
       : null,
@@ -256,7 +259,7 @@ export function HomePortfolioProducts({ products }: { products: Product[] }) {
           product: cover,
           title: cover.name,
           href: "/#contact",
-          ctaLabel: "Minta Detail",
+          ctaLabel: language === "id" ? "Minta Detail" : "Request Details",
           Visual: CoverProtectorMiniVisual,
         }
       : null,
@@ -266,7 +269,7 @@ export function HomePortfolioProducts({ products }: { products: Product[] }) {
           product: panel,
           title: panel.name,
           href: "/#contact",
-          ctaLabel: "Minta Detail",
+          ctaLabel: language === "id" ? "Minta Detail" : "Request Details",
           Visual: PanelMiniVisual,
         }
       : null,

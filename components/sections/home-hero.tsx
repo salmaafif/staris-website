@@ -14,6 +14,7 @@ import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/ui/reveal";
 import { AmbientLines } from "@/components/visuals/ambient-lines";
 import { CableWaveHeroBackground } from "@/components/visuals/cable-wave-hero";
+import { useLanguage } from "@/components/language-provider";
 
 type HeroContent = {
   eyebrow: string;
@@ -23,6 +24,7 @@ type HeroContent = {
 };
 
 export function HomeHero({ hero }: { hero: HeroContent }) {
+  const { language } = useLanguage();
   const reduceMotion = !!useReducedMotion();
   const sectionRef = useRef<HTMLElement | null>(null);
   const mouseX = useMotionValue(0);
@@ -129,13 +131,13 @@ export function HomeHero({ hero }: { hero: HeroContent }) {
               href="/#contact"
               className="inline-flex items-center justify-center rounded-full bg-brand px-7 py-3.5 text-sm font-semibold tracking-wide text-[#2f2400] shadow-glow transition duration-300 hover:-translate-y-0.5 hover:bg-brand-strong"
             >
-              Minta Konsultasi
+              {language === "id" ? "Minta Konsultasi" : "Request Consultation"}
             </Link>
             <Link
               href="/products"
               className="inline-flex items-center justify-center rounded-full border border-brand/55 bg-white/[0.02] px-7 py-3.5 text-sm font-semibold tracking-wide text-text transition duration-300 hover:-translate-y-0.5 hover:border-brand hover:bg-white/5"
             >
-              Lihat Produk
+              {language === "id" ? "Lihat Produk" : "View Products"}
             </Link>
           </div>
         </Reveal>

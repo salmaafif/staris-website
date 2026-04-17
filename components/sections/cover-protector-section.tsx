@@ -6,8 +6,11 @@ import type { Product } from "@/lib/types";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/ui/reveal";
 
+import { useLanguage } from "@/components/language-provider";
+
 export function CoverProtectorSection({ product }: { product: Product }) {
   const reduceMotion = useReducedMotion();
+  const { language } = useLanguage();
 
   const chips = useMemo(() => product.bullets.slice(0, 4), [product.bullets]);
 
@@ -167,7 +170,11 @@ export function CoverProtectorSection({ product }: { product: Product }) {
                 </svg>
               </motion.div>
 
-              <p className="mt-auto pt-7 text-sm leading-7 text-muted">Proteksi titik sambungan untuk menekan gangguan eksternal.</p>
+              <p className="mt-auto pt-7 text-sm leading-7 text-muted">
+                {language === "id" 
+                  ? "Proteksi titik sambungan untuk menekan gangguan eksternal."
+                  : "Connection point protection to suppress external disturbances."}
+              </p>
             </div>
           </div>
         </Reveal>
@@ -199,7 +206,9 @@ export function CoverProtectorSection({ product }: { product: Product }) {
             ) : null}
 
             <div className="mt-10 flex flex-wrap gap-4">
-              <Button href="/#contact">Minta Detail</Button>
+              <Button href="/#contact">
+                {language === "id" ? "Minta Detail" : "Request Details"}
+              </Button>
             </div>
           </div>
         </Reveal>

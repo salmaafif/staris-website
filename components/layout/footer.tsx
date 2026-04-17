@@ -1,7 +1,22 @@
+"use client";
+
 import Link from "next/link";
 import { contactInfo, navItems } from "@/lib/content";
+import { useLanguage } from "@/components/language-provider";
 
 export function Footer() {
+  const { language } = useLanguage();
+
+  const getTranslatedLabel = (label: string) => {
+    if (language === "id") return label;
+    switch (label) {
+      case "Beranda": return "Home";
+      case "Produk": return "Products";
+      case "Tentang Kami": return "About Us";
+      default: return label;
+    }
+  };
+
   return (
     <footer className="border-t border-white/10 bg-black">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-4 lg:px-8">
@@ -10,18 +25,19 @@ export function Footer() {
             Staris
           </div>
           <p className="mt-4 max-w-xs text-sm leading-7 text-muted">
-            PT Staris Semesta Perkasa adalah perusahaan engineering and construction
-            yang bergerak di bidang general contractor, supplier, dan maintenance service.
+            {language === "id"
+              ? "PT Staris Semesta Perkasa adalah perusahaan engineering and construction yang bergerak di bidang general contractor, supplier, dan maintenance service."
+              : "PT Staris Semesta Perkasa is an engineering and construction company operating as a general contractor, supplier, and maintenance service provider."}
           </p>
         </div>
 
         <div>
-          <h3 className="text-sm font-semibold text-text">Navigasi</h3>
+          <h3 className="text-sm font-semibold text-text">{language === "id" ? "Navigasi" : "Navigation"}</h3>
           <ul className="mt-4 space-y-3 text-sm text-muted">
             {navItems.map((item) => (
               <li key={item.label}>
                 <Link href={item.href} className="hover:text-brand">
-                  {item.label}
+                  {getTranslatedLabel(item.label)}
                 </Link>
               </li>
             ))}
@@ -38,7 +54,7 @@ export function Footer() {
         </div>
 
         <div>
-          <h3 className="text-sm font-semibold text-text">Kontak</h3>
+          <h3 className="text-sm font-semibold text-text">{language === "id" ? "Kontak" : "Contact"}</h3>
           <div className="mt-4 space-y-3 text-sm text-muted">
             <p>{contactInfo.address}</p>
             <p>

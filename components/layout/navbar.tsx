@@ -7,9 +7,11 @@ import { usePathname } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { navItems } from "@/lib/content";
 import { cn } from "@/lib/utils";
+import { useLanguage } from "@/components/language-provider";
 
 export function Navbar() {
   const pathname = usePathname();
+  const { language, toggleLanguage } = useLanguage();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -44,6 +46,16 @@ export function Navbar() {
     [],
   );
 
+  const getTranslatedLabel = (label: string) => {
+    if (language === "id") return label;
+    switch (label) {
+      case "Beranda": return "Home";
+      case "Produk": return "Products";
+      case "Tentang Kami": return "About Us";
+      default: return label;
+    }
+  };
+
   return (
     <header
       className={cn(
@@ -73,32 +85,50 @@ export function Navbar() {
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-8 lg:flex">
-          {navItems.map((item) => (
-            <Link
-              key={item.label}
-              href={item.href}
-              className={cn(
-                navLinkBaseClassName,
-                isActive(item.href)
-                  ? "text-brand font-semibold after:w-full"
-                  : "",
-              )}
-            >
-              {item.label}
-            </Link>
-          ))}
-        </nav>
+        <div className="flex items-center gap-4">
+          <nav className="hidden items-center gap-8 lg:flex">
+            {navItems.map((item) => (
+              <Link
+                key={item.label}
+                href={item.href}
+                className={cn(
+                  navLinkBaseClassName,
+                  isActive(item.href)
+                    ? "text-brand font-semibold after:w-full"
+                    : "",
+                )}
+              >
+                {getTranslatedLabel(item.label)}
+              </Link>
+            ))}
+          </nav>
 
-        <button
-          type="button"
-          className="inline-flex items-center justify-center rounded-full border border-stroke p-2 text-text outline-none transition-[transform,background-color,border-color] duration-200 ease-out hover:-translate-y-0.5 hover:border-brand/40 hover:bg-white/[0.04] active:translate-y-0 focus-visible:ring-2 focus-visible:ring-brand/60 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas motion-reduce:transform-none motion-reduce:transition-none lg:hidden"
-          onClick={() => setOpen((value) => !value)}
-          aria-label="Buka/Tutup menu"
-          aria-expanded={open}
-        >
-          {open ? <X size={18} /> : <Menu size={18} />}
-        </button>
+          {/* Language Toggle */}
+          <button
+            type="button"
+            onClick={toggleLanguage}
+            className="flex items-center justify-center rounded-full border border-stroke px-2.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-muted transition-[background-color,border-color,color] duration-200 hover:border-brand/40 hover:bg-white/[0.04] hover:text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60"
+            aria-label="Toggle language"
+          >
+            <span className={cn("transition-colors duration-200", language === "id" ? "text-brand" : "")}>
+              ID
+            </span>
+            <span className="mx-1 text-white/20">/</span>
+            <span className={cn("transition-colors duration-200", language === "en" ? "text-brand" : "")}>
+              EN
+            </span>
+          </button>
+
+          <button
+            type="button"
+            className="inline-flex items-center justify-center rounded-full border border-stroke p-2 text-text outline-none transition-[transform,background-color,border-color] duration-200 ease-out hover:-translate-y-0.5 hover:border-brand/40 hover:bg-white/[0.04] active:translate-y-0 focus-visible:ring-2 focus-visible:ring-brand/60 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas motion-reduce:transform-none motion-reduce:transition-none lg:hidden"
+            onClick={() => setOpen((value) => !value)}
+            aria-label="Buka/Tutup menu"
+            aria-expanded={open}
+          >
+            {open ? <X size={18} /> : <Menu size={18} />}
+          </button>
+        </div>
       </div>
 
       {open ? (
@@ -116,7 +146,7 @@ export function Navbar() {
                 )}
                 onClick={() => setOpen(false)}
               >
-                {item.label}
+                {getTranslatedLabel(item.label)}
               </Link>
             ))}
           </nav>

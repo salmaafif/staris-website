@@ -5,10 +5,12 @@ import { useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/ui/reveal";
 import { ProductsHeroBackground } from "@/components/visuals/products-hero-background";
+import { useLanguage } from "@/components/language-provider";
 
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
 
 export function ProductsHero() {
+  const { language } = useLanguage();
   const reduceMotion = !!useReducedMotion();
   const sectionRef = useRef<HTMLElement | null>(null);
 
@@ -74,36 +76,40 @@ export function ProductsHero() {
           <div className="mx-auto max-w-3xl">
             <div className="mx-auto inline-flex items-center gap-3 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs uppercase tracking-[0.22em] text-brand backdrop-blur-sm">
               <span className="h-2 w-2 rounded-full bg-brand animate-pulseGlow" />
-              Portofolio Produk
+              {language === "id" ? "Portofolio Produk" : "Product Portfolio"}
             </div>
 
             <h1 className="mx-auto mt-7 font-display text-5xl font-bold leading-[0.92] tracking-tight text-text drop-shadow-[0_10px_32px_rgba(0,0,0,0.55)] sm:text-6xl lg:text-7xl">
-              Proteksi & Monitoring
+              {language === "id" ? "Proteksi & Monitoring" : "Protection & Monitoring"}
               <span className="mt-3 block text-brand drop-shadow-[0_6px_24px_rgba(0,0,0,0.55)]">
-                untuk aset kritikal
+                {language === "id" ? "untuk aset kritikal" : "for critical assets"}
               </span>
             </h1>
 
             <p className="mx-auto mt-7 max-w-2xl text-base leading-[2.05] text-text/90 sm:text-lg">
-              Solusi siap lapangan untuk meningkatkan keandalan—lebih aman, lebih terlihat, dan lebih terukur.
+              {language === "id" 
+                ? "Solusi siap lapangan untuk meningkatkan keandalan—lebih aman, lebih terlihat, dan lebih terukur."
+                : "Field-ready solutions to increase reliability—safer, more visible, and more measurable."}
             </p>
 
             <div className="mt-10 flex flex-wrap justify-center gap-4">
-              <Button href="/#contact">Minta Konsultasi</Button>
+              <Button href="/#contact">
+                {language === "id" ? "Minta Konsultasi" : "Request Consultation"}
+              </Button>
               <Button href="#product-list" variant="secondary">
-                Lihat Katalog
+                {language === "id" ? "Lihat Katalog" : "View Catalog"}
               </Button>
             </div>
 
             <div className="mt-10 flex flex-wrap justify-center gap-3 text-xs font-semibold uppercase tracking-[0.22em] text-muted">
               <span className="rounded-full border border-white/10 bg-white/[0.02] px-4 py-2">
-                Monitoring early warning
+                {language === "id" ? "Monitoring early warning" : "Early warning monitoring"}
               </span>
               <span className="rounded-full border border-white/10 bg-white/[0.02] px-4 py-2">
-                Proteksi titik sambungan
+                {language === "id" ? "Proteksi titik sambungan" : "Connection point protection"}
               </span>
               <span className="rounded-full border border-white/10 bg-white/[0.02] px-4 py-2">
-                Keamanan panel lapangan
+                {language === "id" ? "Keamanan panel lapangan" : "Field panel security"}
               </span>
             </div>
           </div>

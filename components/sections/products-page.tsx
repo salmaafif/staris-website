@@ -1,4 +1,3 @@
-import { products } from "@/lib/content";
 import { Button } from "@/components/ui/button";
 import { CoverProtectorSection } from "@/components/sections/cover-protector-section";
 import { MoncubeSpotlightSection } from "@/components/sections/moncube-spotlight";
@@ -7,10 +6,16 @@ import { ProductsHero } from "@/components/sections/products-hero";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionHeader } from "@/components/ui/section-header";
 import { ProductVisual } from "@/components/visuals/product-visual";
+import { useLanguage } from "@/components/language-provider";
+import { translations } from "@/lib/i18n-home";
+import { products as defaultProducts } from "@/lib/content";
 
 export function ProductsPageSections() {
-  const moncube = products.find((item) => item.slug === "moncube");
-  const catalog = products.filter((item) => item.slug !== "moncube");
+  const { language } = useLanguage();
+  const currentProducts = language === "id" ? defaultProducts : translations.en.portfolio.items;
+
+  const moncube = currentProducts.find((item) => item.slug === "moncube");
+  const catalog = currentProducts.filter((item) => item.slug !== "moncube");
 
   return (
     <div className="bg-black pt-28">
@@ -45,13 +50,15 @@ export function ProductsPageSections() {
                 >
                   <div className={reverse ? "lg:pl-8" : "lg:pr-8"}>
                     <SectionHeader
-                      eyebrow={product.featured ? "Unggulan" : product.category}
+                      eyebrow={product.featured ? (language === "id" ? "Unggulan" : "Featured") : product.category}
                       title={product.name}
                       description={product.description}
                       descriptionClassName="text-text"
                     />
                     <div className="mt-8 flex gap-4">
-                      <Button href="/#contact">Minta Detail</Button>
+                      <Button href="/#contact">
+                        {language === "id" ? "Minta Detail" : "Request Details"}
+                      </Button>
                     </div>
                   </div>
 

@@ -5,21 +5,33 @@ import type { Product } from "@/lib/types";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionHeader } from "@/components/ui/section-header";
+import { useLanguage } from "@/components/language-provider";
 
 export function MoncubeSpotlightSection({ product }: { product: Product }) {
+  const { language } = useLanguage();
+
   const statLabels = (product.stats ?? []).map((stat) => {
-    if (stat === "Visibilitas 24/7") return "24/7 Monitoring";
-    if (stat === "Insight AI") return "AI Insight";
-    if (stat === "Early Warning") return "Early Warning";
+    if (stat === "Visibilitas 24/7" && language === "en") return "24/7 Monitoring";
+    if (stat === "Insight AI" && language === "en") return "AI Insight";
+    if (stat === "Early Warning" && language === "en") return "Early Warning";
     return stat;
   });
 
-  const detailBullets = [
+  const detailBulletsId = [
     "Smart sensor multi-parameter (PD, arc, temperatur, kelembapan)",
     "Dashboard event & trend dengan notifikasi terarah",
     "Integrasi gateway untuk monitoring berkelanjutan di switchgear",
     "Dukungan DC supply dan parameter pendukung lainnya",
   ];
+
+  const detailBulletsEn = [
+    "Multi-parameter smart sensors (PD, arc, temperature, humidity)",
+    "Event & trend dashboard with targeted notifications",
+    "Gateway integration for continuous switchgear monitoring",
+    "DC supply support and other supporting parameters",
+  ];
+
+  const detailBullets = language === "id" ? detailBulletsId : detailBulletsEn;
 
   return (
     <section className="border-b border-white/5 py-28 sm:py-32 lg:py-36">
@@ -35,9 +47,9 @@ export function MoncubeSpotlightSection({ product }: { product: Product }) {
               />
 
               <div className="mt-10 flex flex-wrap gap-4">
-                <Button href="/products/moncube">Lihat Detail Moncube</Button>
+                <Button href="/products/moncube">{language === "id" ? "Lihat Detail Moncube" : "View Moncube Details"}</Button>
                 <Button href="/#contact" variant="secondary">
-                  Konsultasi Implementasi
+                  {language === "id" ? "Konsultasi Implementasi" : "Consult Implementation"}
                 </Button>
               </div>
             </div>
@@ -88,7 +100,9 @@ export function MoncubeSpotlightSection({ product }: { product: Product }) {
                 </ul>
 
                 <p className="mt-8 text-sm leading-7 text-muted">
-                  Satu platform untuk membaca kondisi aset, melihat tren, dan bertindak preventif.
+                  {language === "id"
+                    ? "Satu platform untuk membaca kondisi aset, melihat tren, dan bertindak preventif."
+                    : "One platform to read asset conditions, view trends, and take preventive action."}
                 </p>
               </div>
             </article>

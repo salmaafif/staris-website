@@ -5,8 +5,10 @@ import { useMemo } from "react";
 import type { Product } from "@/lib/types";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/ui/reveal";
+import { useLanguage } from "@/components/language-provider";
 
 export function PanelProtectionSection({ product }: { product: Product }) {
+  const { language } = useLanguage();
   const reduceMotion = useReducedMotion();
   const chips = useMemo(() => product.bullets.slice(0, 4), [product.bullets]);
 
@@ -63,7 +65,9 @@ export function PanelProtectionSection({ product }: { product: Product }) {
             ) : null}
 
             <div className="mt-10 flex flex-wrap gap-4">
-              <Button href="/#contact">Minta Detail</Button>
+              <Button href="/#contact">
+                {language === "id" ? "Minta Detail" : "Request Details"}
+              </Button>
             </div>
           </div>
         </Reveal>
@@ -72,7 +76,9 @@ export function PanelProtectionSection({ product }: { product: Product }) {
           <div className="mx-auto w-full max-w-xl">
             <div className="flex min-h-[28rem] flex-col overflow-hidden rounded-[2rem] border border-white/10 bg-panel/90 p-8 shadow-[0_0_0_1px_rgba(255,196,0,0.05),0_28px_96px_rgba(0,0,0,0.55)] ring-1 ring-brand/10 backdrop-blur-sm sm:h-[30rem] sm:p-9">
               <p className="text-xs font-semibold uppercase tracking-[0.28em] text-brand">Secured Panel</p>
-              <p className="mt-3 text-sm leading-7 text-muted">Proteksi panel RTU/keypoint untuk menekan tampering.</p>
+              <p className="mt-3 text-sm leading-7 text-muted">
+                {language === "id" ? "Proteksi panel RTU/keypoint untuk menekan tampering." : "RTU/keypoint panel protection to reduce tampering."}
+              </p>
 
               <motion.div
                 className="relative mt-8 flex h-56 w-full items-center justify-center overflow-hidden rounded-[1.75rem] border border-brand/20 bg-black/45 shadow-[0_0_0_1px_rgba(255,196,0,0.06),0_20px_60px_rgba(0,0,0,0.6)] sm:h-60"

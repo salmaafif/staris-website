@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Manrope, Orbitron, Space_Grotesk } from "next/font/google";
 import { Footer } from "@/components/layout/footer";
 import { Navbar } from "@/components/layout/navbar";
+import { LanguageProvider } from "@/components/language-provider";
 import { siteMetadata } from "@/lib/content";
 import "./globals.css";
 
@@ -37,9 +38,11 @@ export default function RootLayout({
         className={`${manrope.variable} ${spaceGrotesk.variable} ${orbitron.variable} bg-canvas font-sans text-text antialiased`}
         suppressHydrationWarning
       >
-        <Navbar />
-        <main>{children}</main>
-        <Footer />
+        <LanguageProvider>
+          <Navbar />
+          <main>{children}</main>
+          <Footer />
+        </LanguageProvider>
       </body>
     </html>
   );
