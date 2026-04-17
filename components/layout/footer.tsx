@@ -16,7 +16,7 @@ export function Footer() {
         </div>
 
         <div>
-          <h3 className="text-sm font-semibold text-text">Navigation</h3>
+          <h3 className="text-sm font-semibold text-text">Navigasi</h3>
           <ul className="mt-4 space-y-3 text-sm text-muted">
             {navItems.map((item) => (
               <li key={item.label}>
@@ -38,7 +38,7 @@ export function Footer() {
         </div>
 
         <div>
-          <h3 className="text-sm font-semibold text-text">Contact</h3>
+          <h3 className="text-sm font-semibold text-text">Kontak</h3>
           <div className="mt-4 space-y-3 text-sm text-muted">
             <p>{contactInfo.address}</p>
             <p>

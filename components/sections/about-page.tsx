@@ -1,6 +1,51 @@
 import { about, companyDetails, companyOverview, visionMission } from "@/lib/content";
 import { Reveal } from "@/components/ui/reveal";
-import { SectionHeader } from "@/components/ui/section-header";
+import {
+  ArrowUpRight,
+  Briefcase,
+  Calendar,
+  HardHat,
+  Handshake,
+  MapPin,
+  Mail,
+  Phone,
+  ShieldCheck,
+} from "lucide-react";
+import { SectionHeader } from "../ui/section-header";
+
+/* ── static data ─────────────────────────────────────────────── */
+
+const stats = [
+  { value: "2022", label: "Tahun Berdiri", icon: Calendar },
+  { value: "4+", label: "Lini Layanan", icon: Briefcase },
+  { value: "PLN", label: "Mitra Strategis", icon: Handshake },
+  { value: "K3", label: "Standar Kerja", icon: ShieldCheck },
+];
+
+const companyFacts = [
+  {
+    title: "Didirikan 10 Februari 2022",
+    body: "Berdiri sebagai respons terhadap kebutuhan engineering dan konstruksi yang terus berkembang di Indonesia, didukung oleh SDM yang berpengalaman di bidangnya.",
+    icon: Calendar,
+  },
+  {
+    title: "Engineering & General Contractor",
+    body: "Bergerak di bidang engineering, general contractor, supplier, dan maintenance service — dengan orientasi pada kualitas layanan dan kepuasan klien.",
+    icon: HardHat,
+  },
+  {
+    title: "Standar Kerja Terukur",
+    body: "Setiap proyek dijalankan dengan perencanaan yang matang, pengendalian yang efisien, serta penerapan standar K3 dan lingkungan kerja yang ketat.",
+    icon: ShieldCheck,
+  },
+  {
+    title: "Legalitas & Kredibilitas",
+    body: "Didukung SK Menkumham, NIB, surat domisili, serta dokumentasi pengujian independen sebagai landasan kepercayaan klien.",
+    icon: Briefcase,
+  },
+];
+
+/* ── component ───────────────────────────────────────────────── */
 
 export function AboutPageSections() {
   return (
@@ -88,7 +133,6 @@ export function AboutPageSections() {
           </div>
         </div>
       </section>
-
     </div>
   );
 }

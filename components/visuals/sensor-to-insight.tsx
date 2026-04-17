@@ -7,7 +7,11 @@ const sensorTypes = [
   { label: "Partial Discharge", color: "rgba(240,191,17,0.75)" },
   { label: "Humidity", color: "rgba(240,191,17,0.6)" },
   { label: "Arc Flash", color: "rgba(240,191,17,0.85)" },
+<<<<<<< HEAD
+  { label: "Voltage", color: "rgba(240,191,17,0.7)" },
+=======
   { label: "Current", color: "rgba(240,191,17,0.7)" },
+>>>>>>> origin
 ];
 
 export function SensorToInsightVisual() {
@@ -107,7 +111,11 @@ export function SensorToInsightVisual() {
 
           {/* Dashboard output */}
           <div className="space-y-2">
+<<<<<<< HEAD
+            {["Dashboard", "Alerts", "Health Index", "AI Insight", "Report"].map((out, i) => (
+=======
             {["Dashboard", "Alerts", "Reports", "SCADA", "Mobile"].map((out, i) => (
+>>>>>>> origin
               <motion.div
                 key={out}
                 className="flex items-center gap-2 rounded-xl border border-brand/15 bg-brand/[0.04] px-3 py-2"

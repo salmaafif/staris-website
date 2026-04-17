@@ -32,7 +32,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="id" className="scroll-smooth">
       <body
         className={`${manrope.variable} ${spaceGrotesk.variable} ${orbitron.variable} bg-canvas font-sans text-text antialiased`}
         suppressHydrationWarning

@@ -92,9 +92,9 @@ export function Navbar() {
 
         <button
           type="button"
-          className="inline-flex items-center justify-center rounded-sm border border-stroke p-2 text-text lg:hidden"
+          className="inline-flex items-center justify-center rounded-full border border-stroke p-2 text-text outline-none transition-[transform,background-color,border-color] duration-200 ease-out hover:-translate-y-0.5 hover:border-brand/40 hover:bg-white/[0.04] active:translate-y-0 focus-visible:ring-2 focus-visible:ring-brand/60 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas motion-reduce:transform-none motion-reduce:transition-none lg:hidden"
           onClick={() => setOpen((value) => !value)}
-          aria-label="Toggle menu"
+          aria-label="Buka/Tutup menu"
           aria-expanded={open}
         >
           {open ? <X size={18} /> : <Menu size={18} />}

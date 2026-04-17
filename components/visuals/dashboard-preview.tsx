@@ -68,10 +68,10 @@ export function DashboardPreview() {
         <div className="flex items-center justify-between">
           <div>
             <p className="text-xs uppercase tracking-[0.24em] text-brand">
-              Monitoring Dashboard
+              Dashboard Monitoring
             </p>
             <h3 className="mt-2 font-display text-xl font-bold text-text">
-              Live Cubicle Overview
+              Ringkasan Cubicle (Langsung)
             </h3>
           </div>
           <motion.div
@@ -94,7 +94,7 @@ export function DashboardPreview() {
                 : { duration: 3.6, ease: "easeInOut", repeat: Infinity }
             }
           >
-            Real Time
+            Waktu Nyata
           </motion.div>
         </div>
         <div className="grid gap-4 md:grid-cols-[1.2fr,0.8fr]">
@@ -102,11 +102,11 @@ export function DashboardPreview() {
             <div className="mb-3 flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.22em] text-muted">
               <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-black/35 px-2 py-1">
                 <Thermometer className="h-3.5 w-3.5 text-brand" />
-                <span className="text-text/90">Temp</span>
+                <span className="text-text/90">Suhu</span>
               </span>
               <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-black/35 px-2 py-1">
                 <Droplets className="h-3.5 w-3.5 text-brand" />
-                <span className="text-text/90">Hum</span>
+                <span className="text-text/90">RH</span>
               </span>
               <span
                 className={
