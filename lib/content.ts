@@ -26,27 +26,27 @@ import type {
 } from "@/lib/types";
 
 export const siteMetadata: SiteMetadata = {
-  title: "PT Staris Semesta Perkasa | Company Profile",
+  title: "PT Staris Semesta Perkasa | Profil Perusahaan",
   description:
-    "PT Staris Semesta Perkasa is an Indonesian reliability partner delivering protection, monitoring, and field implementation support for critical electrical assets.",
+    "PT Staris Semesta Perkasa adalah mitra keandalan yang menghadirkan proteksi, monitoring, dan dukungan implementasi lapangan untuk aset kelistrikan kritikal.",
 };
 
 export const navItems: NavItem[] = [
-  { label: "Home", href: "/", sectionId: "home" },
-  { label: "Products", href: "/products", sectionId: "products" },
-  { label: "About Us", href: "/about" },
+  { label: "Beranda", href: "/", sectionId: "home" },
+  { label: "Produk", href: "/products", sectionId: "products" },
+  { label: "Tentang Kami", href: "/about" },
 ];
 
 export const hero = {
-  eyebrow: "PLN partner since 2020",
-  title: "Operate with Confidence",
-  accent: "Reliability in the field.",
+  eyebrow: "",
+  title: "Operasi Lebih Andal",
+  accent: "Siap di lapangan.",
   description:
-    "PT Staris Semesta Perkasa supports operators with protection, monitoring, and field implementation capabilities to strengthen uptime, asset resilience, and preventive response.",
+    "PT Staris Semesta Perkasa membantu operator melalui proteksi, monitoring, dan kemampuan implementasi lapangan untuk meningkatkan uptime, ketahanan aset, dan respons preventif.",
 };
 
 export const about = {
-  title: "About PT Staris Semesta Perkasa",
+  title: "Tentang PT Staris Semesta Perkasa",
   description:
     "PT Staris Semesta Perkasa adalah perusahaan yang bergerak di bidang jasa dan solusi untuk mendukung peningkatan keandalan operasional mitra. Sejak menjadi mitra PLN pada tahun 2020, perusahaan berfokus pada solusi proteksi dan monitoring untuk infrastruktur kelistrikan.",
   quote: "Solusi yang tepat membantu operasi tetap andal, aman, dan siap menghadapi gangguan.",
@@ -73,30 +73,61 @@ export const aboutFocus = {
 
 export const differentiators: Feature[] = [
   {
-    title: "Trusted partnership",
+    title: "Kemitraan tepercaya",
     description:
-      "Anchored by long-term collaboration experience and a delivery approach built for operational environments.",
+      "Ditopang pengalaman kolaborasi jangka panjang dan pendekatan delivery yang dirancang untuk kebutuhan operasional.",
     icon: Gauge,
     visual: "reliability",
   },
   {
-    title: "Protection expertise",
+    title: "Keahlian proteksi",
     description:
-      "Focus on reducing disturbance risk on exposed electrical points and vulnerable field equipment.",
+      "Fokus menurunkan risiko gangguan pada titik kelistrikan yang terekspos dan peralatan lapangan yang rentan.",
     icon: ShieldCheck,
     visual: "protection",
   },
   {
-    title: "Monitoring readiness",
+    title: "Kesiapan monitoring",
     description:
-      "Monitoring layers designed to surface early warning signals and speed up preventive action.",
+      "Lapisan monitoring untuk menampilkan sinyal early warning dan mempercepat tindakan preventif.",
     icon: Radar,
     visual: "monitoring",
   },
   {
-    title: "Field execution",
+    title: "Eksekusi lapangan",
     description:
-      "Implementation experience and partner-ready support across operational sites in Indonesia.",
+      "Pengalaman implementasi dan dukungan yang siap bermitra di berbagai site operasional di Indonesia.",
+    icon: TowerControl,
+    visual: "implementation",
+  },
+];
+
+export const salesHighlights: Feature[] = [
+  {
+    title: "Mitra PLN sejak 2020",
+    description:
+      "Proof point kemitraan yang menunjukkan kesiapan delivery dan pemahaman kebutuhan operasional kelistrikan.",
+    icon: Gauge,
+    visual: "reliability",
+  },
+  {
+    title: "Proteksi yang relevan di lapangan",
+    description:
+      "Solusi proteksi untuk menekan gangguan eksternal pada titik sambungan serta panel RTU/keypoint yang rentan.",
+    icon: ShieldCheck,
+    visual: "protection",
+  },
+  {
+    title: "Monitoring early warning terukur",
+    description:
+      "Visibilitas real-time yang membantu deteksi dini, mempercepat respons preventif, dan menjaga uptime aset kritikal.",
+    icon: Radar,
+    visual: "monitoring",
+  },
+  {
+    title: "Implementasi end-to-end",
+    description:
+      "Pendekatan dari asesmen hingga dukungan pasca-instalasi—membantu integrasi berjalan rapi dan siap operasional.",
     icon: TowerControl,
     visual: "implementation",
   },
@@ -104,26 +135,26 @@ export const differentiators: Feature[] = [
 
 export const capabilities: Feature[] = [
   {
-    title: "Assessment & planning",
-    description: "Align requirements, site constraints, and reliability priorities before deployment.",
+    title: "Asesmen & perencanaan",
+    description: "Menyelaraskan kebutuhan, constraint site, dan prioritas keandalan sebelum implementasi.",
     icon: BrainCircuit,
     visual: "reliability",
   },
   {
-    title: "Protection implementation",
-    description: "Deploy protection approaches that reduce exposure to external disturbances in the field.",
+    title: "Implementasi proteksi",
+    description: "Menerapkan proteksi untuk mengurangi paparan gangguan eksternal pada kondisi lapangan.",
     icon: ShieldCheck,
     visual: "protection",
   },
   {
-    title: "Monitoring deployment",
-    description: "Integrate monitoring signals and visibility layers that support early warning response.",
+    title: "Deploy monitoring",
+    description: "Integrasi sinyal monitoring dan visibilitas yang mendukung respons early warning.",
     icon: Radar,
     visual: "monitoring",
   },
   {
-    title: "Operations support",
-    description: "Support handover, documentation, and partner coordination after installation.",
+    title: "Dukungan operasi",
+    description: "Mendukung handover, dokumentasi, dan koordinasi pasca-instalasi.",
     icon: LockKeyhole,
     visual: "implementation",
   },
@@ -151,41 +182,41 @@ export const products: Product[] = [
     slug: "cover-protector-20kv",
     name: "Cover Protector 20 kV",
     shortDescription:
-      "Protective insulation solution for critical exposed connection points in 20 kV distribution systems.",
+      "Solusi isolasi protektif untuk titik sambungan kritikal yang terekspos pada sistem distribusi 20 kV.",
     description:
-      "A protection line designed to reduce external disturbances from wildlife, trees, and environmental contact across exposed electrical connection points.",
-    category: "Protection Solution",
+      "Lini proteksi yang dirancang untuk menurunkan gangguan eksternal akibat satwa liar, vegetasi, dan kontak lingkungan pada titik sambungan kelistrikan yang terekspos.",
+    category: "Solusi Proteksi",
     bullets: [
-      "Supports multiple connection-point configurations",
-      "Designed for field use in distribution assets",
-      "Helps reduce external disturbance events",
+      "Mendukung beragam konfigurasi titik sambungan",
+      "Dirancang untuk penggunaan lapangan pada aset distribusi",
+      "Membantu menurunkan kejadian gangguan eksternal",
     ],
   },
   {
     slug: "panel-protection-keypoints-rtu",
-    name: "Panel Protection for Keypoints RTU",
+    name: "Proteksi Panel untuk Keypoints RTU",
     shortDescription:
-      "Physical and access-security system for RTU/keypoint panels in the field.",
+      "Sistem proteksi fisik dan keamanan akses untuk panel RTU/keypoint di lapangan.",
     description:
-      "Panel protection designed to reduce tampering, component loss, wiring damage, and monitoring downtime in RTU installations.",
-    category: "Panel Security Solution",
+      "Proteksi panel untuk menurunkan risiko tampering, kehilangan komponen, kerusakan wiring, dan downtime monitoring pada instalasi RTU.",
+    category: "Solusi Keamanan Panel",
     bullets: [
-      "Password padlock access concept",
-      "Engineered steel enclosure approach",
-      "Double protection structure for field use",
+      "Konsep akses padlock dengan password",
+      "Pendekatan enclosure baja yang ter-engineer",
+      "Struktur proteksi ganda untuk penggunaan lapangan",
     ],
   },
 ];
 
 export const moncubeHighlight = {
-  title: "Moncube Is the Flagship Monitoring Layer",
+  title: "Moncube sebagai Lapisan Monitoring Unggulan",
   description:
-    "Moncube is an intelligent monitoring asset platform integrated with AI. It focuses on early detection, continuous visibility, and faster preventive response for switchgear environments.",
+    "Moncube adalah platform monitoring aset yang terintegrasi dengan AI. Fokus utamanya adalah deteksi dini, visibilitas berkelanjutan, dan respons preventif yang lebih cepat untuk lingkungan switchgear.",
   bullets: [
-    "Partial discharge and arc flash awareness",
-    "Temperature, humidity, smoke, and thermal control monitoring",
-    "Trip and close time, contact wear, current, voltage, and DC supply visibility",
-    "Gateway communication to dashboard and analytics layer",
+    "Awareness partial discharge dan arc flash",
+    "Monitoring temperatur, kelembapan, asap, dan kontrol termal",
+    "Visibilitas trip & close time, keausan kontak, arus, tegangan, dan DC supply",
+    "Komunikasi gateway menuju dashboard dan lapisan analitik",
   ],
 };
 
@@ -204,33 +235,33 @@ export const technology: Feature[] = [
 
 export const benefits: Benefit[] = [
   {
-    title: "Improved Reliability",
-    description: "Supports more stable service continuity and faster preventive intervention.",
+    title: "Keandalan meningkat",
+    description: "Mendukung kontinuitas layanan yang lebih stabil dan intervensi preventif yang lebih cepat.",
     icon: Zap,
   },
   {
-    title: "Reduced Downtime",
-    description: "Helps limit disturbance duration and maintenance-driven interruption windows.",
+    title: "Downtime berkurang",
+    description: "Membantu membatasi durasi gangguan dan jendela interupsi akibat pekerjaan pemeliharaan.",
     icon: Gauge,
   },
   {
-    title: "Operational Efficiency",
-    description: "Moves inspection and response from reactive action toward monitored decision-making.",
+    title: "Efisiensi operasional",
+    description: "Mengarahkan inspeksi dan respons dari reaktif menjadi pengambilan keputusan berbasis monitoring.",
     icon: Activity,
   },
   {
-    title: "Better Asset Safety",
-    description: "Strengthens protection for field crews and critical equipment in demanding environments.",
+    title: "Keselamatan aset lebih baik",
+    description: "Memperkuat perlindungan bagi petugas lapangan dan peralatan kritikal pada lingkungan menantang.",
     icon: ShieldCheck,
   },
   {
-    title: "Digital Documentation",
-    description: "Creates monitoring logs and event visibility that support traceable analysis.",
+    title: "Dokumentasi digital",
+    description: "Membentuk log monitoring dan visibilitas kejadian untuk mendukung analisis yang terlacak.",
     icon: LockKeyhole,
   },
   {
-    title: "Scalable Readiness",
-    description: "Structured solutions that can expand as monitoring and protection needs grow.",
+    title: "Skalabilitas terjaga",
+    description: "Pendekatan yang terstruktur dan dapat berkembang sesuai kebutuhan monitoring dan proteksi.",
     icon: TowerControl,
   },
 ];
@@ -239,43 +270,43 @@ export const projects: ProjectReference[] = [
   {
     name: "NTB",
     location: "NTB",
-    summary: "Example implementation reference highlighted in the company profile.",
+    summary: "Contoh implementasi yang ditampilkan pada company profile.",
     image: "/pdf-previews/page-33.png",
   },
   {
     name: "Manokwari",
     location: "Manokwari",
-    summary: "Field implementation.",
+    summary: "Implementasi lapangan.",
     image: "/pdf-previews/page-34.png",
   },
   {
     name: "Nabire",
     location: "Nabire",
-    summary: "Project footprint reference listed in the company profile material.",
+    summary: "Referensi footprint proyek yang tercantum pada materi company profile.",
     image: "/pdf-previews/page-35.png",
   },
   {
     name: "Timika",
     location: "Timika",
-    summary: "Deployment example supporting Staris field-readiness positioning.",
+    summary: "Contoh deployment untuk memperkuat positioning kesiapan lapangan Staris.",
     image: "/pdf-previews/page-37.png",
   },
   {
     name: "Tobelo",
     location: "Tobelo",
-    summary: "Portfolio coverage showing broader implementation reach.",
+    summary: "Cakupan portofolio yang menunjukkan jangkauan implementasi.",
     image: "/pdf-previews/page-38.png",
   },
   {
     name: "Ternate",
     location: "Ternate",
-    summary: "Portfolio coverage showing broader implementation reach.",
+    summary: "Cakupan portofolio yang menunjukkan jangkauan implementasi.",
     image: "/pdf-previews/page-39.png",
   },
 ];
 
 export const partnership = {
-  title: "Trusted Through PLN Collaboration",
+  title: "Kemitraan Tepercaya bersama PLN",
   description:
     "Company profile menyatakan PT Staris Semesta Perkasa telah menjadi mitra PLN sejak 2020. Relasi ini menjadi proof point utama untuk membangun kepercayaan dan kesiapan implementasi di lapangan.",
 };
@@ -359,7 +390,7 @@ export const moncubeImpacts: Benefit[] = [
 ];
 
 export const contactInfo: ContactInfo = {
-  address: "Address placeholder for PT Staris Semesta Perkasa",
+  address: "Alamat (isi sesuai alamat PT Staris Semesta Perkasa)",
   email: "info@placeholder-staris.co.id",
   phone: "+62 xxx xxxx xxxx",
   socials: [

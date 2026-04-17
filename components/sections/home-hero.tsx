@@ -104,10 +104,12 @@ export function HomeHero({ hero }: { hero: HeroContent }) {
         }
       >
         <Reveal>
-          <div className="mx-auto inline-flex items-center gap-3 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs uppercase tracking-[0.22em] text-brand backdrop-blur-sm">
-            <span className="h-2 w-2 rounded-full bg-brand animate-pulseGlow" />
-            {hero.eyebrow}
-          </div>
+          {hero.eyebrow ? (
+            <div className="mx-auto inline-flex items-center gap-3 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs uppercase tracking-[0.22em] text-brand backdrop-blur-sm">
+              <span className="h-2 w-2 rounded-full bg-brand animate-pulseGlow" />
+              {hero.eyebrow}
+            </div>
+          ) : null}
 
           <h1 className="mx-auto mt-7 max-w-3xl font-display text-5xl font-bold leading-[0.92] tracking-tight text-text drop-shadow-[0_10px_32px_rgba(0,0,0,0.55)] sm:text-6xl lg:text-7xl">
             {hero.title}
@@ -123,15 +125,17 @@ export function HomeHero({ hero }: { hero: HeroContent }) {
           </p>
 
           <div className="mt-10 flex flex-wrap justify-center gap-4">
-            <Button href="/#contact">Request Consultation</Button>
-            <Button href="/about" variant="secondary">
-              Company Overview
-            </Button>
-          </div>
-
-          <div className="mt-5 text-xs font-semibold uppercase tracking-[0.22em] text-muted">
-            <Link href="/products" className="text-brand transition hover:text-brand-strong hover:underline">
-              Explore Products
+            <Link
+              href="/#contact"
+              className="inline-flex items-center justify-center rounded-full bg-brand px-7 py-3.5 text-sm font-semibold tracking-wide text-[#2f2400] shadow-glow transition duration-300 hover:-translate-y-0.5 hover:bg-brand-strong"
+            >
+              Minta Konsultasi
+            </Link>
+            <Link
+              href="/products"
+              className="inline-flex items-center justify-center rounded-full border border-brand/55 bg-white/[0.02] px-7 py-3.5 text-sm font-semibold tracking-wide text-text transition duration-300 hover:-translate-y-0.5 hover:border-brand hover:bg-white/5"
+            >
+              Lihat Produk
             </Link>
           </div>
         </Reveal>

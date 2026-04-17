@@ -11,7 +11,7 @@ export function MoncubePageSections() {
 
   return (
     <div className="bg-canvas pt-28">
-      <section className="relative overflow-hidden border-b border-white/5 py-20">
+      <section className="relative overflow-hidden border-b border-white/5 py-28 sm:py-32 lg:py-36 min-h-[88svh] flex items-center">
         <div className="absolute inset-0 bg-hero-radial opacity-90" />
         <div className="absolute inset-0 bg-diagonal-lines opacity-20" />
         <div className="relative mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-[1.02fr,0.98fr] lg:px-8">
@@ -37,7 +37,7 @@ export function MoncubePageSections() {
         </div>
       </section>
 
-      <section className="py-20">
+      <section className="py-28 sm:py-32 lg:py-36 min-h-[88svh] flex items-center">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader
             title="Latar Belakang & Tantangan"
@@ -57,7 +57,7 @@ export function MoncubePageSections() {
         </div>
       </section>
 
-      <section className="bg-base py-20">
+      <section className="bg-base py-28 sm:py-32 lg:py-36 min-h-[88svh] flex items-center">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-12 lg:grid-cols-[1.1fr,0.9fr] lg:items-start">
             <Reveal>
@@ -101,7 +101,7 @@ export function MoncubePageSections() {
         </div>
       </section>
 
-      <section className="py-20">
+      <section className="py-28 sm:py-32 lg:py-36 min-h-[88svh] flex items-center">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader
             title="Kapabilitas Utama"
@@ -119,7 +119,7 @@ export function MoncubePageSections() {
         </div>
       </section>
 
-      <section className="bg-base py-20">
+      <section className="bg-base py-28 sm:py-32 lg:py-36 min-h-[88svh] flex items-center">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader
             title="Teknologi Monitoring"
@@ -139,7 +139,7 @@ export function MoncubePageSections() {
         </div>
       </section>
 
-      <section className="py-20">
+      <section className="py-28 sm:py-32 lg:py-36 min-h-[88svh] flex items-center">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader
             title="Cara Kerja Moncube"
@@ -149,7 +149,7 @@ export function MoncubePageSections() {
             {moncubeTimeline.map((step, index) => (
               <Reveal key={step.title} delay={index * 0.05}>
                 <article className="rounded-[1.25rem] border border-white/10 bg-panel p-6">
-                  <div className="text-xs uppercase tracking-[0.24em] text-brand">Step {index + 1}</div>
+                  <div className="text-xs uppercase tracking-[0.24em] text-brand">Tahap {index + 1}</div>
                   <h3 className="mt-4 font-display text-xl font-semibold text-text">{step.title}</h3>
                   <p className="mt-3 text-sm leading-7 text-muted">{step.description}</p>
                 </article>
@@ -159,7 +159,7 @@ export function MoncubePageSections() {
         </div>
       </section>
 
-      <section className="py-20">
+      <section className="py-28 sm:py-32 lg:py-36 min-h-[88svh] flex items-center">
         <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-[1fr,1fr] lg:px-8">
           <Reveal>
             <SectionHeader
@@ -176,7 +176,7 @@ export function MoncubePageSections() {
         </div>
       </section>
 
-      <section className="bg-black py-24">
+      <section className="bg-black py-28 sm:py-32 lg:py-36 min-h-[88svh] flex items-center">
         <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
           <Reveal>
             <h2 className="font-display text-4xl font-bold tracking-tight text-text sm:text-5xl">

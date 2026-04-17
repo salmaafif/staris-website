@@ -4,10 +4,10 @@ import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } fr
 import { useEffect, useMemo, useRef, useState } from "react";
 
 const phrases = [
-  { eyebrow: "Company Profile", title: "Reliability-first", accent: "field execution." },
-  { eyebrow: "How we help", title: "Protect critical assets", accent: "before failures." },
-  { eyebrow: "What we deliver", title: "Monitoring visibility", accent: "for faster response." },
-  { eyebrow: "How we operate", title: "Partner-ready", accent: "support & deployment." },
+  { eyebrow: "Profil Perusahaan", title: "Keandalan lebih dulu", accent: "eksekusi lapangan." },
+  { eyebrow: "Cara kami membantu", title: "Lindungi aset kritikal", accent: "sebelum gangguan." },
+  { eyebrow: "Yang kami deliver", title: "Visibilitas monitoring", accent: "untuk respons cepat." },
+  { eyebrow: "Cara kami bekerja", title: "Siap bermitra", accent: "dukungan & implementasi." },
 ];
 
 export function AboutNarrativeAnimation() {
@@ -73,7 +73,7 @@ export function AboutNarrativeAnimation() {
         </AnimatePresence>
 
         <div className="mt-8 flex flex-wrap items-center justify-center gap-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-muted">
-          {["Protection", "Monitoring", "Deployment", "Support"].map((label) => (
+          {["Proteksi", "Monitoring", "Implementasi", "Dukungan"].map((label) => (
             <span
               key={label}
               className="rounded-full border border-white/10 bg-black/35 px-3 py-2 text-text/90"

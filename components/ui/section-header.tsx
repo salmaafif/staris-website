@@ -16,19 +16,19 @@ export function SectionHeader({
   descriptionClassName,
 }: SectionHeaderProps) {
   return (
-    <div className={centered ? "mx-auto max-w-3xl text-center" : "max-w-2xl"}>
+    <div className={centered ? "mx-auto max-w-4xl text-center" : "max-w-3xl"}>
       {eyebrow ? (
         <p className="mb-3 text-xs font-semibold uppercase tracking-[0.28em] text-brand">
           {eyebrow}
         </p>
       ) : null}
-      <h2 className="font-display text-3xl font-bold tracking-tight text-text sm:text-4xl">
+      <h2 className="font-display text-4xl font-bold tracking-tight text-text sm:text-5xl">
         {title}
       </h2>
       {description ? (
         <p
           className={cn(
-            "mt-4 text-sm leading-[2.1]",
+            "mt-5 text-base leading-[2.1]",
             descriptionClassName,
           )}
         >
