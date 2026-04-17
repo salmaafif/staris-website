@@ -281,9 +281,9 @@ export function HomePortfolioProducts({ products }: { products: Product[] }) {
 
   return (
     <div className="mt-12 grid gap-6 lg:grid-cols-3">
-      {cards.map((card, index) => (
-        <Reveal key={card.key} delay={index * 0.08}>
-          <ProductCard {...card} />
+      {cards.map(({ key, ...cardProps }, index) => (
+        <Reveal key={key} delay={index * 0.08}>
+          <ProductCard {...cardProps} />
         </Reveal>
       ))}
     </div>
