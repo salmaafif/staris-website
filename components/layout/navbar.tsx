@@ -24,7 +24,7 @@ export function Navbar() {
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
         <Link href="/" className="flex items-center gap-3">
           <Image
-            src="/logo-staris.svg"
+            src="/logo.svg"
             alt="PT Staris Semesta Perkasa logo"
             width={34}
             height={28}

@@ -10,31 +10,6 @@ export function AboutPageSections() {
           <Reveal>
             <SectionHeader eyebrow="About PT Staris Semesta Perkasa" title={about.title} description={about.description} centered />
           </Reveal>
-          <Reveal delay={0.08}>
-            <div className="mt-10 rounded-[1.8rem] border border-white/10 bg-panel p-8">
-              <div className="grid gap-6 md:grid-cols-2">
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-[0.28em] text-brand">
-                    Profil Singkat
-                  </p>
-                  <p className="mt-4 text-sm leading-8 text-muted">
-                    Perusahaan hadir untuk membantu mitra menjaga keandalan sistem kelistrikan
-                    melalui pendekatan proteksi, monitoring, dan implementasi yang sesuai kebutuhan
-                    operasional.
-                  </p>
-                </div>
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-[0.28em] text-brand">
-                    Kemitraan
-                  </p>
-                  <p className="mt-4 text-sm leading-8 text-muted">
-                    Sejak tahun 2020, PT Staris Semesta Perkasa telah menjadi mitra PLN dan terus
-                    mengembangkan solusi yang mendukung kesiapan lapangan serta pencegahan gangguan.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </Reveal>
         </div>
       </section>
 
@@ -84,16 +59,6 @@ export function AboutPageSections() {
         </div>
       </section>
 
-      {/* <section className="pb-24">
-        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-          <Reveal>
-            <div className="rounded-[1.8rem] border border-brand/20 bg-panel p-8 shadow-glow">
-              <h2 className="font-display text-3xl font-bold text-text">{aboutFocus.title}</h2>
-              <p className="mt-4 text-sm leading-8 text-muted">{aboutFocus.description}</p>
-            </div>
-          </Reveal>
-        </div>
-      </section> */}
     </div>
   );
 }
