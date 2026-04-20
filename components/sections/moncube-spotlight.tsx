@@ -6,36 +6,69 @@ import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionHeader } from "@/components/ui/section-header";
 import { useLanguage } from "@/components/language-provider";
+import { SensorToInsightVisual } from "@/components/visuals/sensor-to-insight";
+import { motion, useReducedMotion } from "framer-motion";
+
+function MoncubeSpotlightBackdrop({ reduceMotion }: { reduceMotion: boolean }) {
+  return (
+    <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+      <div className="absolute inset-0 bg-diagonal-lines opacity-[0.08]" />
+      <div
+        className="absolute inset-0 bg-grid-lines opacity-[0.06]"
+        style={{ backgroundSize: "84px 84px" }}
+      />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_22%_30%,rgba(240,191,17,0.16),transparent_52%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_78%_42%,rgba(240,191,17,0.10),transparent_48%)]" />
+
+      <motion.div
+        className="absolute -left-40 top-1/2 h-[620px] w-[620px] -translate-y-1/2 rounded-full bg-brand/18 blur-[120px]"
+        animate={
+          reduceMotion
+            ? undefined
+            : { x: [-18, 26, -18], y: [-12, 14, -12], scale: [1, 1.08, 1] }
+        }
+        transition={
+          reduceMotion
+            ? undefined
+            : { duration: 14, ease: "easeInOut", repeat: Infinity }
+        }
+      />
+      <motion.div
+        className="absolute -right-44 top-24 h-[520px] w-[520px] rounded-full bg-brand/12 blur-[120px]"
+        animate={
+          reduceMotion ? undefined : { x: [16, -22, 16], y: [10, -14, 10] }
+        }
+        transition={
+          reduceMotion
+            ? undefined
+            : { duration: 18, ease: "easeInOut", repeat: Infinity }
+        }
+      />
+
+      <motion.div
+        className="absolute left-0 right-0 top-1/2 h-px bg-gradient-to-r from-transparent via-brand/60 to-transparent opacity-40"
+        animate={reduceMotion ? undefined : { y: [-220, 220] }}
+        transition={
+          reduceMotion ? undefined : { duration: 6.8, ease: "easeInOut", repeat: Infinity }
+        }
+      />
+      <div className="absolute inset-0 bg-gradient-to-b from-black/0 via-black/0 to-black/45" />
+    </div>
+  );
+}
 
 export function MoncubeSpotlightSection({ product }: { product: Product }) {
   const { language } = useLanguage();
+  const reduceMotion = useReducedMotion() ?? false;
 
-  const statLabels = (product.stats ?? []).map((stat) => {
-    if (stat === "Visibilitas 24/7" && language === "en") return "24/7 Monitoring";
-    if (stat === "Insight AI" && language === "en") return "AI Insight";
-    if (stat === "Early Warning" && language === "en") return "Early Warning";
-    return stat;
-  });
-
-  const detailBulletsId = [
-    "Smart sensor multi-parameter (PD, arc, temperatur, kelembapan)",
-    "Dashboard event & trend dengan notifikasi terarah",
-    "Integrasi gateway untuk monitoring berkelanjutan di switchgear",
-    "Dukungan DC supply dan parameter pendukung lainnya",
-  ];
-
-  const detailBulletsEn = [
-    "Multi-parameter smart sensors (PD, arc, temperature, humidity)",
-    "Event & trend dashboard with targeted notifications",
-    "Gateway integration for continuous switchgear monitoring",
-    "DC supply support and other supporting parameters",
-  ];
-
-  const detailBullets = language === "id" ? detailBulletsId : detailBulletsEn;
-
+  const highlightPills = language === "id"
+    ? ["24/7 Monitoring", "Insight AI", "Early Warning"]
+    : ["24/7 Monitoring", "AI Insight", "Early Warning"];
+ 
   return (
-    <section className="border-b border-white/5 py-28 sm:py-32 lg:py-36">
-      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section className="relative overflow-hidden border-b border-white/5 py-28 sm:py-32 lg:py-36">
+      <MoncubeSpotlightBackdrop reduceMotion={reduceMotion} />
+      <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-14 lg:grid-cols-2 lg:items-center lg:gap-16">
           <Reveal>
             <div className="max-w-xl">
@@ -56,7 +89,30 @@ export function MoncubeSpotlightSection({ product }: { product: Product }) {
           </Reveal>
 
           <Reveal delay={0.08}>
-            <article className="overflow-hidden rounded-[2rem] border border-white/10 bg-panel/90 shadow-[0_0_0_1px_rgba(255,196,0,0.05),0_28px_96px_rgba(0,0,0,0.55)] ring-1 ring-brand/10 backdrop-blur-sm">
+            <motion.article
+              className="group relative overflow-hidden rounded-[2rem] border border-white/10 bg-panel/90 shadow-[0_0_0_1px_rgba(255,196,0,0.05),0_28px_96px_rgba(0,0,0,0.55)] ring-1 ring-brand/10 backdrop-blur-sm"
+              whileHover={
+                reduceMotion
+                  ? undefined
+                  : {
+                      opacity: 0.92,
+                    }
+              }
+              transition={
+                reduceMotion
+                  ? undefined
+                  : { duration: 0.2, ease: "easeOut" }
+              }
+            >
+              <motion.div
+                aria-hidden
+                className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                style={{
+                  backgroundImage:
+                    "radial-gradient(circle at 20% 15%, rgba(240,191,17,0.12), transparent 55%), radial-gradient(circle at 80% 45%, rgba(240,191,17,0.10), transparent 60%)",
+                  backgroundSize: "120% 120%",
+                }}
+              />
               <header className="flex items-center justify-between gap-4 border-b border-white/10 p-8 sm:p-9">
                 <div className="flex items-center gap-4">
                   <span className="grid h-14 w-14 place-items-center rounded-3xl border border-brand/20 bg-black/45 p-2 shadow-panel">
@@ -71,41 +127,25 @@ export function MoncubeSpotlightSection({ product }: { product: Product }) {
                   </span>
                   <div>
                     <h3 className="font-display text-3xl font-bold tracking-tight text-text">Moncube</h3>
+                    <div className="mt-3 flex flex-wrap gap-2">
+                      {highlightPills.map((pill) => (
+                        <span
+                          key={pill}
+                          className="inline-flex h-8 items-center justify-center rounded-full border border-white/10 bg-black/30 px-3 text-[11px] font-semibold text-muted backdrop-blur-sm"
+                        >
+                          <span className="mr-2 h-1.5 w-1.5 rounded-full bg-brand" />
+                          {pill}
+                        </span>
+                      ))}
+                    </div>
                   </div>
                 </div>
               </header>
 
               <div className="p-8 sm:p-9">
-                {statLabels.length ? (
-                  <div className="flex flex-wrap gap-3">
-                    {statLabels.map((label) => (
-                      <span
-                        key={label}
-                        className="inline-flex h-10 items-center justify-center gap-2 rounded-full border border-white/10 bg-black/30 px-4 text-[11px] font-semibold text-muted backdrop-blur-sm"
-                      >
-                        <span className="h-1.5 w-1.5 rounded-full bg-brand" />
-                        {label}
-                      </span>
-                    ))}
-                  </div>
-                ) : null}
-
-                <ul className="mt-7 grid gap-3 text-sm text-text/90 sm:grid-cols-2">
-                  {detailBullets.map((bullet) => (
-                    <li key={bullet} className="flex items-start gap-3">
-                      <span className="mt-[0.45rem] h-1.5 w-1.5 shrink-0 rounded-full bg-brand" />
-                      <span className="leading-relaxed">{bullet}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                <p className="mt-8 text-sm leading-7 text-muted">
-                  {language === "id"
-                    ? "Satu platform untuk membaca kondisi aset, melihat tren, dan bertindak preventif."
-                    : "One platform to read asset conditions, view trends, and take preventive action."}
-                </p>
+                <SensorToInsightVisual variant="embedded" />
               </div>
-            </article>
+            </motion.article>
           </Reveal>
         </div>
       </div>

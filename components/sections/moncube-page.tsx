@@ -1,50 +1,38 @@
+"use client";
+
 import Image from "next/image";
-import {
-  moncubeCaseStudy,
-  moncubeDashboardViews,
-  moncubeMaintenanceWorkflow,
-  moncubeBusinessIntel,
-  moncubeScadaIntegration,
-  moncubePlatformFeatures,
-  products,
-} from "@/lib/content";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionHeader } from "@/components/ui/section-header";
+import { useLanguage } from "@/components/language-provider";
+import { moncubePageTranslations } from "@/lib/i18n-moncube";
 import { DashboardPreview } from "@/components/visuals/dashboard-preview";
 import { Moncube3DCube } from "@/components/visuals/moncube-3d-cube";
 import { SensorToInsightVisual } from "@/components/visuals/sensor-to-insight";
 import { AIChatVisual } from "@/components/visuals/ai-chat-visual";
 import { AISuggestionsVisual } from "@/components/visuals/ai-suggestions-visual";
 
-const moncube = products.find((item) => item.slug === "moncube");
-
 export function MoncubePageSections() {
-  if (!moncube) return null;
+  const { language } = useLanguage();
+  const t = moncubePageTranslations[language];
 
   return (
     <div className="bg-canvas">
-      {/* ─── HERO ─── */}
+      {/* HERO */}
       <section className="relative overflow-hidden border-b border-white/5 pb-20 pt-14 sm:pt-16 lg:pb-28 lg:pt-20">
         <div className="absolute inset-0 bg-hero-radial opacity-90" />
         <div className="absolute inset-0 bg-diagonal-lines opacity-20" />
         <div className="relative mx-auto grid max-w-7xl gap-14 px-4 sm:px-6 lg:grid-cols-[1.05fr,0.95fr] lg:items-center lg:px-8">
           <Reveal>
-            <p className="text-xs uppercase tracking-[0.26em] text-brand">
-              {moncubeCaseStudy.eyebrow}
-            </p>
+            <p className="text-xs uppercase tracking-[0.26em] text-brand">{t.hero.eyebrow}</p>
             <h1 className="mt-5 max-w-xl font-display text-5xl font-bold tracking-tight text-text sm:text-6xl">
-              {moncubeCaseStudy.title}
+              {t.hero.title}
             </h1>
-            <p className="mt-6 max-w-2xl text-lg leading-8 text-text">
-              {moncubeCaseStudy.summary}
-            </p>
-            <p className="mt-5 max-w-2xl text-base leading-8 text-muted">
-              {moncubeCaseStudy.intro}
-            </p>
+            <p className="mt-6 max-w-2xl text-lg leading-8 text-text">{t.hero.summary}</p>
+            <p className="mt-5 max-w-2xl text-base leading-8 text-muted">{t.hero.intro}</p>
 
             <div className="mt-8 flex flex-wrap gap-3">
-              {moncubeCaseStudy.tags.map((tag) => (
+              {t.hero.tags.map((tag) => (
                 <span
                   key={tag}
                   className="rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-xs font-semibold uppercase tracking-[0.22em] text-brand"
@@ -55,9 +43,9 @@ export function MoncubePageSections() {
             </div>
 
             <div className="mt-8 flex flex-wrap gap-4">
-              <Button href="/#contact">Discuss Your Project</Button>
+              <Button href="/#contact">{t.hero.ctaPrimary}</Button>
               <Button href="/products" variant="secondary">
-                View All Products
+                {t.hero.ctaSecondary}
               </Button>
             </div>
           </Reveal>
@@ -94,17 +82,15 @@ export function MoncubePageSections() {
         </div>
       </section>
 
-      {/* ─── OVERVIEW CARDS ─── */}
+      {/* OVERVIEW */}
       <section className="py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
-            {moncubeCaseStudy.overviewCards.map((card, i) => (
+            {t.overviewCards.map((card, i) => (
               <Reveal key={card.title} delay={i * 0.06}>
                 <article className="group h-full rounded-[1.4rem] border border-white/10 bg-panel p-6 transition duration-300 hover:border-brand/25 hover:bg-white/[0.04]">
                   <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-brand/20 bg-brand/10">
-                    <span className="text-lg">
-                      {i === 0 ? "📡" : i === 1 ? "🧠" : i === 2 ? "🔧" : "📈"}
-                    </span>
+                    <span className="text-lg">{card.icon}</span>
                   </div>
                   <h3 className="mt-5 text-base font-semibold text-text">{card.title}</h3>
                   <p className="mt-3 text-sm leading-7 text-muted">{card.description}</p>
@@ -115,15 +101,15 @@ export function MoncubePageSections() {
         </div>
       </section>
 
-      {/* ─── FROM SENSOR TO INSIGHT ─── */}
+      {/* SENSOR → INSIGHT */}
       <section className="bg-base py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-12 lg:grid-cols-[0.48fr,0.52fr] lg:items-center">
             <Reveal>
               <SectionHeader
-                eyebrow="Data Pipeline"
-                title="From Sensor to Insight"
-                description="Raw data from 9 sensor types is aggregated, processed by AI, and transformed into real-time dashboards and actionable alerts."
+                eyebrow={t.sensorToInsight.eyebrow}
+                title={t.sensorToInsight.title}
+                description={t.sensorToInsight.description}
               />
               <div className="mt-8 flex items-center justify-center lg:justify-start">
                 <Moncube3DCube />
@@ -136,20 +122,20 @@ export function MoncubePageSections() {
         </div>
       </section>
 
-      {/* ─── DASHBOARD VIEWS ─── */}
+      {/* DASHBOARD VIEWS */}
       <section className="py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <SectionHeader
-              eyebrow="Monitoring Views"
-              title="See Everything, Miss Nothing"
-              description="Four purpose-built views — each designed for a different operator, environment, and decision speed."
+              eyebrow={t.dashboardViews.eyebrow}
+              title={t.dashboardViews.title}
+              description={t.dashboardViews.description}
               centered
             />
           </Reveal>
 
           <div className="mt-12 grid gap-5 md:grid-cols-2">
-            {moncubeDashboardViews.map((view, i) => (
+            {t.dashboardViews.items.map((view, i) => (
               <Reveal key={view.title} delay={i * 0.06}>
                 <article className="group h-full rounded-[1.4rem] border border-white/10 bg-panel p-6 transition duration-300 hover:border-brand/25 hover:bg-white/[0.04]">
                   <div className="flex items-center gap-4">
@@ -164,7 +150,6 @@ export function MoncubePageSections() {
             ))}
           </div>
 
-          {/* Live Dashboard Preview */}
           <Reveal delay={0.15}>
             <div className="mt-10">
               <DashboardPreview />
@@ -173,14 +158,14 @@ export function MoncubePageSections() {
         </div>
       </section>
 
-      {/* ─── AI CLASSIFICATION & SUGGESTIONS ─── */}
+      {/* AI ENGINE */}
       <section className="bg-base py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <SectionHeader
-              eyebrow="Intelligence Engine"
-              title="Auto Classification & AI-Powered Suggestions"
-              description="ML models calculate Health Index, Criticality Index, and Risk Index for every cubicle — automatically classifying equipment condition in real time. The AI analyzes degradation trends and historical patterns to generate prioritized maintenance recommendations."
+              eyebrow={t.aiEngine.eyebrow}
+              title={t.aiEngine.title}
+              description={t.aiEngine.description}
               centered
             />
           </Reveal>
@@ -196,32 +181,32 @@ export function MoncubePageSections() {
         </div>
       </section>
 
-      {/* ─── MAINTENANCE WORKFLOW ─── */}
+      {/* MAINTENANCE */}
       <section className="py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <SectionHeader
-              eyebrow="Operations"
-              title="Streamlined Maintenance"
-              description="From alarm to resolution — a complete workflow that connects field engineers with real-time intelligence."
+              eyebrow={t.maintenance.eyebrow}
+              title={t.maintenance.title}
+              description={t.maintenance.description}
               centered
             />
           </Reveal>
 
           <div className="mt-12 grid gap-5 md:grid-cols-3">
-            {moncubeMaintenanceWorkflow.map((item, i) => (
+            {t.maintenance.items.map((item, i) => (
               <Reveal key={item.title} delay={i * 0.06}>
                 <article className="h-full rounded-[1.4rem] border border-white/10 bg-panel p-6">
                   <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-brand/20 bg-brand/10 text-sm">
-                    {i === 0 ? "🎫" : i === 1 ? "📱" : "🔔"}
+                    {item.icon}
                   </div>
                   <h3 className="mt-5 text-lg font-semibold text-text">{item.title}</h3>
                   <p className="mt-3 text-sm leading-7 text-muted">{item.description}</p>
                   <ul className="mt-4 space-y-2">
-                    {item.bullets.map((b) => (
-                      <li key={b} className="flex items-start gap-2 text-sm text-muted">
+                    {item.bullets.map((bullet) => (
+                      <li key={bullet} className="flex items-start gap-2 text-sm text-muted">
                         <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand/60" />
-                        {b}
+                        {bullet}
                       </li>
                     ))}
                   </ul>
@@ -232,32 +217,32 @@ export function MoncubePageSections() {
         </div>
       </section>
 
-      {/* ─── BUSINESS INTELLIGENCE ─── */}
+      {/* BUSINESS INTELLIGENCE */}
       <section className="bg-base py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <SectionHeader
-              eyebrow="Business Intelligence"
-              title="From Data to Decision"
-              description="Translate complex sensor telemetry and maintenance history into clear financial models, risk scorecards, and executive-ready investment proposals — automatically."
+              eyebrow={t.businessIntel.eyebrow}
+              title={t.businessIntel.title}
+              description={t.businessIntel.description}
               centered
             />
           </Reveal>
 
           <div className="mt-12 grid gap-5 md:grid-cols-2">
-            {moncubeBusinessIntel.map((item, i) => (
+            {t.businessIntel.items.map((item, i) => (
               <Reveal key={item.title} delay={i * 0.06}>
                 <article className="group h-full rounded-[1.4rem] border border-white/10 bg-panel p-6 transition duration-300 hover:border-brand/25">
                   <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-brand/20 bg-brand/10 text-sm">
-                    {i === 0 ? "💰" : "📄"}
+                    {item.icon}
                   </div>
                   <h3 className="mt-5 text-lg font-semibold text-text">{item.title}</h3>
                   <p className="mt-3 text-sm leading-7 text-muted">{item.description}</p>
                   <ul className="mt-4 space-y-2">
-                    {item.bullets.map((b) => (
-                      <li key={b} className="flex items-start gap-2 text-sm text-muted">
+                    {item.bullets.map((bullet) => (
+                      <li key={bullet} className="flex items-start gap-2 text-sm text-muted">
                         <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand/60" />
-                        {b}
+                        {bullet}
                       </li>
                     ))}
                   </ul>
@@ -268,24 +253,24 @@ export function MoncubePageSections() {
         </div>
       </section>
 
-      {/* ─── SCADA INTEGRATION ─── */}
+      {/* SCADA */}
       <section className="py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <SectionHeader
-              eyebrow="SCADA Integration"
-              title="Bridge Legacy & Modern"
-              description="MonCube exposes processed data to existing SCADA systems via Modbus TCP — control rooms pull real-time AI insights directly."
+              eyebrow={t.scada.eyebrow}
+              title={t.scada.title}
+              description={t.scada.description}
               centered
             />
           </Reveal>
 
           <div className="mt-12 grid gap-5 md:grid-cols-3">
-            {moncubeScadaIntegration.map((item, i) => (
+            {t.scada.items.map((item, i) => (
               <Reveal key={item.title} delay={i * 0.06}>
                 <article className="group h-full rounded-[1.4rem] border border-white/10 bg-panel p-6 transition duration-300 hover:border-brand/25 hover:bg-white/[0.04]">
                   <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-brand/20 bg-brand/10 text-sm">
-                    {i === 0 ? "🔌" : i === 1 ? "📋" : "🔗"}
+                    {item.icon}
                   </div>
                   <h3 className="mt-5 text-base font-semibold text-text">{item.title}</h3>
                   <p className="mt-3 text-sm leading-7 text-muted">{item.description}</p>
@@ -296,32 +281,32 @@ export function MoncubePageSections() {
         </div>
       </section>
 
-      {/* ─── PLATFORM FEATURES ─── */}
+      {/* PLATFORM */}
       <section className="bg-base py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <SectionHeader
-              eyebrow="Platform"
-              title="Built for Scale"
-              description="Multi-tenant isolation, role-based security, and responsive design across all devices."
+              eyebrow={t.platform.eyebrow}
+              title={t.platform.title}
+              description={t.platform.description}
               centered
             />
           </Reveal>
 
           <div className="mt-12 grid gap-5 md:grid-cols-3">
-            {moncubePlatformFeatures.map((item, i) => (
+            {t.platform.items.map((item, i) => (
               <Reveal key={item.title} delay={i * 0.06}>
                 <article className="group h-full rounded-[1.4rem] border border-white/10 bg-panel p-6 transition duration-300 hover:border-brand/25 hover:bg-white/[0.04]">
                   <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-brand/20 bg-brand/10 text-sm">
-                    {i === 0 ? "🏢" : i === 1 ? "🔒" : "📲"}
+                    {item.icon}
                   </div>
                   <h3 className="mt-5 text-base font-semibold text-text">{item.title}</h3>
                   <p className="mt-3 text-sm leading-7 text-muted">{item.description}</p>
                   <ul className="mt-4 space-y-2">
-                    {item.bullets.map((b) => (
-                      <li key={b} className="flex items-start gap-2 text-sm text-muted">
+                    {item.bullets.map((bullet) => (
+                      <li key={bullet} className="flex items-start gap-2 text-sm text-muted">
                         <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand/60" />
-                        {b}
+                        {bullet}
                       </li>
                     ))}
                   </ul>
@@ -332,23 +317,19 @@ export function MoncubePageSections() {
         </div>
       </section>
 
-      {/* ─── CTA ─── */}
+      {/* CTA */}
       <section className="bg-black py-24">
         <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
           <Reveal>
-            <p className="text-xs uppercase tracking-[0.26em] text-brand">
-              Transform Your Operations
-            </p>
+            <p className="text-xs uppercase tracking-[0.26em] text-brand">{t.cta.eyebrow}</p>
             <h2 className="mt-4 font-display text-4xl font-bold tracking-tight text-text sm:text-5xl">
-              Ready to modernize your electrical asset management?
+              {t.cta.title}
             </h2>
-            <p className="mt-5 text-base leading-8 text-muted">
-              With MonCube, PT Staris Semesta Perkasa successfully transformed their electrical asset management into a proactive, data-driven system that scales with future industrial demands.
-            </p>
+            <p className="mt-5 text-base leading-8 text-muted">{t.cta.description}</p>
             <div className="mt-10 flex flex-wrap justify-center gap-4">
-              <Button href="/#contact">Discuss Your Project</Button>
+              <Button href="/#contact">{t.cta.primary}</Button>
               <Button href="mailto:info@placeholder-staris.co.id" variant="secondary">
-                Email Us
+                {t.cta.secondary}
               </Button>
             </div>
           </Reveal>
@@ -357,3 +338,4 @@ export function MoncubePageSections() {
     </div>
   );
 }
+

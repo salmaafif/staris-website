@@ -1,3 +1,5 @@
+"use client";
+
 import { Button } from "@/components/ui/button";
 import { CoverProtectorSection } from "@/components/sections/cover-protector-section";
 import { MoncubeSpotlightSection } from "@/components/sections/moncube-spotlight";

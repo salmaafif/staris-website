@@ -13,6 +13,8 @@ import { HomePortfolioProducts } from "@/components/sections/home-portfolio-prod
 import { useLanguage } from "@/components/language-provider";
 import { translations } from "@/lib/i18n-home";
 
+const ENABLE_IMPLEMENTATION_FOOTPRINT = false;
+
 export function HomepageSections() {
   const { language } = useLanguage();
   const t = translations[language];
@@ -109,12 +111,14 @@ export function HomepageSections() {
         </div>
       </section>
 
-      <section className="bg-base py-32 sm:py-36 lg:py-40 min-h-[88svh]">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SectionHeader centered title={t.footprint.title} />
-          <ImplementationFootprint projects={t.footprint.items} />
-        </div>
-      </section>
+      {ENABLE_IMPLEMENTATION_FOOTPRINT ? (
+        <section className="bg-base py-32 sm:py-36 lg:py-40 min-h-[88svh]">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <SectionHeader centered title={t.footprint.title} />
+            <ImplementationFootprint projects={t.footprint.items} />
+          </div>
+        </section>
+      ) : null}
 
       <section className="bg-canvas py-28 sm:py-32 lg:py-36 min-h-[88svh] flex items-center">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
