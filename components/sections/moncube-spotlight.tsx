@@ -64,7 +64,7 @@ export function MoncubeSpotlightSection({ product }: { product: Product }) {
   const highlightPills = language === "id"
     ? ["24/7 Monitoring", "Insight AI", "Early Warning"]
     : ["24/7 Monitoring", "AI Insight", "Early Warning"];
- 
+
   return (
     <section className="relative overflow-hidden border-b border-white/5 py-28 sm:py-32 lg:py-36">
       <MoncubeSpotlightBackdrop reduceMotion={reduceMotion} />
@@ -95,8 +95,8 @@ export function MoncubeSpotlightSection({ product }: { product: Product }) {
                 reduceMotion
                   ? undefined
                   : {
-                      opacity: 0.92,
-                    }
+                    opacity: 0.92,
+                  }
               }
               transition={
                 reduceMotion
@@ -117,7 +117,7 @@ export function MoncubeSpotlightSection({ product }: { product: Product }) {
                 <div className="flex items-center gap-4">
                   <span className="grid h-14 w-14 place-items-center rounded-3xl border border-brand/20 bg-black/45 p-2 shadow-panel">
                     <Image
-                      src="/brands/moncube-logo-default.png"
+                      src="/brands/moncube-logo-default.svg"
                       alt="Logo Moncube"
                       width={56}
                       height={56}

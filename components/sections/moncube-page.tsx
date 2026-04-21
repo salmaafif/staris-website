@@ -69,7 +69,7 @@ export function MoncubePageSections() {
                   <div className="absolute inset-[10%] rounded-[1.35rem] border border-white/10 bg-black/18 backdrop-blur-[2px]" />
                   <div className="absolute inset-[-18%] rounded-full bg-[radial-gradient(circle,rgba(240,191,17,0.14),transparent_68%)] blur-2xl" />
                   <Image
-                    src="/products/moncube/moncube-logo.png"
+                    src="/brands/moncube-logo-default.svg"
                     alt="Moncube logo"
                     fill
                     className="object-contain p-[10%] drop-shadow-[0_0_36px_rgba(240,191,17,0.15)]"

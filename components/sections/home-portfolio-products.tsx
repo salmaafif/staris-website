@@ -25,7 +25,7 @@ function MoncubeMiniVisual() {
           transition={reduceMotion ? undefined : { duration: 5.4, repeat: Infinity, ease: "easeInOut" }}
         >
           <Image
-            src="/brands/moncube-logo-default.png"
+            src="/brands/moncube-logo-default.svg"
             alt="Logo Moncube"
             width={72}
             height={72}
@@ -245,33 +245,33 @@ export function HomePortfolioProducts({ products }: { products: Product[] }) {
   const cards = [
     moncube
       ? {
-          key: moncube.slug,
-          product: moncube,
-          title: "Moncube",
-          href: "/products/moncube",
-          ctaLabel: language === "id" ? "Jelajahi Moncube" : "Explore Moncube",
-          Visual: MoncubeMiniVisual,
-        }
+        key: moncube.slug,
+        product: moncube,
+        title: "Moncube",
+        href: "/products/moncube",
+        ctaLabel: language === "id" ? "Jelajahi Moncube" : "Explore Moncube",
+        Visual: MoncubeMiniVisual,
+      }
       : null,
     cover
       ? {
-          key: cover.slug,
-          product: cover,
-          title: cover.name,
-          href: "/#contact",
-          ctaLabel: language === "id" ? "Minta Detail" : "Request Details",
-          Visual: CoverProtectorMiniVisual,
-        }
+        key: cover.slug,
+        product: cover,
+        title: cover.name,
+        href: "/#contact",
+        ctaLabel: language === "id" ? "Minta Detail" : "Request Details",
+        Visual: CoverProtectorMiniVisual,
+      }
       : null,
     panel
       ? {
-          key: panel.slug,
-          product: panel,
-          title: panel.name,
-          href: "/#contact",
-          ctaLabel: language === "id" ? "Minta Detail" : "Request Details",
-          Visual: PanelMiniVisual,
-        }
+        key: panel.slug,
+        product: panel,
+        title: panel.name,
+        href: "/#contact",
+        ctaLabel: language === "id" ? "Minta Detail" : "Request Details",
+        Visual: PanelMiniVisual,
+      }
       : null,
   ].filter(Boolean) as Array<{
     key: string;

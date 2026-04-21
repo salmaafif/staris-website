@@ -56,9 +56,9 @@ export function MoncubeFlowVisual() {
           <div className="absolute inset-0 rounded-[2rem] border border-brand/12 bg-[radial-gradient(circle,rgba(240,191,17,0.18),rgba(240,191,17,0.04)_48%,transparent_75%)] blur-[1px]" />
           <div className="absolute inset-[12%] rounded-[1.7rem] border border-white/10 bg-black/35" />
           <div className="absolute inset-[22%] rounded-[1.4rem] border border-brand/20 bg-black/45 shadow-[0_0_40px_rgba(240,191,17,0.12)]" />
-          <div className="relative z-10 h-[44%] w-[44%] min-h-[88px] min-w-[88px] cable-sway">
+          <div className="relative z-10 h-[30%] w-[30%] min-h-[64px] min-w-[64px] cable-sway">
             <Image
-              src="/products/moncube/moncube-logo.png"
+              src="/brands/moncube-logo-default.svg"
               alt="Moncube flow"
               fill
               className="object-contain drop-shadow-[0_0_28px_rgba(240,191,17,0.28)]"
