@@ -71,9 +71,9 @@ export function MoncubeFlowVisual() {
             Early Warning
           </div>
           <p className="mt-3 text-center text-sm leading-6 text-muted">
-            Data dari sensor diteruskan ke Moncube, dianalisis,
+            Sensor data is forwarded to Moncube, analyzed,
             <br />
-            lalu ditampilkan sebagai insight dan alert.
+            then displayed as actionable insights and alerts.
           </p>
         </div>
       </div>
