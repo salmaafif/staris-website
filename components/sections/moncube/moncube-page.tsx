@@ -6,11 +6,11 @@ import { Reveal } from "@/components/ui/reveal";
 import { SectionHeader } from "@/components/ui/section-header";
 import { useLanguage } from "@/components/language-provider";
 import { moncubePageTranslations } from "@/lib/i18n-moncube";
-import { DashboardPreview } from "@/components/visuals/dashboard-preview";
-import { Moncube3DCube } from "@/components/visuals/moncube-3d-cube";
-import { SensorToInsightVisual } from "@/components/visuals/sensor-to-insight";
-import { AIChatVisual } from "@/components/visuals/ai-chat-visual";
-import { AISuggestionsVisual } from "@/components/visuals/ai-suggestions-visual";
+import { AIChatVisual } from "@/components/visuals/moncube/ai-chat-visual";
+import { AISuggestionsVisual } from "@/components/visuals/moncube/ai-suggestions-visual";
+import { DashboardPreview } from "@/components/visuals/moncube/dashboard-preview";
+import { Moncube3DCube } from "@/components/visuals/moncube/moncube-3d-cube";
+import { SensorToInsightVisual } from "@/components/visuals/moncube/sensor-to-insight";
 
 export function MoncubePageSections() {
   const { language } = useLanguage();

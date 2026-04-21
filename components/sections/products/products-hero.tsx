@@ -4,7 +4,7 @@ import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTran
 import { useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/ui/reveal";
-import { ProductsHeroBackground } from "@/components/visuals/products-hero-background";
+import { ProductsHeroBackground } from "@/components/visuals/products/products-hero-background";
 import { useLanguage } from "@/components/language-provider";
 
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));

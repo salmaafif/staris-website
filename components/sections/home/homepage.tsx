@@ -4,12 +4,12 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionHeader } from "@/components/ui/section-header";
-import { HomeHero } from "@/components/sections/home-hero";
-import { ImplementationFootprint } from "@/components/sections/implementation-footprint";
-import { AboutNarrativeAnimation } from "@/components/visuals/about-narrative-animation";
-import { SolutionVisual } from "@/components/visuals/solution-visual";
+import { HomeHero } from "@/components/sections/home/home-hero";
+import { ImplementationFootprint } from "@/components/sections/home/implementation-footprint";
+import { AboutNarrativeAnimation } from "@/components/visuals/about/about-narrative-animation";
+import { SolutionVisual } from "@/components/visuals/solutions/solution-visual";
 import { InteractiveTile } from "@/components/ui/interactive-tile";
-import { HomePortfolioProducts } from "@/components/sections/home-portfolio-products";
+import { HomePortfolioProducts } from "@/components/sections/home/home-portfolio-products";
 import { useLanguage } from "@/components/language-provider";
 import { translations } from "@/lib/i18n-home";
 

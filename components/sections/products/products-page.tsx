@@ -1,13 +1,13 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
-import { CoverProtectorSection } from "@/components/sections/cover-protector-section";
-import { MoncubeSpotlightSection } from "@/components/sections/moncube-spotlight";
-import { PanelProtectionSection } from "@/components/sections/panel-protection-section";
-import { ProductsHero } from "@/components/sections/products-hero";
+import { CoverProtectorSection } from "@/components/sections/products/cover-protector-section";
+import { MoncubeSpotlightSection } from "@/components/sections/products/moncube-spotlight";
+import { PanelProtectionSection } from "@/components/sections/products/panel-protection-section";
+import { ProductsHero } from "@/components/sections/products/products-hero";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionHeader } from "@/components/ui/section-header";
-import { ProductVisual } from "@/components/visuals/product-visual";
+import { ProductVisual } from "@/components/visuals/products/product-visual";
 import { useLanguage } from "@/components/language-provider";
 import { translations } from "@/lib/i18n-home";
 import { products as defaultProducts } from "@/lib/content";

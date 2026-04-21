@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionHeader } from "@/components/ui/section-header";
 import { useLanguage } from "@/components/language-provider";
-import { SensorToInsightVisual } from "@/components/visuals/sensor-to-insight";
+import { SensorToInsightVisual } from "@/components/visuals/moncube/sensor-to-insight";
 import { motion, useReducedMotion } from "framer-motion";
 
 function MoncubeSpotlightBackdrop({ reduceMotion }: { reduceMotion: boolean }) {

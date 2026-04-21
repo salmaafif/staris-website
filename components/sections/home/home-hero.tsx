@@ -12,8 +12,8 @@ import { useRef } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/ui/reveal";
-import { AmbientLines } from "@/components/visuals/ambient-lines";
-import { CableWaveHeroBackground } from "@/components/visuals/cable-wave-hero";
+import { CableWaveHeroBackground } from "@/components/visuals/home/cable-wave-hero";
+import { AmbientLines } from "@/components/visuals/shared/ambient-lines";
 import { useLanguage } from "@/components/language-provider";
 
 type HeroContent = {

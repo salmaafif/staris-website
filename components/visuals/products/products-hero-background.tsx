@@ -3,7 +3,7 @@
 import type { MotionValue } from "framer-motion";
 import { motion, useReducedMotion } from "framer-motion";
 import { useMemo } from "react";
-import { AmbientLines } from "@/components/visuals/ambient-lines";
+import { AmbientLines } from "@/components/visuals/shared/ambient-lines";
 
 type ProductsHeroBackgroundProps = {
   spotX?: string | MotionValue<string>;

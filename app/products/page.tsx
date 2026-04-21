@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ProductsPageSections } from "@/components/sections/products-page";
+import { ProductsPageSections } from "@/components/sections/products/products-page";
 
 export const metadata: Metadata = {
   title: "Produk | PT Staris Semesta Perkasa",
