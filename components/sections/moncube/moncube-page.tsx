@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import Image from "next/image";
 import { useRef } from "react";
@@ -15,9 +15,8 @@ import { DashboardPreview } from "@/components/visuals/moncube/dashboard-preview
 import { SensorToInsightVisual } from "@/components/visuals/moncube/sensor-to-insight";
 
 export function MoncubePageSections() {
-  const sceneStartThreshold = 0.12;
-  const sceneFadeWindow = 0.08;
   const pageRef = useRef<HTMLDivElement>(null);
+  const dataPipelineRef = useRef<HTMLElement>(null);
   const { language } = useLanguage();
   const t = moncubePageTranslations[language];
 
@@ -26,22 +25,18 @@ export function MoncubePageSections() {
     offset: ["start start", "end end"],
   });
 
+  const { scrollYProgress: opacityProgress } = useScroll({
+    target: dataPipelineRef,
+    offset: ["start 80%", "start 20%"],
+  });
+
   const progressScale = useTransform(scrollYProgress, [0, 1], [0, 1]);
-  const sceneScrollProgress = useTransform(
-    scrollYProgress,
-    [sceneStartThreshold, 1],
-    [0, 1],
-  );
-  const sceneOpacity = useTransform(
-    scrollYProgress,
-    [sceneStartThreshold - 0.02, sceneStartThreshold + sceneFadeWindow],
-    [0, 1],
-  );
+  const sceneOpacity = useTransform(opacityProgress, [0, 1], [0.02, 1]);
 
   return (
     <div ref={pageRef} className="relative isolate overflow-hidden bg-canvas">
       <MoncubeBackground
-        scrollProgress={sceneScrollProgress}
+        scrollProgress={scrollYProgress}
         revealOpacity={sceneOpacity}
       />
 
@@ -136,7 +131,7 @@ export function MoncubePageSections() {
           </div>
         </section>
 
-        <section className="bg-base/92 py-20 lg:py-24 backdrop-blur-sm">
+        <section ref={dataPipelineRef} className="bg-base/92 py-20 lg:py-24 backdrop-blur-sm">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="grid gap-12 lg:grid-cols-[0.48fr,0.52fr] lg:items-center">
               <Reveal>
