@@ -1,10 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionHeader } from "@/components/ui/section-header";
 import { HomeHero } from "@/components/sections/home/home-hero";
+import { HomeScrollIntro } from "@/components/sections/home/home-scroll-intro";
 import { ImplementationFootprint } from "@/components/sections/home/implementation-footprint";
 import { AboutNarrativeAnimation } from "@/components/visuals/about/about-narrative-animation";
 import { SolutionVisual } from "@/components/visuals/solutions/solution-visual";
@@ -21,6 +21,7 @@ export function HomepageSections() {
 
   return (
     <>
+      <HomeScrollIntro />
       <HomeHero hero={t.hero} />
 
       <section className="bg-base py-28 sm:py-32 lg:py-36 min-h-[88svh] flex items-center">

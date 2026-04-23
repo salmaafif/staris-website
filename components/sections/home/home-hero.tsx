@@ -10,7 +10,6 @@ import {
 } from "framer-motion";
 import { useRef } from "react";
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/ui/reveal";
 import { CableWaveHeroBackground } from "@/components/visuals/home/cable-wave-hero";
 import { AmbientLines } from "@/components/visuals/shared/ambient-lines";
@@ -53,7 +52,7 @@ export function HomeHero({ hero }: { hero: HeroContent }) {
     <section
       id="home"
       ref={sectionRef}
-      className="relative flex min-h-[100svh] flex-col overflow-hidden bg-canvas pt-28"
+      className="relative z-20 -mt-[28svh] flex min-h-[116svh] flex-col overflow-hidden bg-[linear-gradient(180deg,rgba(6,3,0,0)_0%,rgba(10,8,4,0.78)_16%,rgba(13,13,13,0.96)_34%,rgb(var(--canvas))_56%)] pt-[max(22svh,7rem)]"
       onPointerMove={(event) => {
         if (reduceMotion) return;
         if (event.pointerType !== "mouse") return;
@@ -68,6 +67,9 @@ export function HomeHero({ hero }: { hero: HeroContent }) {
         mouseY.set(0);
       }}
     >
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-[34svh] bg-[linear-gradient(180deg,rgba(6,3,0,0)_0%,rgba(6,3,0,0.28)_48%,rgba(13,13,13,0.8)_100%)]" />
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-[40svh] bg-[radial-gradient(circle_at_50%_0%,rgba(255,213,76,0.16),transparent_38%)]" />
+
       <AmbientLines />
 
       <motion.div

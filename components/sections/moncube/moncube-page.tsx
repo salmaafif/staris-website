@@ -123,8 +123,8 @@ export function MoncubePageSections() {
             <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
               {t.overviewCards.map((card, i) => (
                 <Reveal key={card.title} delay={i * 0.06}>
-                  <article className="group h-full rounded-[1.4rem] border border-white/10 bg-panel/90 p-6 shadow-panel transition duration-300 hover:border-brand/25 hover:bg-panel">
-                    <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-brand/20 bg-brand/10">
+                  <article className="moncube-info-card h-full rounded-[1.4rem] p-6">
+                    <div className="moncube-info-icon flex h-11 w-11 items-center justify-center rounded-xl">
                       <span className="text-lg">{card.icon}</span>
                     </div>
                     <h3 className="mt-5 text-base font-semibold text-text">{card.title}</h3>
@@ -169,9 +169,9 @@ export function MoncubePageSections() {
             <div className="mt-12 grid gap-5 md:grid-cols-2">
               {t.dashboardViews.items.map((view, i) => (
                 <Reveal key={view.title} delay={i * 0.06}>
-                  <article className="group h-full rounded-[1.4rem] border border-white/10 bg-panel/90 p-6 shadow-panel transition duration-300 hover:border-brand/25 hover:bg-panel">
+                  <article className="moncube-info-card h-full rounded-[1.4rem] p-6">
                     <div className="flex items-center gap-4">
-                      <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-brand/20 bg-brand/10">
+                      <div className="moncube-info-icon flex h-12 w-12 items-center justify-center rounded-xl">
                         <span className="text-xl">{view.icon}</span>
                       </div>
                       <h3 className="text-lg font-semibold text-text">{view.title}</h3>
@@ -228,8 +228,8 @@ export function MoncubePageSections() {
             <div className="mt-12 grid gap-5 md:grid-cols-3">
               {t.maintenance.items.map((item, i) => (
                 <Reveal key={item.title} delay={i * 0.06}>
-                  <article className="h-full rounded-[1.4rem] border border-white/10 bg-panel/92 p-6 shadow-panel">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-brand/20 bg-brand/10 text-sm">
+                  <article className="moncube-info-card h-full rounded-[1.4rem] p-6">
+                    <div className="moncube-info-icon flex h-10 w-10 items-center justify-center rounded-xl text-sm">
                       {item.icon}
                     </div>
                     <h3 className="mt-5 text-lg font-semibold text-text">{item.title}</h3>
@@ -264,8 +264,8 @@ export function MoncubePageSections() {
             <div className="mt-12 grid gap-5 md:grid-cols-2">
               {t.businessIntel.items.map((item, i) => (
                 <Reveal key={item.title} delay={i * 0.06}>
-                  <article className="group h-full rounded-[1.4rem] border border-white/10 bg-panel/92 p-6 shadow-panel transition duration-300 hover:border-brand/25 hover:bg-panel">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-brand/20 bg-brand/10 text-sm">
+                  <article className="moncube-info-card h-full rounded-[1.4rem] p-6">
+                    <div className="moncube-info-icon flex h-10 w-10 items-center justify-center rounded-xl text-sm">
                       {item.icon}
                     </div>
                     <h3 className="mt-5 text-lg font-semibold text-text">{item.title}</h3>
@@ -300,8 +300,8 @@ export function MoncubePageSections() {
             <div className="mt-12 grid gap-5 md:grid-cols-3">
               {t.scada.items.map((item, i) => (
                 <Reveal key={item.title} delay={i * 0.06}>
-                  <article className="group h-full rounded-[1.4rem] border border-white/10 bg-panel/92 p-6 shadow-panel transition duration-300 hover:border-brand/25 hover:bg-panel">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-brand/20 bg-brand/10 text-sm">
+                  <article className="moncube-info-card h-full rounded-[1.4rem] p-6">
+                    <div className="moncube-info-icon flex h-10 w-10 items-center justify-center rounded-xl text-sm">
                       {item.icon}
                     </div>
                     <h3 className="mt-5 text-base font-semibold text-text">{item.title}</h3>
@@ -328,8 +328,8 @@ export function MoncubePageSections() {
             <div className="mt-12 grid gap-5 md:grid-cols-3">
               {t.platform.items.map((item, i) => (
                 <Reveal key={item.title} delay={i * 0.06}>
-                  <article className="group h-full rounded-[1.4rem] border border-white/10 bg-panel/92 p-6 shadow-panel transition duration-300 hover:border-brand/25 hover:bg-panel">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-brand/20 bg-brand/10 text-sm">
+                  <article className="moncube-info-card h-full rounded-[1.4rem] p-6">
+                    <div className="moncube-info-icon flex h-10 w-10 items-center justify-center rounded-xl text-sm">
                       {item.icon}
                     </div>
                     <h3 className="mt-5 text-base font-semibold text-text">{item.title}</h3>
