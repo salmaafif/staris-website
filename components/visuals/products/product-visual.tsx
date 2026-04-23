@@ -7,7 +7,7 @@ export function ProductVisual({ type }: ProductVisualProps) {
     return (
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_25%_20%,rgba(255,196,0,0.2),transparent_28%),linear-gradient(145deg,#0f232d,#0a0a0a)]">
         <div className="absolute inset-4 rounded-[1.3rem] border border-white/10 bg-black/55 p-4">
-          <div className="grid h-full gap-3 md:grid-cols-[1.1fr,0.9fr]">
+          <div className="grid h-full gap-3 md:grid-cols-[1.1fr_0.9fr]">
             <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-3">
               <div className="flex h-full items-end gap-2">
                 {[44, 72, 60, 88, 58, 75].map((value, index) => (
@@ -54,7 +54,7 @@ export function ProductVisual({ type }: ProductVisualProps) {
   return (
     <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_18%,rgba(255,196,0,0.18),transparent_24%),linear-gradient(145deg,#20333a,#070707)]">
       <div className="absolute inset-5 rounded-[1.2rem] border border-white/10 bg-black/40 p-4">
-        <div className="grid h-full grid-cols-[1fr,1.2fr] gap-4">
+        <div className="grid h-full grid-cols-[1fr_1.2fr] gap-4">
           <div className="rounded-2xl border border-white/10 bg-white/[0.03]" />
           <div className="space-y-3">
             <div className="rounded-xl border border-brand/20 bg-brand/10 px-3 py-2 text-xs uppercase tracking-[0.18em] text-brand">

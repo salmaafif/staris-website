@@ -62,7 +62,7 @@ export function Navbar() {
         "sticky inset-x-0 top-0 z-50 border-b transition-[background-color,border-color,backdrop-filter,box-shadow] duration-[400ms] ease-out",
         scrolled
           ? "border-white/10 bg-black/70 shadow-panel backdrop-blur-xl supports-[backdrop-filter]:bg-black/60"
-          : "border-transparent bg-black/95 shadow-none backdrop-blur-0 supports-[backdrop-filter]:bg-black/95",
+          : "border-transparent bg-transparent shadow-none backdrop-blur-0",
       )}
     >
       <div

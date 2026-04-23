@@ -97,7 +97,7 @@ export function DashboardPreview() {
             Waktu Nyata
           </motion.div>
         </div>
-        <div className="grid gap-4 md:grid-cols-[1.2fr,0.8fr]">
+        <div className="grid gap-4 md:grid-cols-[1.2fr_0.8fr]">
           <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
             <div className="mb-3 flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.22em] text-muted">
               <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-black/35 px-2 py-1">
