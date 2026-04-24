@@ -1,0 +1,364 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --canvas: 13 13 13;
+  --base: 18 18 18;
+  --panel: 28 28 28;
+  --panel-soft: 23 23 23;
+  --stroke: 85 75 46;
+  --text: 251 248 242;
+
+  --brand: 240 191 17;
+  --brand-soft: 255 214 83;
+  --brand-strong: 255 205 37;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top, rgba(255, 196, 0, 0.06), transparent 24%),
+    linear-gradient(180deg, rgba(255, 196, 0, 0.02), transparent 22%),
+    rgb(var(--canvas));
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: rgba(240, 191, 17, 0.28);
+  color: rgb(var(--text));
+}
+
+@keyframes flowDash {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -180;
+  }
+}
+
+@keyframes dashGlow {
+  0%,
+  100% {
+    opacity: 0.32;
+  }
+  50% {
+    opacity: 0.62;
+  }
+}
+
+@keyframes nodePulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.5;
+  }
+  50% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+}
+
+@keyframes cableFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+.cable-sway {
+  animation: cableFloat 10s ease-in-out infinite;
+  will-change: transform;
+}
+
+.cta-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(110px);
+  opacity: 0.6;
+  transform: translate3d(0, 0, 0);
+  will-change: transform, opacity;
+}
+
+@keyframes ctaOrbDriftA {
+  0%,
+  100% {
+    transform: translate3d(-18px, -10px, 0) scale(1);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translate3d(24px, 18px, 0) scale(1.08);
+    opacity: 0.75;
+  }
+}
+
+@keyframes ctaOrbDriftB {
+  0%,
+  100% {
+    transform: translate3d(14px, 18px, 0) scale(1.04);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translate3d(-22px, -14px, 0) scale(1);
+    opacity: 0.7;
+  }
+}
+
+.cta-orb--a {
+  width: 30rem;
+  height: 30rem;
+  left: 50%;
+  top: 50%;
+  margin-left: -15rem;
+  margin-top: -15rem;
+  background: rgba(240, 191, 17, 0.18);
+  animation: ctaOrbDriftA 14s ease-in-out infinite;
+}
+
+.cta-orb--b {
+  width: 24rem;
+  height: 24rem;
+  left: 50%;
+  top: 50%;
+  margin-left: -2rem;
+  margin-top: -10rem;
+  background: rgba(240, 191, 17, 0.12);
+  animation: ctaOrbDriftB 18s ease-in-out infinite;
+}
+
+.cable-dash {
+  animation: flowDash var(--dash-duration, 5.2s) linear infinite;
+  will-change: stroke-dashoffset;
+}
+
+.cable-dash-glow {
+  animation:
+    flowDash var(--dash-duration, 5.2s) linear infinite,
+    dashGlow 3.8s ease-in-out infinite;
+  filter: drop-shadow(0 0 10px rgba(240, 191, 17, 0.28));
+  will-change: stroke-dashoffset, opacity;
+}
+
+.cable-node {
+  animation: nodePulse var(--node-duration, 3.2s) ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes aboutSignal {
+  0% {
+    transform: translateX(0);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(var(--about-signal-distance, 260px));
+    opacity: 0;
+  }
+}
+
+.about-signal {
+  --about-signal-distance: 260px;
+  position: relative;
+  display: block;
+  height: 10px;
+  pointer-events: none;
+}
+
+.about-signal::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  transform: translateY(-50%);
+  background: rgba(240, 191, 17, 0.9);
+  filter: drop-shadow(0 0 12px rgba(240, 191, 17, 0.35));
+  animation: aboutSignal 2.6s linear infinite;
+}
+
+.about-signal--alt::before {
+  width: 6px;
+  height: 6px;
+  opacity: 0.8;
+  animation-duration: 3.1s;
+  animation-delay: 0.35s;
+}
+
+.products-spark {
+  position: absolute;
+  border-radius: 9999px;
+  background: rgba(240, 191, 17, 0.95);
+  box-shadow:
+    0 0 12px rgba(240, 191, 17, 0.35),
+    0 0 28px rgba(240, 191, 17, 0.18);
+  transform: translate3d(0, 0, 0);
+  animation: productsSparkDrift var(--spark-duration, 5.2s) ease-in-out infinite;
+  animation-delay: var(--spark-delay, 0s);
+  will-change: transform, opacity;
+}
+
+@keyframes productsSparkDrift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.9);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  50% {
+    transform: translate3d(18px, -16px, 0) scale(1.05);
+    opacity: 0.85;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(34px, -30px, 0) scale(0.85);
+    opacity: 0;
+  }
+}
+
+.protector-dust {
+  position: absolute;
+  border-radius: 9999px;
+  background: rgba(240, 191, 17, 0.9);
+  box-shadow: 0 0 10px rgba(240, 191, 17, 0.22);
+  transform: translate3d(0, 0, 0);
+  animation: protectorDustDrift var(--dust-duration, 11.2s) ease-in-out infinite;
+  animation-delay: var(--dust-delay, 0s);
+  will-change: transform, opacity;
+}
+
+@keyframes protectorDustDrift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.9);
+    opacity: 0;
+  }
+  14% {
+    opacity: 0.9;
+  }
+  50% {
+    transform: translate3d(-26px, -18px, 0) scale(1.05);
+    opacity: 0.55;
+  }
+  86% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(-44px, -34px, 0) scale(0.85);
+    opacity: 0;
+  }
+}
+
+.protector-electric-line {
+  stroke-dasharray: 180;
+  animation:
+    flowDash var(--dash-duration, 8.4s) linear infinite,
+    dashGlow 4.8s ease-in-out infinite;
+  filter: drop-shadow(0 0 6px rgba(240, 191, 17, 0.22));
+  opacity: 0.28;
+  will-change: stroke-dashoffset, opacity;
+}
+
+.moncube-editorial-surface {
+  background: rgba(245, 238, 231, 0.86);
+  border: 1px solid rgba(17, 18, 20, 0.08);
+  box-shadow: 0 24px 90px rgba(17, 18, 20, 0.14);
+  backdrop-filter: blur(18px);
+}
+
+.moncube-editorial-surface-dark {
+  background: rgba(13, 15, 18, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 24px 90px rgba(0, 0, 0, 0.34);
+  backdrop-filter: blur(18px);
+}
+
+.moncube-hover-lift {
+  transition:
+    transform 220ms ease,
+    box-shadow 220ms ease,
+    border-color 220ms ease;
+}
+
+.moncube-hover-lift:hover {
+  transform: translate3d(0, -4px, 0);
+  box-shadow: 0 22px 60px rgba(17, 18, 20, 0.1);
+  border-color: rgba(156, 122, 41, 0.22);
+}
+
+.moncube-info-card {
+  background: rgba(14, 16, 18, 0.84);
+  border: 1px solid rgba(224, 161, 75, 0.18);
+  box-shadow:
+    0 18px 60px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(14px);
+}
+
+.moncube-info-icon {
+  background: rgba(240, 191, 17, 0.1);
+  border: 1px solid rgba(224, 161, 75, 0.28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+
+@keyframes moncubeScrollCue {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.2;
+  }
+  50% {
+    transform: translateY(24px);
+    opacity: 0.95;
+  }
+}
+
+.moncube-scroll-cue {
+  animation: moncubeScrollCue 1.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cable-sway,
+  .cable-dash,
+  .cable-dash-glow,
+  .cable-node,
+  .cta-orb--a,
+  .cta-orb--b,
+  .about-signal::before,
+  .about-signal--alt::before,
+  .products-spark,
+  .protector-dust,
+  .protector-electric-line,
+  .moncube-scroll-cue {
+    animation: none !important;
+  }
+
+  .moncube-hover-lift:hover {
+    transform: none;
+  }
+}
