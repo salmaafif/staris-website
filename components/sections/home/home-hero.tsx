@@ -67,27 +67,32 @@ export function HomeHero({ hero }: { hero: HeroContent }) {
         mouseY.set(0);
       }}
     >
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-[34svh] bg-[linear-gradient(180deg,rgba(6,3,0,0)_0%,rgba(6,3,0,0.28)_48%,rgba(13,13,13,0.8)_100%)]" />
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-[40svh] bg-[radial-gradient(circle_at_50%_0%,rgba(255,213,76,0.16),transparent_38%)]" />
-
-      <AmbientLines />
-
-      <motion.div
-        className="absolute inset-0"
-        style={
-          reduceMotion
-            ? undefined
-            : { y: backgroundY, opacity: backgroundOpacity }
-        }
-        transition={reduceMotion ? undefined : { duration: 0.4, ease: "easeOut" }}
+      <div 
+        className="absolute inset-0 pointer-events-none"
+        style={{ WebkitMaskImage: "linear-gradient(to bottom, transparent 0%, black 24svh)" }}
       >
-        <CableWaveHeroBackground parallaxX={parallaxX} parallaxY={parallaxY} />
-      </motion.div>
+        <div className="absolute inset-x-0 top-0 h-[34svh] bg-[linear-gradient(180deg,rgba(6,3,0,0)_0%,rgba(6,3,0,0.28)_48%,rgba(13,13,13,0.8)_100%)]" />
+        <div className="absolute inset-x-0 top-0 h-[40svh] bg-[radial-gradient(circle_at_50%_0%,rgba(255,213,76,0.16),transparent_38%)]" />
 
-      <motion.div
-        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/0 via-black/30 to-black/60"
-        style={reduceMotion ? undefined : { opacity: overlayOpacity }}
-      />
+        <AmbientLines />
+
+        <motion.div
+          className="absolute inset-0"
+          style={
+            reduceMotion
+              ? undefined
+              : { y: backgroundY, opacity: backgroundOpacity }
+          }
+          transition={reduceMotion ? undefined : { duration: 0.4, ease: "easeOut" }}
+        >
+          <CableWaveHeroBackground parallaxX={parallaxX} parallaxY={parallaxY} />
+        </motion.div>
+
+        <motion.div
+          className="absolute inset-0 bg-gradient-to-b from-black/0 via-black/30 to-black/60"
+          style={reduceMotion ? undefined : { opacity: overlayOpacity }}
+        />
+      </div>
 
       <motion.div
         className="pointer-events-none absolute inset-x-0 bottom-0 h-[34rem] bg-[linear-gradient(to_bottom,rgb(18_18_18/0)_0%,rgb(18_18_18/0)_36%,rgb(18_18_18/0.45)_68%,rgb(18_18_18/0.85)_86%,rgb(18_18_18/1)_100%)]"

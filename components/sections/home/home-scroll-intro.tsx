@@ -56,8 +56,11 @@ export function HomeScrollIntro() {
       };
 
   return (
-    <section ref={sectionRef} className="relative h-[240svh] bg-[#040200]">
-      <div className="sticky top-0 h-svh overflow-hidden bg-[#060300]">
+    <section ref={sectionRef} className="relative h-[240svh] bg-[#060300]">
+      <div 
+        className="sticky top-0 h-svh overflow-hidden bg-[#060300]"
+        style={{ WebkitMaskImage: "linear-gradient(to bottom, black 85%, transparent 100%)" }}
+      >
         <HomeIntroBackground scrollProgress={smoothProgress} />
 
         <motion.div
