@@ -52,8 +52,8 @@ export function MoncubePageSections() {
 
       <div className="relative z-10">
         <section className="relative overflow-hidden border-b border-white/5 pb-20 pt-14 sm:pt-16 lg:pb-28 lg:pt-20">
-          <div className="absolute inset-0 bg-hero-radial opacity-60" />
-          <div className="absolute inset-0 bg-diagonal-lines opacity-12" />
+          <div className="absolute inset-0 bg-hero-radial opacity-90" />
+          <div className="absolute inset-0 bg-diagonal-lines opacity-20" />
           <div className="relative mx-auto grid max-w-7xl gap-14 px-4 sm:px-6 lg:grid-cols-[1.05fr,0.95fr] lg:items-center lg:px-8">
             <Reveal>
               <p className="text-xs uppercase tracking-[0.26em] text-brand">{t.hero.eyebrow}</p>
@@ -67,7 +67,7 @@ export function MoncubePageSections() {
                 {t.hero.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="rounded-full border border-white/10 bg-black/30 px-4 py-2 text-xs font-semibold uppercase tracking-[0.22em] text-brand backdrop-blur-sm"
+                    className="rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-xs font-semibold uppercase tracking-[0.22em] text-brand"
                   >
                     {tag}
                   </span>
@@ -83,31 +83,28 @@ export function MoncubePageSections() {
             </Reveal>
 
             <Reveal delay={0.1}>
-              <div className="relative mx-auto aspect-square w-full max-w-[480px]">
-                <div className="absolute inset-[-12%] rounded-full bg-[radial-gradient(circle,rgba(240,191,17,0.08),transparent_58%)] blur-3xl" />
-                <div className="absolute inset-[3%] rounded-[2.35rem] border border-brand/10" />
-                <div className="absolute inset-[11%] rounded-[2.15rem] border border-brand/8" />
-                <div className="absolute inset-[19%] rounded-[1.95rem] border border-[#e0a14b]/35 bg-[rgba(18,20,16,0.08)] shadow-[inset_0_1px_0_rgba(240,191,17,0.08),0_0_18px_rgba(224,161,75,0.06)]" />
-                <div className="absolute inset-[27%] rounded-[1.55rem] border border-[#cf8c3a]/28 bg-[rgba(12,14,10,0.04)] shadow-[inset_0_2px_12px_rgba(0,0,0,0.12),0_8px_32px_rgba(0,0,0,0.16)]" />
-                <div className="absolute inset-[35%] rounded-[1.2rem] border border-brand/[0.1] bg-transparent" />
-                <div className="absolute left-[14%] top-[18%] h-3 w-3 rounded-full bg-brand shadow-[0_0_14px_rgba(240,191,17,0.45),0_0_4px_rgba(240,191,17,0.8)]" />
-                <div className="absolute right-[15%] top-[24%] h-2.5 w-2.5 rounded-full bg-brand/85 shadow-[0_0_12px_rgba(240,191,17,0.35),0_0_4px_rgba(240,191,17,0.55)]" />
-                <div className="absolute left-[18%] bottom-[18%] h-2.5 w-2.5 rounded-full bg-brand/80 shadow-[0_0_12px_rgba(240,191,17,0.35),0_0_4px_rgba(240,191,17,0.55)]" />
-                <div className="absolute right-[19%] bottom-[14%] h-3.5 w-3.5 rounded-full bg-brand shadow-[0_0_14px_rgba(240,191,17,0.45),0_0_4px_rgba(240,191,17,0.8)]" />
-                <div className="absolute left-1/2 top-1/2 h-[56%] w-[56%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(240,191,17,0.36),rgba(240,191,17,0.16)_28%,rgba(240,191,17,0.05)_54%,transparent_74%)] blur-[20px]" />
-                <div className="absolute inset-x-[12%] top-1/2 h-[2px] -translate-y-1/2 bg-gradient-to-r from-transparent via-brand/26 to-transparent blur-[1px]" />
-                <div className="absolute inset-x-[21%] top-1/2 h-px -translate-y-1/2 bg-gradient-to-r from-transparent via-brand/18 to-transparent" />
-                <div className="absolute inset-y-[12%] left-1/2 w-[2px] -translate-x-1/2 bg-gradient-to-b from-transparent via-brand/22 to-transparent blur-[1px]" />
-                <div className="absolute inset-y-[21%] left-1/2 w-px -translate-x-1/2 bg-gradient-to-b from-transparent via-brand/15 to-transparent" />
-                <div className="absolute inset-[31%] rounded-[1.25rem] bg-[radial-gradient(circle_at_center,rgba(240,191,17,0.18),rgba(240,191,17,0.06)_46%,transparent_72%)]" />
-                <div className="absolute inset-[33%] rounded-[1.15rem] shadow-[0_0_28px_rgba(240,191,17,0.12)]" />
-                <div className="absolute inset-[31%] flex items-center justify-center">
-                  <div className="relative h-full w-full cable-sway">
+              <div className="relative mx-auto aspect-square w-full max-w-xl">
+                <div className="absolute inset-[10%] rounded-[2.4rem] border border-brand/10" />
+                <div className="absolute inset-[18%] rounded-[2rem] border border-brand/30 animate-spinSlow" />
+                <div className="absolute inset-[26%] rounded-[1.9rem] border border-white/10 bg-black/45 backdrop-blur-md" />
+                <div className="absolute inset-[32%] rounded-[1.6rem] border border-brand/20 bg-gradient-to-br from-brand/20 via-transparent to-white/[0.02] shadow-glow" />
+                <div className="absolute inset-[39%] rounded-[1.4rem] border border-white/12 bg-black/50" />
+                <div className="absolute left-[18%] top-[22%] h-3 w-3 rounded-full bg-brand shadow-[0_0_18px_rgba(240,191,17,0.26)]" />
+                <div className="absolute right-[20%] top-[28%] h-2.5 w-2.5 rounded-full bg-brand/80 shadow-[0_0_14px_rgba(240,191,17,0.18)]" />
+                <div className="absolute bottom-[22%] left-[22%] h-2.5 w-2.5 rounded-full bg-brand/80 shadow-[0_0_14px_rgba(240,191,17,0.18)]" />
+                <div className="absolute bottom-[18%] right-[24%] h-3 w-3 rounded-full bg-brand shadow-[0_0_18px_rgba(240,191,17,0.26)]" />
+                <div className="absolute inset-x-[22%] top-1/2 h-px -translate-y-1/2 bg-gradient-to-r from-transparent via-brand/60 to-transparent" />
+                <div className="absolute inset-y-[22%] left-1/2 w-px -translate-x-1/2 bg-gradient-to-b from-transparent via-brand/50 to-transparent" />
+                <div className="absolute inset-[12%] flex items-center justify-center">
+                  <div className="relative z-10 flex h-[72%] w-[72%] min-h-[280px] min-w-[280px] max-h-[400px] max-w-[400px] items-center justify-center cable-sway">
+                    <div className="absolute inset-[4%] rounded-[1.8rem] border border-brand/15 bg-[radial-gradient(circle,rgba(240,191,17,0.22),rgba(240,191,17,0.06)_42%,transparent_78%)] shadow-[0_0_70px_rgba(240,191,17,0.08)]" />
+                    <div className="absolute inset-[10%] rounded-[1.35rem] border border-white/10 bg-black/18 backdrop-blur-[2px]" />
+                    <div className="absolute inset-[-18%] rounded-full bg-[radial-gradient(circle,rgba(240,191,17,0.14),transparent_68%)] blur-2xl" />
                     <Image
                       src="/brands/moncube-logo-default.svg"
                       alt="Moncube logo"
                       fill
-                      className="object-contain p-[14%] drop-shadow-[0_0_30px_rgba(240,191,17,0.24)]"
+                      className="object-contain p-[10%] drop-shadow-[0_0_36px_rgba(240,191,17,0.15)]"
                       priority
                     />
                   </div>
