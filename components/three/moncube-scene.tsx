@@ -46,7 +46,7 @@ export function MoncubeSceneEnvironment({
       <Environment preset="studio" />
       <MoncubeChipsModel scrollProgress={scrollProgress} />
 
-      <EffectComposer enableNormalPass={false} multisampling={4}>
+      <EffectComposer enableNormalPass={false} multisampling={0}>
         <Bloom luminanceThreshold={0.88} luminanceSmoothing={0.96} height={180} intensity={0.2} />
         <Vignette eskil={false} offset={0.2} darkness={0.82} />
       </EffectComposer>

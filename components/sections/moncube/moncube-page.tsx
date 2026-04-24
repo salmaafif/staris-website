@@ -7,7 +7,11 @@ import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionHeader } from "@/components/ui/section-header";
 import { useLanguage } from "@/components/language-provider";
-import { MoncubeBackground } from "@/components/three/moncube-background";
+import dynamic from "next/dynamic";
+const MoncubeBackground = dynamic(
+  () => import("@/components/three/moncube-background").then((mod) => mod.MoncubeBackground),
+  { ssr: false }
+);
 import { moncubePageTranslations } from "@/lib/i18n-moncube";
 import { AIChatVisual } from "@/components/visuals/moncube/ai-chat-visual";
 import { AISuggestionsVisual } from "@/components/visuals/moncube/ai-suggestions-visual";

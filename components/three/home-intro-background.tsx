@@ -79,8 +79,8 @@ function HomeIntroScene({
       <HomeIntroCameraRig scrollProgress={scrollProgress} />
       <HomeIntroModel scrollProgress={scrollProgress} />
 
-      <EffectComposer enableNormalPass={false} multisampling={4}>
-        <Bloom luminanceThreshold={0.36} luminanceSmoothing={0.9} intensity={1.68} mipmapBlur />
+      <EffectComposer enableNormalPass={false} multisampling={0}>
+        <Bloom luminanceThreshold={0.36} luminanceSmoothing={0.9} intensity={1.68} />
         <ChromaticAberration
           blendFunction={BlendFunction.NORMAL}
           offset={new THREE.Vector2(0.0009, 0.0007)}

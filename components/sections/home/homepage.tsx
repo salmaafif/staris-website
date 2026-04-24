@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionHeader } from "@/components/ui/section-header";
-import { HomeHero } from "@/components/sections/home/home-hero";
 import { HomeScrollIntro } from "@/components/sections/home/home-scroll-intro";
 import { ImplementationFootprint } from "@/components/sections/home/implementation-footprint";
 import { AboutNarrativeAnimation } from "@/components/visuals/about/about-narrative-animation";
@@ -22,9 +21,9 @@ export function HomepageSections() {
   return (
     <>
       <HomeScrollIntro />
-      <HomeHero hero={t.hero} />
 
-      <section className="bg-base py-28 sm:py-32 lg:py-36 min-h-[88svh] flex items-center">
+      <section className="relative bg-base py-28 sm:py-32 lg:py-36 min-h-[88svh] flex items-center">
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-48 bg-gradient-to-b from-[#060300] to-transparent" />
         <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-[1fr_1.05fr] lg:items-center lg:px-8">
           <Reveal>
             <div className="relative overflow-hidden rounded-[1.75rem] border border-white/10 bg-panel p-5 shadow-panel">

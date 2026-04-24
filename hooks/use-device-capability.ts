@@ -34,8 +34,8 @@ export function useDeviceCapability(): DeviceCapability {
 
     const canRender3D = hasWebGL && (!isMobile || window.innerWidth >= 1024);
     const pixelRatio = isMobile
-      ? Math.min(window.devicePixelRatio, 1.5)
-      : Math.min(window.devicePixelRatio, 2);
+      ? Math.min(window.devicePixelRatio, 1)
+      : Math.min(window.devicePixelRatio, 1.25);
 
     setCapability({ canRender3D, pixelRatio, isMobile });
   }, []);

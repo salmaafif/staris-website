@@ -9,7 +9,11 @@ import {
 } from "framer-motion";
 import { useRef } from "react";
 import { useLanguage } from "@/components/language-provider";
-import { HomeIntroBackground } from "@/components/three/home-intro-background";
+import dynamic from "next/dynamic";
+const HomeIntroBackground = dynamic(
+  () => import("@/components/three/home-intro-background").then((mod) => mod.HomeIntroBackground),
+  { ssr: false }
+);
 import { AmbientLines } from "@/components/visuals/shared/ambient-lines";
 
 export function HomeScrollIntro() {
@@ -42,9 +46,8 @@ export function HomeScrollIntro() {
   const copy = language === "id"
     ? {
         eyebrow: "Ekosistem Staris",
-        title: "Proteksi dan monitoring Staris hadir lebih dulu sebagai pembuka yang bergerak mengikuti scroll.",
-        description:
-          "Scene 3D ini dimulai dengan fokus penuh pada asset, lalu perlahan membuka jalan ke homepage utama sampai visualnya menyatu dengan hero section Staris.",
+        title: "Pengoperasian yang lebih andal dan siap di lapangan.",
+        description: "",
         cue: "Eksplorasi solusi Staris",
       }
     : {
