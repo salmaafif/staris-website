@@ -45,13 +45,13 @@ export function HomeScrollIntro() {
 
   const copy = language === "id"
     ? {
-        eyebrow: "Ekosistem Staris",
+        eyebrow: "PT Staris Semesta Perkasa",
         title: "Pengoperasian yang lebih andal dan siap di lapangan.",
         description: "",
         cue: "Eksplorasi solusi Staris",
       }
     : {
-        eyebrow: "Staris Ecosystem",
+        eyebrow: "PT Staris Semesta Perkasa",
         title: "More reliable operation ready in the field.",
         description:
           "",
