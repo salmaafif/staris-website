@@ -1,47 +1,89 @@
 "use client";
 
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { useEffect, useState } from "react";
-
-const suggestions = [
-  {
-    cubicle: "Cubicle B-02",
-    status: "Warning",
-    severity: "high",
-    title: "PD Trending Upward",
-    detail:
-      "Partial discharge levels have increased 40% over the last 14 days. Pattern matches pre-failure signature from historical data.",
-    action: "Schedule PD testing and thermography scan",
-    hi: 38,
-    hiPrev: 72,
-  },
-  {
-    cubicle: "Cubicle A-02",
-    status: "Caution",
-    severity: "medium",
-    title: "Phase-T Temperature Delta",
-    detail:
-      "Temperature difference between phases is increasing. Currently at delta T 8 degrees Celsius, approaching the 10 degree threshold.",
-    action: "Monitor closely and prepare cooling review",
-    hi: 65,
-    hiPrev: 78,
-  },
-  {
-    cubicle: "Region Jakarta",
-    status: "Scheduled",
-    severity: "low",
-    title: "Maintenance Window",
-    detail:
-      "Three units are approaching their scheduled maintenance cycle based on historical health index degradation patterns.",
-    action: "Plan maintenance window within 14 days",
-    hi: 55,
-    hiPrev: 68,
-  },
-];
+import { useEffect, useMemo, useState } from "react";
+import { useLanguage } from "@/components/language-provider";
 
 export function AISuggestionsVisual() {
+  const { language } = useLanguage();
   const reduceMotion = useReducedMotion();
   const [active, setActive] = useState(0);
+
+  const suggestions = useMemo(
+    () =>
+      language === "id"
+        ? [
+            {
+              cubicle: "Cubicle B-02",
+              status: "Peringatan",
+              severity: "high",
+              title: "Tren PD Meningkat",
+              detail:
+                "Level partial discharge meningkat 40% dalam 14 hari terakhir. Polanya sesuai signature pra-kegagalan berdasarkan data historis.",
+              action: "Jadwalkan pengujian PD dan pemindaian termografi",
+              hi: 38,
+              hiPrev: 72,
+            },
+            {
+              cubicle: "Cubicle A-02",
+              status: "Waspada",
+              severity: "medium",
+              title: "Delta Temperatur Fase-T",
+              detail:
+                "Perbedaan temperatur antar fase meningkat. Saat ini delta T mencapai 8 derajat Celsius, mendekati ambang 10 derajat.",
+              action: "Pantau ketat dan siapkan evaluasi pendinginan",
+              hi: 65,
+              hiPrev: 78,
+            },
+            {
+              cubicle: "Region Jakarta",
+              status: "Terjadwal",
+              severity: "low",
+              title: "Jadwal Pemeliharaan",
+              detail:
+                "Tiga unit mendekati siklus pemeliharaan terjadwal berdasarkan pola degradasi health index historis.",
+              action: "Rencanakan jendela pemeliharaan dalam 14 hari",
+              hi: 55,
+              hiPrev: 68,
+            },
+          ]
+        : [
+            {
+              cubicle: "Cubicle B-02",
+              status: "Warning",
+              severity: "high",
+              title: "PD Trending Upward",
+              detail:
+                "Partial discharge levels have increased 40% over the last 14 days. Pattern matches pre-failure signature from historical data.",
+              action: "Schedule PD testing and thermography scan",
+              hi: 38,
+              hiPrev: 72,
+            },
+            {
+              cubicle: "Cubicle A-02",
+              status: "Caution",
+              severity: "medium",
+              title: "Phase-T Temperature Delta",
+              detail:
+                "Temperature difference between phases is increasing. Currently at delta T 8 degrees Celsius, approaching the 10 degree threshold.",
+              action: "Monitor closely and prepare cooling review",
+              hi: 65,
+              hiPrev: 78,
+            },
+            {
+              cubicle: "Region Jakarta",
+              status: "Scheduled",
+              severity: "low",
+              title: "Maintenance Window",
+              detail:
+                "Three units are approaching their scheduled maintenance cycle based on historical health index degradation patterns.",
+              action: "Plan maintenance window within 14 days",
+              hi: 55,
+              hiPrev: 68,
+            },
+          ],
+    [language],
+  );
 
   useEffect(() => {
     if (reduceMotion) return;
@@ -58,10 +100,10 @@ export function AISuggestionsVisual() {
       <div className="absolute inset-0 bg-diagonal-lines opacity-[0.05]" />
 
       <p className="relative text-xs uppercase tracking-[0.24em] text-brand">
-        AI-Powered Insights
+        {language === "id" ? "Insight Berbasis AI" : "AI-Powered Insights"}
       </p>
       <h3 className="relative mt-2 font-display text-lg font-bold text-text">
-        Prioritized Recommendations
+        {language === "id" ? "Rekomendasi Prioritas" : "Prioritized Recommendations"}
       </h3>
 
       <div className="relative mt-5 space-y-3">
@@ -155,9 +197,9 @@ export function AISuggestionsVisual() {
 
               <div className="mt-6 rounded-lg border border-white/10 bg-black/30 p-4">
                 <div className="flex items-center justify-between text-xs text-muted">
-                  <span>Health Index</span>
+                  <span>{language === "id" ? "Indeks Kesehatan" : "Health Index"}</span>
                   <span className="text-text">
-                    {current.hiPrev}% to{" "}
+                    {current.hiPrev}% {language === "id" ? "ke" : "to"}{" "}
                     <span
                       className={
                         current.severity === "high"

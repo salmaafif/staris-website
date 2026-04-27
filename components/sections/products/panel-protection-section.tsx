@@ -75,9 +75,11 @@ export function PanelProtectionSection({ product }: { product: Product }) {
         <Reveal>
           <div className="mx-auto w-full max-w-xl">
             <div className="flex min-h-[28rem] flex-col overflow-hidden rounded-[2rem] border border-white/10 bg-panel/90 p-8 shadow-[0_0_0_1px_rgba(255,196,0,0.05),0_28px_96px_rgba(0,0,0,0.55)] ring-1 ring-brand/10 backdrop-blur-sm sm:h-[30rem] sm:p-9">
-              <p className="text-xs font-semibold uppercase tracking-[0.28em] text-brand">Secured Panel</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.28em] text-brand">
+                {language === "id" ? "Panel Terkunci" : "Secured Panel"}
+              </p>
               <p className="mt-3 text-sm leading-7 text-muted">
-                {language === "id" ? "Proteksi panel RTU/keypoint untuk menekan tampering." : "RTU/keypoint panel protection to reduce tampering."}
+                {language === "id" ? "Proteksi panel RTU/keypoint untuk menekan manipulasi akses." : "RTU/keypoint panel protection to reduce tampering."}
               </p>
 
               <motion.div
@@ -92,7 +94,7 @@ export function PanelProtectionSection({ product }: { product: Product }) {
                   <div className="pointer-events-none absolute inset-0 opacity-[0.10] [background:repeating-linear-gradient(180deg,rgba(255,255,255,0.18)_0px,rgba(255,255,255,0.18)_1px,transparent_1px,transparent_8px)]" />
                 ) : null}
 
-                <svg className="relative h-full w-full" viewBox="0 0 640 260" aria-label="Ilustrasi panel RTU">
+                <svg className="relative h-full w-full" viewBox="0 0 640 260" aria-label={language === "id" ? "Ilustrasi panel RTU" : "RTU panel illustration"}>
                   <g fill="none" strokeLinecap="round" strokeLinejoin="round">
                     <rect x="150" y="24" width="340" height="212" rx="18" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.14)" strokeWidth="2" />
                     <rect x="150" y="24" width="340" height="212" rx="18" fill="url(#panelSheen)" stroke="rgba(240,191,17,0.18)" strokeWidth="1.5" />

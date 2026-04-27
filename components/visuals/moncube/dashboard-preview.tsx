@@ -3,11 +3,13 @@
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Activity, Droplets, Thermometer } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useLanguage } from "@/components/language-provider";
 
 const clamp = (value: number, min: number, max: number) =>
   Math.min(max, Math.max(min, value));
 
 export function DashboardPreview() {
+  const { language } = useLanguage();
   const reduceMotion = useReducedMotion();
   const [telemetry, setTelemetry] = useState(() => ({
     temperature: 62,
@@ -24,6 +26,46 @@ export function DashboardPreview() {
       partialDischarge: clamp(telemetry.partialDischarge + 12, 0, 100),
     };
   }, [alertActive, telemetry]);
+
+  const t = useMemo(
+    () =>
+      language === "id"
+        ? {
+            eyebrow: "Dashboard Monitoring",
+            title: "Ringkasan Cubicle (Langsung)",
+            realtime: "Waktu Nyata",
+            temperatureShort: "Suhu",
+            humidityShort: "RH",
+            pdShort: "PD",
+            temperatureTiny: "Suhu",
+            humidityTiny: "Lembap",
+            temperature: "Temperature",
+            humidity: "Humidity",
+            partialDischarge: "Partial Discharge",
+            normal: "Normal",
+            stable: "Stabil",
+            alert: "Peringatan",
+            warning: "Peringatan dini terdeteksi",
+          }
+        : {
+            eyebrow: "Dashboard Monitoring",
+            title: "Live Cubicle Summary",
+            realtime: "Real Time",
+            temperatureShort: "Temp",
+            humidityShort: "RH",
+            pdShort: "PD",
+            temperatureTiny: "Temp",
+            humidityTiny: "Hum",
+            temperature: "Temperature",
+            humidity: "Humidity",
+            partialDischarge: "Partial Discharge",
+            normal: "Normal",
+            stable: "Stable",
+            alert: "Alert",
+            warning: "Early warning detected",
+          },
+    [language],
+  );
 
   useEffect(() => {
     if (reduceMotion) return;
@@ -68,10 +110,10 @@ export function DashboardPreview() {
         <div className="flex items-center justify-between">
           <div>
             <p className="text-xs uppercase tracking-[0.24em] text-brand">
-              Dashboard Monitoring
+              {t.eyebrow}
             </p>
             <h3 className="mt-2 font-display text-xl font-bold text-text">
-              Ringkasan Cubicle (Langsung)
+              {t.title}
             </h3>
           </div>
           <motion.div
@@ -94,7 +136,7 @@ export function DashboardPreview() {
                 : { duration: 3.6, ease: "easeInOut", repeat: Infinity }
             }
           >
-            Waktu Nyata
+            {t.realtime}
           </motion.div>
         </div>
         <div className="grid gap-4 md:grid-cols-[1.2fr_0.8fr]">
@@ -102,11 +144,11 @@ export function DashboardPreview() {
             <div className="mb-3 flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.22em] text-muted">
               <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-black/35 px-2 py-1">
                 <Thermometer className="h-3.5 w-3.5 text-brand" />
-                <span className="text-text/90">Suhu</span>
+                <span className="text-text/90">{t.temperatureShort}</span>
               </span>
               <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-black/35 px-2 py-1">
                 <Droplets className="h-3.5 w-3.5 text-brand" />
-                <span className="text-text/90">RH</span>
+                <span className="text-text/90">{t.humidityShort}</span>
               </span>
               <span
                 className={
@@ -116,7 +158,7 @@ export function DashboardPreview() {
                 }
               >
                 <Activity className="h-3.5 w-3.5 text-brand" />
-                <span className="text-text/90">PD</span>
+                <span className="text-text/90">{t.pdShort}</span>
               </span>
             </div>
             <div className="relative h-44 overflow-hidden rounded-xl border border-white/15 bg-[linear-gradient(180deg,rgba(255,255,255,0.04),rgba(255,255,255,0.02))]">
@@ -270,11 +312,11 @@ export function DashboardPreview() {
             <div className="mt-3 flex items-center justify-between rounded-xl border border-white/10 bg-black/30 px-3 py-2 text-[11px] text-muted">
               <span className="inline-flex items-center gap-2">
                 <span className="h-1.5 w-1.5 rounded-full bg-brand" />
-                Temp <span className="text-text">{Math.round(displayedTelemetry.temperature)}%</span>
+                {t.temperatureTiny} <span className="text-text">{Math.round(displayedTelemetry.temperature)}%</span>
               </span>
               <span className="inline-flex items-center gap-2">
                 <span className="h-1.5 w-1.5 rounded-full bg-brand/80" />
-                Hum <span className="text-text">{Math.round(displayedTelemetry.humidity)}%</span>
+                {t.humidityTiny} <span className="text-text">{Math.round(displayedTelemetry.humidity)}%</span>
               </span>
               <span className="inline-flex items-center gap-2">
                 <span
@@ -284,26 +326,26 @@ export function DashboardPreview() {
                       : "h-1.5 w-1.5 rounded-full bg-brand/70"
                   }
                 />
-                PD <span className="text-text">{Math.round(displayedTelemetry.partialDischarge)}%</span>
+                {t.pdShort} <span className="text-text">{Math.round(displayedTelemetry.partialDischarge)}%</span>
               </span>
             </div>
           </div>
           <div className="space-y-4">
             {[
               {
-                label: "Temperature",
+                label: t.temperature,
                 value: displayedTelemetry.temperature,
-                status: "Normal",
+                status: t.normal,
               },
               {
-                label: "Humidity",
+                label: t.humidity,
                 value: displayedTelemetry.humidity,
-                status: "Stable",
+                status: t.stable,
               },
               {
-                label: "Partial Discharge",
+                label: t.partialDischarge,
                 value: displayedTelemetry.partialDischarge,
-                status: alertActive ? "Alert" : "Normal",
+                status: alertActive ? t.alert : t.normal,
               },
             ].map((item) => (
               <div
@@ -316,7 +358,7 @@ export function DashboardPreview() {
                   <span>{item.label}</span>
                   <span
                     className={
-                      item.label === "Partial Discharge" && alertActive
+                      item.label === t.partialDischarge && alertActive
                         ? "text-brand font-semibold"
                         : "text-brand"
                     }
@@ -327,7 +369,7 @@ export function DashboardPreview() {
                 <div className="mt-4 h-2 rounded-full bg-white/10">
                   <motion.div
                     className={
-                      item.label === "Partial Discharge" && alertActive
+                      item.label === t.partialDischarge && alertActive
                         ? "h-2 rounded-full bg-brand shadow-[0_0_18px_rgba(240,191,17,0.22)]"
                         : "h-2 rounded-full bg-brand"
                     }
@@ -357,7 +399,7 @@ export function DashboardPreview() {
               }}
             >
               <span className="mr-2 inline-block h-2 w-2 rounded-full bg-brand shadow-[0_0_14px_rgba(240,191,17,0.25)]" />
-              Early warning detected
+              {t.warning}
             </motion.div>
           ) : null}
         </AnimatePresence>

@@ -1,6 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
+import { useLanguage } from "@/components/language-provider";
 
 const sensorTypes = [
   { label: "Temperature", color: "rgba(240,191,17,0.9)" },
@@ -17,7 +18,18 @@ interface SensorToInsightVisualProps {
 }
 
 export function SensorToInsightVisual({ variant = "card" }: SensorToInsightVisualProps) {
+  const { language } = useLanguage();
   const reduceMotion = useReducedMotion() ?? false;
+
+  const localizedSensorLabels =
+    language === "id"
+      ? ["Temperatur", "Partial Discharge", "Kelembapan", "Arc Flash", "Tegangan"]
+      : ["Temperature", "Partial Discharge", "Humidity", "Arc Flash", "Voltage"];
+
+  const outputs =
+    language === "id"
+      ? ["Dashboard", "Peringatan", "Health Index", "Insight AI", "Laporan"]
+      : ["Dashboard", "Alerts", "Health Index", "AI Insight", "Report"];
 
   const flow = (
     <div className={variant === "card" ? "mt-8" : ""}>
@@ -25,7 +37,7 @@ export function SensorToInsightVisual({ variant = "card" }: SensorToInsightVisua
         <div className="space-y-2">
           {sensorTypes.map((sensor, i) => (
             <motion.div
-              key={sensor.label}
+              key={`${sensor.label}-${localizedSensorLabels[i]}`}
               className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2"
               initial={reduceMotion ? undefined : { opacity: 0, x: -20 }}
               whileInView={reduceMotion ? undefined : { opacity: 1, x: 0 }}
@@ -44,7 +56,7 @@ export function SensorToInsightVisual({ variant = "card" }: SensorToInsightVisua
                     : { duration: 2 + i * 0.3, repeat: Infinity, ease: "easeInOut" }
                 }
               />
-              <span className="text-xs text-muted">{sensor.label}</span>
+              <span className="text-xs text-muted">{localizedSensorLabels[i]}</span>
             </motion.div>
           ))}
         </div>
@@ -113,7 +125,7 @@ export function SensorToInsightVisual({ variant = "card" }: SensorToInsightVisua
         </div>
 
         <div className="space-y-2">
-          {["Dashboard", "Alerts", "Health Index", "AI Insight", "Report"].map((out, i) => (
+          {outputs.map((out, i) => (
             <motion.div
               key={out}
               className="flex items-center gap-2 rounded-xl border border-brand/15 bg-brand/[0.04] px-3 py-2"
@@ -147,9 +159,13 @@ export function SensorToInsightVisual({ variant = "card" }: SensorToInsightVisua
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,rgba(240,191,17,0.08),transparent_60%)]" />
 
       <div className="relative">
-        <p className="text-xs uppercase tracking-[0.24em] text-brand">Data Pipeline</p>
+        <p className="text-xs uppercase tracking-[0.24em] text-brand">
+          {language === "id" ? "Alur Data" : "Data Pipeline"}
+        </p>
         <h3 className="mt-2 font-display text-xl font-bold text-text">
-          9 Sensor Types → AI Processing → Real-Time Insight
+          {language === "id"
+            ? "9 Tipe Sensor → Pemrosesan AI → Insight Real-Time"
+            : "9 Sensor Types → AI Processing → Real-Time Insight"}
         </h3>
         {flow}
       </div>

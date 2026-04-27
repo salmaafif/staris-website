@@ -106,19 +106,40 @@ export const translations = {
       items: products.map(p => {
         if (p.slug === "moncube") return {
           ...p,
+          description: "Moncube is a monitoring platform for switchgear environments designed to detect anomalies early, provide 24/7 dashboard visibility, and support faster preventive action before disturbances develop into failures.",
           shortDescription: "Early warning monitoring system to increase switchgear reliability and operational visibility.",
           category: "Featured Monitoring Product",
+          bullets: [
+            "Multi-parameter monitoring through smart sensors",
+            "24/7 real-time monitoring dashboard",
+            "AI-based predictive analytics",
+            "Supports arc, PD, humidity, temperature, DC supply, and more",
+          ],
           stats: ["24/7 Visibility", "AI Insights", "Early Warning"],
         };
         if (p.slug === "cover-protector-20kv") return {
           ...p,
+          name: "Cover Protector 20 kV",
+          description: "A protection line designed to reduce external disturbances caused by wildlife, vegetation, and environmental contact at exposed electrical connection points.",
           shortDescription: "Protective isolation solution for exposed critical connection points on 20 kV distribution systems.",
           category: "Protection Solution",
+          bullets: [
+            "Supports various connection point configurations",
+            "Designed for field use on distribution assets",
+            "Helps reduce external disturbance incidents",
+          ],
         };
         if (p.slug === "panel-protection-keypoints-rtu") return {
           ...p,
+          name: "Panel Protection for RTU Keypoints",
+          description: "Panel protection to reduce risks of tampering, component loss, wiring damage, and monitoring downtime in RTU installations.",
           shortDescription: "Physical protection and access security system for field RTU/keypoint panels.",
           category: "Panel Security Solution",
+          bullets: [
+            "Padlock access concept with password",
+            "Engineered steel enclosure approach",
+            "Dual-layer protection structure for field use",
+          ],
         };
         return p;
       })

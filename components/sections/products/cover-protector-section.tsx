@@ -52,7 +52,9 @@ export function CoverProtectorSection({ product }: { product: Product }) {
           <div className="mx-auto w-full max-w-xl">
             <div className="flex min-h-[28rem] flex-col overflow-hidden rounded-[2rem] border border-white/10 bg-panel/90 p-8 shadow-[0_0_0_1px_rgba(255,196,0,0.05),0_28px_96px_rgba(0,0,0,0.55)] ring-1 ring-brand/10 backdrop-blur-sm sm:h-[30rem] sm:p-9">
               <div className="flex items-center justify-between gap-4">
-                <p className="text-xs font-semibold uppercase tracking-[0.28em] text-brand">Cover Protector</p>
+                <p className="text-xs font-semibold uppercase tracking-[0.28em] text-brand">
+                  {language === "id" ? "Pelindung Sambungan" : "Cover Protector"}
+                </p>
                 <span className="inline-flex items-center rounded-full border border-brand/20 bg-brand/10 px-4 py-2 text-[11px] font-semibold text-text">
                   20 kV
                 </span>
@@ -70,7 +72,7 @@ export function CoverProtectorSection({ product }: { product: Product }) {
                   className="relative h-full w-full"
                   viewBox="0 0 640 260"
                   role="img"
-                  aria-label="Ilustrasi jaringan listrik"
+                  aria-label={language === "id" ? "Ilustrasi jaringan listrik" : "Power grid illustration"}
                 >
                   <g fill="none" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M20 224 H620" stroke="rgba(255,255,255,0.10)" strokeWidth="2" />
