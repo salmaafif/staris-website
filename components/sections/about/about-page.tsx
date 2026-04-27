@@ -85,7 +85,8 @@ const t = {
       office: "Kantor",
       viewOnMaps: "Lihat di Maps",
       emailTitle: "Email",
-      sendEmail: "Kirim email",
+      sendEmail: "Salin email",
+      emailCopied: "Email disalin!",
       whatsappTitle: "WhatsApp",
       chatWhatsapp: "Chat via WhatsApp"
     }
@@ -157,7 +158,8 @@ const t = {
       office: "Office",
       viewOnMaps: "View on Maps",
       emailTitle: "Email",
-      sendEmail: "Send email",
+      sendEmail: "Copy email",
+      emailCopied: "Email copied!",
       whatsappTitle: "WhatsApp",
       chatWhatsapp: "Chat via WhatsApp"
     }
@@ -285,7 +287,7 @@ export function AboutPageSections() {
       </section>
 
       {/* ═══ CONTACT ════════════════════════════════════════════ */}
-      <section className="py-16 sm:py-20">
+      <section id="contact" className="py-16 sm:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <div className="max-w-3xl">
@@ -329,6 +331,22 @@ export function AboutPageSections() {
             <Reveal delay={0.05}>
               <a
                 href={`mailto:${contactInfo.email}`}
+                onClick={(e) => {
+                  const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+                  if (!isMobile) {
+                    e.preventDefault();
+                    navigator.clipboard.writeText(contactInfo.email);
+                    const target = e.currentTarget;
+                    const originalText = target.querySelector('.email-action-text')?.textContent;
+                    const actionText = target.querySelector('.email-action-text');
+                    if (actionText && originalText) {
+                      actionText.textContent = currentLang.contact.emailCopied || "Email disalin!";
+                      setTimeout(() => {
+                        actionText.textContent = originalText;
+                      }, 2000);
+                    }
+                  }
+                }}
                 className="group flex h-full flex-col rounded-2xl border border-white/[0.06] bg-white/[0.02] p-6 transition-all duration-300 hover:border-brand/20 hover:bg-white/[0.04]"
               >
                 <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-white/[0.04] text-muted transition-colors group-hover:bg-brand/10 group-hover:text-brand">
@@ -341,7 +359,7 @@ export function AboutPageSections() {
                   {contactInfo.email}
                 </p>
                 <span className="mt-auto flex items-center gap-1 pt-4 text-xs font-medium text-brand opacity-0 transition-opacity group-hover:opacity-100">
-                  {currentLang.contact.sendEmail} <ArrowUpRight className="h-3.5 w-3.5" />
+                  <span className="email-action-text">{currentLang.contact.sendEmail}</span> <ArrowUpRight className="h-3.5 w-3.5" />
                 </span>
               </a>
             </Reveal>

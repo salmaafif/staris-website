@@ -146,7 +146,7 @@ export function HomepageSections() {
             </p>
             <div className="mt-10 flex flex-wrap justify-center gap-4">
               <Link
-                href="mailto:info@placeholder-staris.co.id"
+                href="/about#contact"
                 className="inline-flex items-center justify-center rounded-full bg-brand px-7 py-3.5 text-sm font-semibold tracking-wide text-[#2f2400] shadow-glow transition duration-300 hover:-translate-y-0.5 hover:bg-brand-strong"
               >
                 {t.contact.btnContact}

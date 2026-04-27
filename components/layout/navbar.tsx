@@ -42,7 +42,7 @@ export function Navbar() {
 
   const navLinkBaseClassName = useMemo(
     () =>
-      "relative text-sm text-muted transition-colors duration-300 ease-out hover:text-text after:absolute after:-bottom-1 after:left-0 after:h-[2px] after:w-0 after:rounded-full after:bg-brand after:transition-[width] after:duration-300 after:ease-out hover:after:w-full",
+      "relative text-sm text-muted transition-all duration-300 ease-out hover:text-text hover:drop-shadow-[0_0_8px_rgba(255,255,255,0.4)] after:absolute after:-bottom-1.5 after:left-0 after:h-[2px] after:w-0 after:rounded-full after:bg-brand after:transition-[width,box-shadow] after:duration-300 after:ease-out hover:after:w-full hover:after:shadow-[0_0_8px_rgba(240,191,17,0.8)]",
     [],
   );
 
@@ -59,12 +59,18 @@ export function Navbar() {
   return (
     <header
       className={cn(
-        "sticky inset-x-0 top-0 z-50 border-b transition-[background-color,border-color,backdrop-filter,box-shadow] duration-[400ms] ease-out",
+        "sticky inset-x-0 top-0 z-50 transition-[background-color,backdrop-filter,box-shadow] duration-[400ms] ease-out",
         scrolled
-          ? "border-white/10 bg-black/70 shadow-panel backdrop-blur-xl supports-[backdrop-filter]:bg-black/60"
-          : "border-transparent bg-transparent shadow-none backdrop-blur-0",
+          ? "bg-[#06080A]/60 shadow-panel backdrop-blur-xl supports-[backdrop-filter]:bg-[#06080A]/60"
+          : "bg-transparent shadow-none backdrop-blur-0",
       )}
     >
+      <div
+        className={cn(
+          "absolute inset-x-0 bottom-0 h-[1px] bg-gradient-to-r from-transparent via-white/15 to-transparent transition-opacity duration-500 ease-out",
+          scrolled ? "opacity-100" : "opacity-0"
+        )}
+      />
       <div
         className={cn(
           "mx-auto flex max-w-7xl items-center justify-between px-5 sm:px-7 lg:px-8 transition-[padding] duration-[400ms] ease-out",
@@ -77,10 +83,10 @@ export function Navbar() {
             alt="PT Staris Semesta Perkasa logo"
             width={32}
             height={32}
-            className="h-8 w-auto transition duration-300 ease-out group-hover:drop-shadow-[0_0_14px_rgba(255,211,29,0.28)]"
+            className="h-8 w-auto transition-all duration-500 ease-out group-hover:scale-105 group-hover:drop-shadow-[0_0_16px_rgba(240,191,17,0.5)]"
             priority
           />
-          <span className="font-brand text-lg font-bold uppercase tracking-[0.18em] text-brand">
+          <span className="font-display text-lg font-bold uppercase tracking-[0.2em] text-brand transition-all duration-500 ease-out group-hover:drop-shadow-[0_0_12px_rgba(240,191,17,0.4)]">
             PT STARIS SEMESTA PERKASA
           </span>
         </Link>
@@ -94,7 +100,7 @@ export function Navbar() {
                 className={cn(
                   navLinkBaseClassName,
                   isActive(item.href)
-                    ? "text-brand font-semibold after:w-full"
+                    ? "text-brand font-semibold after:w-full drop-shadow-[0_0_8px_rgba(240,191,17,0.4)] after:shadow-[0_0_8px_rgba(240,191,17,0.8)]"
                     : "",
                 )}
               >
@@ -107,14 +113,14 @@ export function Navbar() {
           <button
             type="button"
             onClick={toggleLanguage}
-            className="flex items-center justify-center rounded-full border border-stroke px-2.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-muted transition-[background-color,border-color,color] duration-200 hover:border-brand/40 hover:bg-white/[0.04] hover:text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60"
+            className="group flex items-center justify-center rounded-full border border-white/10 bg-white/[0.02] px-3 py-1.5 text-[0.65rem] font-bold uppercase tracking-[0.15em] text-muted transition-all duration-300 hover:border-brand/40 hover:bg-brand/5 hover:text-text hover:shadow-[0_0_12px_rgba(240,191,17,0.15)] focus-visible:outline-none"
             aria-label="Toggle language"
           >
-            <span className={cn("transition-colors duration-200", language === "id" ? "text-brand" : "")}>
+            <span className={cn("transition-colors duration-300", language === "id" ? "text-brand drop-shadow-[0_0_8px_rgba(240,191,17,0.6)]" : "group-hover:text-white/80")}>
               ID
             </span>
-            <span className="mx-1 text-white/20">/</span>
-            <span className={cn("transition-colors duration-200", language === "en" ? "text-brand" : "")}>
+            <span className="mx-2 text-white/10 font-light">|</span>
+            <span className={cn("transition-colors duration-300", language === "en" ? "text-brand drop-shadow-[0_0_8px_rgba(240,191,17,0.6)]" : "group-hover:text-white/80")}>
               EN
             </span>
           </button>
@@ -132,7 +138,7 @@ export function Navbar() {
       </div>
 
       {open ? (
-        <div className="border-t border-white/10 bg-black/90 px-4 py-4 lg:hidden">
+        <div className="border-t border-white/10 bg-black/90 px-4 py-4 lg:hidden backdrop-blur-xl">
           <nav className="flex flex-col gap-4">
             {navItems.map((item) => (
               <Link
@@ -141,7 +147,7 @@ export function Navbar() {
                 className={cn(
                   navLinkBaseClassName,
                   isActive(item.href)
-                    ? "text-brand font-semibold after:w-full"
+                    ? "text-brand font-semibold after:w-full drop-shadow-[0_0_8px_rgba(240,191,17,0.4)] after:shadow-[0_0_8px_rgba(240,191,17,0.8)]"
                     : "",
                 )}
                 onClick={() => setOpen(false)}

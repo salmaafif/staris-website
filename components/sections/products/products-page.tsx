@@ -20,7 +20,7 @@ export function ProductsPageSections() {
   const catalog = currentProducts.filter((item) => item.slug !== "moncube");
 
   return (
-    <div className="bg-black pt-28">
+    <div className="bg-black">
       <ProductsHero />
 
       {moncube ? <MoncubeSpotlightSection product={moncube} /> : null}

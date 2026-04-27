@@ -58,7 +58,25 @@ export function Footer() {
           <div className="mt-4 space-y-3 text-sm text-muted">
             <p>{contactInfo.address}</p>
             <p>
-              <a href={`mailto:${contactInfo.email}`} className="hover:text-brand">
+              <a 
+                href={`mailto:${contactInfo.email}`} 
+                onClick={(e) => {
+                  const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+                  if (!isMobile) {
+                    e.preventDefault();
+                    navigator.clipboard.writeText(contactInfo.email);
+                    const target = e.currentTarget;
+                    const originalText = target.textContent;
+                    if (originalText) {
+                      target.textContent = language === "id" ? "Email disalin!" : "Email copied!";
+                      setTimeout(() => {
+                        target.textContent = originalText;
+                      }, 2000);
+                    }
+                  }
+                }}
+                className="hover:text-brand transition-colors"
+              >
                 {contactInfo.email}
               </a>
             </p>

@@ -6,3 +6,6 @@ dist
 .env.local
 .env.*.local
 .next-backup
+**/.DS_Store
+.npm-cache
+package-lock.json
