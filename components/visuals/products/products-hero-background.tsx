@@ -56,8 +56,9 @@ export function ProductsHeroBackground({ spotX = "50%", spotY = "35%" }: Product
         }
       />
 
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_18%,rgba(255,255,255,0.04),transparent_60%)] opacity-70" />
-      <div className="absolute inset-x-0 bottom-0 h-[24rem] bg-[linear-gradient(to_bottom,rgba(0,0,0,0)_0%,rgba(0,0,0,0.45)_55%,rgba(0,0,0,0.88)_85%,rgba(0,0,0,1)_100%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_18%,rgba(255,255,255,0.05),transparent_60%)] opacity-55" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(0,0,0,0),rgba(0,0,0,0.12)_58%,rgba(0,0,0,0.3)_100%)]" />
+      <div className="absolute inset-x-0 bottom-0 h-[24rem] bg-[linear-gradient(to_bottom,rgba(0,0,0,0)_0%,rgba(0,0,0,0.22)_55%,rgba(0,0,0,0.54)_85%,rgba(0,0,0,0.76)_100%)]" />
 
       {!reduceMotion ? (
         <div className="absolute inset-0">

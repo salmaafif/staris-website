@@ -27,8 +27,8 @@ export function ProductsHero() {
   });
 
   const backgroundY = useTransform(scrollYProgress, [0, 1], [0, 120]);
-  const backgroundOpacity = useTransform(scrollYProgress, [0, 1], [1, 0.22]);
-  const overlayOpacity = useTransform(scrollYProgress, [0, 1], [0.15, 0.65]);
+  const backgroundOpacity = useTransform(scrollYProgress, [0, 1], [0.72, 0.18]);
+  const overlayOpacity = useTransform(scrollYProgress, [0, 1], [0.08, 0.32]);
 
   const contentY = useTransform(scrollYProgress, [0, 1], [0, -54]);
   const contentOpacity = useTransform(scrollYProgress, [0, 0.75, 1], [1, 0.55, 0]);
@@ -37,7 +37,7 @@ export function ProductsHero() {
   return (
     <section
       ref={sectionRef}
-      className="relative flex min-h-[88svh] items-center overflow-hidden border-b border-white/5 bg-black pt-0"
+      className="relative flex min-h-[88svh] items-center overflow-hidden border-b border-white/5 bg-transparent pt-0"
       onPointerMove={(event) => {
         if (reduceMotion) return;
         if (event.pointerType !== "mouse") return;
@@ -65,7 +65,7 @@ export function ProductsHero() {
         style={reduceMotion ? undefined : { opacity: overlayOpacity }}
         aria-hidden
       >
-        <div className="absolute inset-0 bg-gradient-to-b from-black/0 via-black/35 to-black/65" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/0 via-black/12 to-black/34" />
       </motion.div>
 
       <motion.div
