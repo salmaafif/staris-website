@@ -10,11 +10,12 @@ import {
 import { useRef } from "react";
 import { useLanguage } from "@/components/language-provider";
 import dynamic from "next/dynamic";
+import { AmbientLines } from "@/components/visuals/shared/ambient-lines";
+
 const HomeIntroBackground = dynamic(
   () => import("@/components/three/home-intro-background").then((mod) => mod.HomeIntroBackground),
   { ssr: false }
 );
-import { AmbientLines } from "@/components/visuals/shared/ambient-lines";
 
 export function HomeScrollIntro() {
   const { language } = useLanguage();

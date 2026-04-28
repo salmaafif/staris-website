@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Check, ChevronDown, Menu, X } from "lucide-react";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { navItems } from "@/lib/content";
 import { cn } from "@/lib/utils";
@@ -16,6 +16,7 @@ const languageOptions = [
 
 export function Navbar() {
   const pathname = usePathname();
+  const router = useRouter();
   const { language, setLanguage } = useLanguage();
   const [open, setOpen] = useState(false);
   const [productsOpen, setProductsOpen] = useState(false);
@@ -65,6 +66,11 @@ export function Navbar() {
     document.addEventListener("pointerdown", onPointerDown);
     return () => document.removeEventListener("pointerdown", onPointerDown);
   }, []);
+
+  useEffect(() => {
+    const routes = ["/", "/about", "/products", "/products/moncube"];
+    routes.forEach((route) => router.prefetch(route));
+  }, [router]);
 
   const navLinkBaseClassName = useMemo(
     () =>
@@ -125,7 +131,7 @@ export function Navbar() {
           scrolled ? "py-3" : "py-5",
         )}
       >
-        <Link href="/" className="group flex items-center gap-3">
+        <Link href="/" prefetch className="group flex items-center gap-3">
           <Image
             src="/logo-staris-navbar.svg"
             alt="PT Staris Semesta Perkasa logo"
@@ -174,6 +180,7 @@ export function Navbar() {
                           </p>
                           <Link
                             href="/products"
+                            prefetch
                             className="group relative mt-2 flex items-start justify-between gap-4 rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3.5 transition-all duration-300 hover:border-brand/45 hover:bg-brand/10"
                             onClick={() => setProductsOpen(false)}
                           >
@@ -196,6 +203,7 @@ export function Navbar() {
                         <div className="px-5 py-3">
                           <Link
                             href="/products/moncube"
+                            prefetch
                             className="group relative flex items-center gap-4 rounded-2xl border border-white/10 bg-black/25 px-3 py-3 transition-all duration-300 hover:-translate-y-0.5 hover:border-brand/50 hover:bg-brand/10"
                             onClick={() => setProductsOpen(false)}
                           >
@@ -229,6 +237,7 @@ export function Navbar() {
                 <Link
                   key={item.label}
                   href={item.href}
+                  prefetch
                   className={cn(
                     navLinkBaseClassName,
                     isActive(item.href)
@@ -322,6 +331,7 @@ export function Navbar() {
                       <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-2">
                         <Link
                           href="/products/moncube"
+                          prefetch
                           className="flex items-center gap-3 rounded-xl px-2 py-2.5 text-sm font-semibold text-text transition-colors hover:bg-white/[0.06]"
                           onClick={() => {
                             setOpen(false);
@@ -352,6 +362,7 @@ export function Navbar() {
                 <Link
                   key={item.label}
                   href={item.href}
+                  prefetch
                   className={cn(
                     navLinkBaseClassName,
                     isActive(item.href)
